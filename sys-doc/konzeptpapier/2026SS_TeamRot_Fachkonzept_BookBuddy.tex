@@ -200,35 +200,94 @@ The user story format \faWarning{} is: As a [type of user], I want [an action] s
 
 \subsection{MUST}
 
-\begin{enumerate}[{US}1]
-	
-\item \textbf{Display Available Drivers}: As a passenger, I want several available drivers to be displayed so that I can choose the most suitable option for me.
-	\begin{enumerate}
-	\item Given the app has the passenger's location as GPS coordinates, accessed from the mobile phone sensors
-	\item When the passenger clicks the button to display available drivers
-	\item And there are drivers that were online within the last 20 minutes and don’t have an ongoing ride
-	\item Then a HTML list of available drivers is presented to the passenger
-	\item And the app shows only 5 drivers that are closest to the passenger
-	\end{enumerate}
+\begin{enumerate}[{UC}1]
+\item \textbf{Buch manuell anlegen}: Der Nutzende kann durch Eingabe eines Titels und Autor*in ein Buch zu seiner Bibliothek hinzufügen.
+\item \textbf{eigene Bücher einsehbar}: Der Nutzende kann seine Bibliothek sehen.
+\item \textbf{Freunde verknüpfen}: Der Nutzende will Freunden erlauben seine Bibliothek zu sehen.
+\item \textbf{Bücher der Freunde einsehbar}: Der Nutzende kann die Bücher seiner Freunde sehen.
+\item \textbf{Buch suchen}: Der Nutzende kann nach einem bestimmten Tittel suchen und bekommt entsprechende Bücher angezeigt.
+\item \textbf{Registrierung}: der Nutzende will ein neues Konto anlegen
+\begin{itemize}
+	\item Akteure: Nutzer*in und System
+	\item Vorbedingungen: -
+	\item Fachlicher Auslöser: der Nutzende will ein Konto haben
+	\item Ablauf Normalfall
+	\begin{itemize}[]
+		\item 1 der Nutzende navigiert zur Registrierungs-Maske
+		\item 2 der Nutzende gibt einen gewünschten Benutzernamen und zweimal ein Passwort ein
+		\item 3 das System überprüft die Eingaben
+		\item 4 das System legt ein neues Konto an
+		\item 5 das System leitet den Nutzenden zu seinem Konto weiter
+	\end{itemize}
+	\item Erweiterungen
+	\begin{itemize}[]
+		\item 3a der Benutzername ist schon vergeben
+			\begin{itemize}[]
+			\item 3a1 das System gibt eine Warnmeldung aus
+			\item 3a2 der Nutzende muss einen neuen Benutzernamen wählen
+			\end{itemize}
+		\item 3b das Passwort ist zu schwach
+			\begin{itemize}[]
+			\item 3b1 das System gibt eine Warnmeldung aus
+			\item 3b2 der Nutzende muss einen neues Passwort wählen
+			\end{itemize}
+		\item 3c das Passwort ist zweimal unterschiedlich eingegeben worden
+			\begin{itemize}[]
+			\item 3c1 das System gibt eine Warnmeldung aus
+			\item 3c2 der Nutzende muss das Passwort nochmal korrekt eingeben
+			\end{itemize}
+	\end{itemize}
+\end{itemize}
 
-\item \textbf{Compact Story Title}: As a [type of user], I want [an action] so that [a benefit / a value].
-	\begin{enumerate}
-	\item Acceptance criteria V (input / start data / Given...)
-	\item Acceptance criteria W (key action / When...)
-	\item Acceptance criteria X (business rules / And...)
-	\item Acceptance criteria Y (output / Then...)
-	\item Acceptance criteria Z (result verification / And...)
-	\end{enumerate}
-
+\item \textbf{Login}: der Nutzende will sich bei seinem Konto anmelden
+\begin{itemize}
+	\item Akteure: Nutzer*in und System
+	\item Vorbedingungen: -
+	\item Fachlicher Auslöser: der Nutzende will sein Konto sehen
+	\item Ablauf Normalfall
+		\begin{itemize}[]
+			\item 1 der Nutzende navigiert zur Login-Maske
+			\item 2 der Nutzende gibt seinen Benutzernamen und Passwort ein
+			\item 3 das System überprüft die Eingaben
+			\item 4 das System leitet den Nutzenden zur Startseite seines Konto weiter
+		\end{itemize}
+	\item Erweiterungen
+		\begin{itemize}[]
+			\item 3a der Benutzername oder Passwort ist falsch 
+				\begin{itemize}[]
+				\item 3a1 das System gibt eine Warnmeldung aus und bietet Hinweise auf Registrierung und Passwort zurücksetzen an 
+				\end{itemize}
+		\end{itemize}
+\end{itemize}
 \end{enumerate}
 
 $\ldots$
 
 \subsection{SHOULD}
+
+\begin{enumerate}[{UC}1]
+	\item \textbf{Buch mit ISBN anlegen}: Der Nutzende kann Bücher hinzufügen durch Eingabe einer ISBN.
+	\item \textbf{Buch als ausgeliehen markieren}: Der Nutzende kann vermerken, wem er sein Buch ausgeliehen hat. Bei anderen wird das Buch als ausgeliehen angezeigt.
+	\item \textbf{Bücher filtern nach Besitzendem}: 
+	\item \textbf{Details zu Büchern sichtbar}: Klappentext, Cover, Seitenzahl, Teil einer Serie und Genre können angezeigt werden. 
+\end{enumerate}
+
 $\ldots$
 \subsection{COULD}
+
+\begin{enumerate}[{UC}1]
+	\item \textbf{Bücher filtern nach Autor*in und Genre}: Der Nutzende kann Bücher nach Autor*in und Genre suchen.
+	\item \textbf{Nutzerprofil bearbeitbar}: Es kann ein Anzeigename und Bild festgelegt werden, sowie das Passwort geändert werden.
+	\item \textbf{Bücher mit Externen teilen}: Der Nutzende kann einen Link zu seiner Bücherliste erstellen, die auch ohne Account einsehbar ist.
+	\item \textbf{Bücher gruppieren}: Der Nutzende kann Bücher Tags geben, nachdenen er auch filtern kann.
+	\item \textbf{Bücher nur für bestimmte Freunde sichtbar}: Der Nutzende kann bei seinen Bücher bestimmen, für welche Freunde sie sichtbar sind.
+\end{enumerate}
 $\ldots$
 \subsection{WONT}
+\begin{enumerate}[{UC}1]
+	\item \textbf{Bewertung und Empfehlungen}: den Bücher können Sterne gegeben werden.
+	\item \textbf{Buch-Vormerkung}: Es ist sichtbar, ob und von wem das Buch gerade ausgeliehen ist. Das Buch kann vorgemerkt werden.
+\end{enumerate}
 $\ldots$
 
 \section{Optional: Non-Functional Requirements}
