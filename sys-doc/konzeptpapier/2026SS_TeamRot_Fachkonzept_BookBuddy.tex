@@ -205,60 +205,9 @@ The user story format \faWarning{} is: As a [type of user], I want [an action] s
 \item \textbf{eigene Bücher einsehbar}: Der Nutzende kann seine Bibliothek sehen.
 \item \textbf{Freunde verknüpfen}: Der Nutzende will Freunden erlauben seine Bibliothek zu sehen.
 \item \textbf{Bücher der Freunde einsehbar}: Der Nutzende kann die Bücher seiner Freunde sehen.
-\item \textbf{Buch suchen}: Der Nutzende kann nach einem bestimmten Tittel suchen und bekommt entsprechende Bücher angezeigt.
-\item \textbf{Registrierung}: der Nutzende will ein neues Konto anlegen
-\begin{itemize}
-	\item Akteure: Nutzer*in und System
-	\item Vorbedingungen: -
-	\item Fachlicher Auslöser: der Nutzende will ein Konto haben
-	\item Ablauf Normalfall
-	\begin{itemize}[]
-		\item 1 der Nutzende navigiert zur Registrierungs-Maske
-		\item 2 der Nutzende gibt einen gewünschten Benutzernamen und zweimal ein Passwort ein
-		\item 3 das System überprüft die Eingaben
-		\item 4 das System legt ein neues Konto an
-		\item 5 das System leitet den Nutzenden zu seinem Konto weiter
-	\end{itemize}
-	\item Erweiterungen
-	\begin{itemize}[]
-		\item 3a der Benutzername ist schon vergeben
-			\begin{itemize}[]
-			\item 3a1 das System gibt eine Warnmeldung aus
-			\item 3a2 der Nutzende muss einen neuen Benutzernamen wählen
-			\end{itemize}
-		\item 3b das Passwort ist zu schwach
-			\begin{itemize}[]
-			\item 3b1 das System gibt eine Warnmeldung aus
-			\item 3b2 der Nutzende muss einen neues Passwort wählen
-			\end{itemize}
-		\item 3c das Passwort ist zweimal unterschiedlich eingegeben worden
-			\begin{itemize}[]
-			\item 3c1 das System gibt eine Warnmeldung aus
-			\item 3c2 der Nutzende muss das Passwort nochmal korrekt eingeben
-			\end{itemize}
-	\end{itemize}
-\end{itemize}
+\item \textbf{Buch suchen}: Der Nutzende will nach einem bestimmten Titel suchen und bekommt entsprechende Bücher angezeigt.
 
-\item \textbf{Login}: der Nutzende will sich bei seinem Konto anmelden
-\begin{itemize}
-	\item Akteure: Nutzer*in und System
-	\item Vorbedingungen: -
-	\item Fachlicher Auslöser: der Nutzende will sein Konto sehen
-	\item Ablauf Normalfall
-		\begin{itemize}[]
-			\item 1 der Nutzende navigiert zur Login-Maske
-			\item 2 der Nutzende gibt seinen Benutzernamen und Passwort ein
-			\item 3 das System überprüft die Eingaben
-			\item 4 das System leitet den Nutzenden zur Startseite seines Konto weiter
-		\end{itemize}
-	\item Erweiterungen
-		\begin{itemize}[]
-			\item 3a der Benutzername oder Passwort ist falsch 
-				\begin{itemize}[]
-				\item 3a1 das System gibt eine Warnmeldung aus und bietet Hinweise auf Registrierung und Passwort zurücksetzen an 
-				\end{itemize}
-		\end{itemize}
-\end{itemize}
+
 \end{enumerate}
 
 $\ldots$
@@ -270,6 +219,80 @@ $\ldots$
 	\item \textbf{Buch als ausgeliehen markieren}: Der Nutzende kann vermerken, wem er sein Buch ausgeliehen hat. Bei anderen wird das Buch als ausgeliehen angezeigt.
 	\item \textbf{Bücher filtern nach Besitzendem}: 
 	\item \textbf{Details zu Büchern sichtbar}: Klappentext, Cover, Seitenzahl, Teil einer Serie und Genre können angezeigt werden. 
+	\item \textbf{Buch bearbeiten}: ....
+	\item \textbf{Freunde bestättigen}: freunde bestättgien
+	\item \textbf{Registrierung}: der Nutzende will ein neues Konto anlegen
+	\begin{itemize}
+		\item Akteure: Nutzer*in und System
+		\item Vorbedingungen: -
+		\item Fachlicher Auslöser: der Nutzende will ein Konto haben
+		\item Ablauf Normalfall
+		\begin{itemize}[]
+			\item 1 der Nutzende navigiert zur Registrierungs-Maske
+			\item 2 der Nutzende gibt einen gewünschten Benutzernamen und zweimal ein Passwort ein
+			\item 3 das System überprüft die Eingaben
+			\item 4 das System legt ein neues Konto an
+			\item 5 das System leitet den Nutzenden zu seinem Konto weiter
+		\end{itemize}
+		\item Erweiterungen
+		\begin{itemize}[]
+			\item 3a der Benutzername ist schon vergeben
+			\begin{itemize}[]
+				\item 3a1 das System gibt eine Warnmeldung aus
+				\item 3a2 der Nutzende muss einen neuen Benutzernamen wählen
+			\end{itemize}
+			\item 3b das Passwort ist zu schwach
+			\begin{itemize}[]
+				\item 3b1 das System gibt eine Warnmeldung aus
+				\item 3b2 der Nutzende muss einen neues Passwort wählen
+			\end{itemize}
+			\item 3c das Passwort ist zweimal unterschiedlich eingegeben worden
+			\begin{itemize}[]
+				\item 3c1 das System gibt eine Warnmeldung aus
+				\item 3c2 der Nutzende muss das Passwort nochmal korrekt eingeben
+			\end{itemize}
+		\end{itemize}
+	\end{itemize}
+	
+	\item \textbf{Login}: der Nutzende will sich bei seinem Konto anmelden
+	\begin{itemize}
+		\item Akteure: Nutzer*in und System
+		\item Vorbedingungen: -
+		\item Fachlicher Auslöser: der Nutzende will sein Konto sehen
+		\item Ablauf Normalfall
+		\begin{itemize}[]
+			\item 1 der Nutzende navigiert zur Login-Maske
+			\item 2 der Nutzende gibt seinen Benutzernamen und Passwort ein
+			\item 3 das System überprüft die Eingaben
+			\item 4 das System leitet den Nutzenden zur Startseite seines Konto weiter
+		\end{itemize}
+		\item Erweiterungen
+		\begin{itemize}[]
+			\item 3a der Benutzername oder Passwort ist falsch 
+			\begin{itemize}[]
+				\item 3a1 das System gibt eine Warnmeldung aus und bietet Hinweise auf Registrierung und Passwort zurücksetzen an 
+			\end{itemize}
+		\end{itemize}
+	\end{itemize}
+	\begin{itemize}
+		\item Akteure: Nutzer*in und System
+		\item Vorbedingungen: -
+		\item Fachlicher Auslöser: der Nutzende will sein Konto sehen
+		\item Ablauf Normalfall
+		\begin{itemize}[]
+			\item 1 der Nutzende navigiert zur Login-Maske
+			\item 2 der Nutzende gibt seinen Benutzernamen und Passwort ein
+			\item 3 das System überprüft die Eingaben
+			\item 4 das System leitet den Nutzenden zur Startseite seines Konto weiter
+		\end{itemize}
+		\item Erweiterungen
+		\begin{itemize}[]
+			\item 3a der Benutzername oder Passwort ist falsch 
+			\begin{itemize}[]
+				\item 3a1 das System gibt eine Warnmeldung aus und bietet Hinweise auf Registrierung und Passwort zurücksetzen an 
+			\end{itemize}
+		\end{itemize}
+	\end{itemize}
 \end{enumerate}
 
 $\ldots$
