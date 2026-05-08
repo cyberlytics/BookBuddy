@@ -10,21 +10,20 @@
 % ======================================================================
 % EDIT THESE:
 
-\cstechrepAuthorListTex{Thomas Götz, Franziska Kugler, Mattis Schulte, Nikolas Wegerer, Christoph P.\ Neumann\,\orcidlink{0000-0002-5936-631X}}
-\cstechrepAuthorListBib{Thomas Götz and Franziska Kugler and Mattis Schulte and Nikolas Wegerer and Christoph P.\ Neumann}
+\cstechrepAuthorListTex{Frederike Adam, Thomas Götz, Mattis Schulte,\\ Nikolas Wegerer, Christoph P.\ Neumann\,\orcidlink{0000-0002-5936-631X}}
+\cstechrepAuthorListBib{Frederike Adam and Thomas Götz and Mattis Schulte and Nikolas Wegerer and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{BookBuddy: Deine digitale Bibliothek, geteilt mit Freunden}
- % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
-\cstechrepTitleBib{{\cstechrepTitleTex}}
+\cstechrepTitleTex{BookBuddy: Deine digitale Bibliothek,\\geteilt mit Freunden}
+\cstechrepTitleBib{BookBuddy: Deine digitale Bibliothek, geteilt mit Freunden}
 
 \cstechrepDepartment{CyberLytics\-/Lab at the Department of Electrical Engineering, Media, and Computer Science}
 %\cstechrepDepartment{CyberLytics\-/Lab an der Fakultät Elektrotechnik, Medien und Informatik} % DE
 \cstechrepInstitution{Ostbayerische Technische Hochschule Amberg\-/Weiden}
-\cstechrepAddress{Amberg, Germany}
-%\cstechrepAddress{Amberg, Deutschland} % DE
-\cstechrepType{Concept Paper}
-%\cstechrepType{Konzeptpapier} % DE
+%\cstechrepAddress{Amberg, Germany}
+\cstechrepAddress{Amberg, Deutschland} % DE
+%\cstechrepType{Concept Paper}
+\cstechrepType{Konzeptpapier} % DE
 \cstechrepYear{2026}
 \cstechrepMonth{5}
 \cstechrepNumber{CL-CP-\cstechrepYear{}-42}
@@ -95,6 +94,7 @@
 \usepackage{fontawesome} % i.a., \faWarning{}
 \usepackage{relsize}     % i.a., \textsmaller{...}
 \usepackage{lipsum}      % for blindtext
+\usepackage{enumitem}
 
 % For the types of users diagram (like an organigram / org chart)
 \usepackage[edges]{forest} % = pgf/TikZ-based package for drawing trees
@@ -129,31 +129,26 @@
 \maketitle
 
 \begin{abstract}
-BookBuddy ist eine Webanwendung zur Verwaltung persönlicher Buchsammlungen. Registrierte Nutzer können Bücher manuell anlegen, ihre Bibliothek verwalten und nach Titeln suchen. Über ein Freundschaftssystem lassen sich Bibliotheken mit anderen Nutzern teilen, sodass gegenseitig Buchsammlungen einsehbar sind.                                      
+BookBuddy ist eine Webanwendung zur Verwaltung und gemeinschaftlichen Nutzung physischer Buchbestände. Nutzende können ihre eigene Bibliothek manuell oder über eine ISBN-Eingabe erfassen, nach Titeln suchen und den Ausleihstatus einzelner Bücher verwalten. Über ein geschlossenes Freundschaftssystem lassen sich Bibliotheken innerhalb eines persönlichen Kreises teilen, wodurch sowohl Verfügbarkeit als auch Besitzverhältnisse transparent werden.
 
-Technologisch basiert die Anwendung auf einem .NET-Backend, das über eine REST-API mit einem Vue-basierten Frontend kommuniziert. Benutzerdaten, Bibliotheken und Freundschaftsbeziehungen werden in einer relationalen Microsoft SQL Server-Datenbank gespeichert. Docker Compose wird eingesetzt, um die einzelnen Dienste gebündelt bereitzustellen und den Betrieb zu vereinfachen.
+Die Anwendung wird mit einem ASP.NET-Core-Backend umgesetzt und kommuniziert über eine REST-API mit einem Vue-basierten Frontend. Persistente Daten, beispielsweise Benutzerdaten, Buchbestände, Freundschaftsbeziehungen und Ausleihinformationen, werden in einer relationalen Microsoft-SQL-Server-Datenbank gespeichert. Für die lokale Entwicklung und Bereitstellung der einzelnen Komponenten wird Docker Compose verwendet.
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
 % http://www.computer.org/mc/keywords/keywords.htm
-%\begin{IEEEkeywords}
-%template; lorem ipsum.
-%\end{IEEEkeywords}
+\begin{IEEEkeywords}
+Buchverwaltung; ISBN-Suche; Ausleihverwaltung; Freundschaftssystem; Zugriffskontrolle; Webanwendung; REST API; Vue.js; ASP.NET Core; Docker Compose; Microsoft SQL Server
+\end{IEEEkeywords}
 
-\section{Introduction \textbar{} Background and Motivation \textbar{} Mission Statement \textbar{} Elevator Pitch}
+\section{Einleitung und Motivation}
 
-The cs-techrep formatting is adopted both from \textsmaller{IEEE} \cite{ieee2018formattingrules} and \textsmaller{IARIA} \cite{iaria2014formattingrules} styles.
-The cs-techrep \LaTeX\ class is based on \textsmaller{IEEE}tran class \cite{ieee2015howto}.
-In addition, be aware of the supplementary \textsmaller{IARIA} editorial rules \cite{iaria2009editorialrules} \faWarning{} that provide a beginner-friendly set of further advices.
-It is recommended to use a grammar tool, e.\,g., the \texttt{LanguageTool} \cite{languagetool} browser plugin in combination with \texttt{Overleaf} \cite{overleaf}.
+BookBuddy richtet sich an Menschen mit ähnlichem Buchgeschmack, die ihre gesammelten Bücher miteinander teilen möchten. Im Mittelpunkt steht die Möglichkeit, die eigene Büchersammlung systematisch zu inventarisieren und diese persönliche Bibliothek ganz einfach mit Freunden zu teilen. So weiß jeder sofort, welche Titel bereits vorhanden sind.
 
-The title of your paper should not exceed two lines \faWarning{}. In exceptional cases, three lines might be allowed. A four-line-title is absolutely forbidden (hint: use the longer form in the abstract).
+Gerade beim Kauf eines neuen Buches stellt sich oft die Frage, ob ein Freund denselben Titel schon besitzt. Mit BookBuddy lässt sich die Bibliothek der Freunde vor Ort durchsuchen. Dadurch werden Doppeltkäufe vermieden, und gleichzeitig entstehen neue Gesprächsanlässe und Empfehlungen innerhalb des Freundeskreises.
 
-For capitalization of titles and section headings, use a web tool like \href{https://capitalizemytitle.com/style/Chicago/}{\texttt{Capitalize My Title}} \faWarning{} with the option \texttt{Chicago} for capitalization rules by Chicago Manual of Style (\textsmaller{CMOS}).
+Auch der Ausleihprozess wird durch BookBuddy deutlich vereinfacht. Nutzer sehen sofort, ob ein Buch verfügbar ist oder gerade verliehen wurde und ggf. an wen. Besitzer behalten den Überblick an wen sie welches Buch ausgeliehen haben.
 
-The pipe symbol \textquote{\textbar{}} in the section headings represents alternatives! Choose one and remove the others \faWarning{}. The selectively provided quoted terms are special German alternatives. You may deviate from the structure of this example document and its exemplary section headings.
-
-The introduction needs to be written from perspective of a subject-matter expert \faWarning{} and NOT from a technical perspective. Provide the USPs of your intended software product (in German: \textquote{fachliche Alleinstellungsmerkmale}).
+BookBuddy schafft damit eine übersichtliche Art, Bücher gemeinschaftliche zu organisieren. Dabei steht besonders der Austausch im echten Leben im Mittelpunkt: Die App unterstützt Gespräche unter Freunden, indem sie sichtbar macht, welche Bücher bereits vorhanden sind und welche sich zum Ausleihen anbieten.
 
 \section{Optional: Related Work}
 \lipsum[2]
@@ -162,79 +157,108 @@ The introduction needs to be written from perspective of a subject-matter expert
 Before diving into a list of requirements, you might provide a narrative of your functional goals and context, if an adequate description exceeds the introduction section.
 
 You might introduce user roles \faWarning{} (cf.\ Fig.\,\ref{fig:TypeOfUsers}). You could also introduce full-fledged personas. The lightweight alternative to personas are simple named users, which you might introduce without methodological fuss like this: \textquote{The user stories are described based on the users Nico and Isabelle. Nico is a fan of ... and always wants to ..., but lacks ...\,. Isabelle is a ... who is always ... and ...\,.}
-
-\begin{figure}[htbp!]
-	\centering
-	\begin{forest}
-		for tree={draw,rounded corners,align=center},
-		forked edges,
-		[User
-		[Student]
-		[Teacher
-		[Director]
-		[Course Teacher]
-		]
-		[Staff]
-		]
-		\node [fit=(current bounding box.south east) (current bounding box.north west)] {};
-	\end{forest}
-	\caption{Types of Users}
-	\label{fig:TypeOfUsers}
-\end{figure}
-
 You might introduce key concepts \faWarning{} and terms. 
 You might present your own UI prototypes, if these are not covered by screenshots under related work.
 You might provide a glossary, in DDD known as ubiquitous language.
 
+\section{Funktionale Anforderungen}
 
-\section{Functional Requirements \textbar{}\\User Stories \textbar{} Use Cases}
+Die funktionalen Anforderungen werden als Use Cases beschrieben und nach der MoSCoW-Methode priorisiert.  
 
-In case of user stories (agile) use the definition of ready (DoR) \faWarning{} that I provided you in the exercise sheet as checklist for the quality of your user stories. In case of use cases (traditional) use at least the elementary business process (EBP) test and the boss test as quality checks.
-
-You might group the user stories or use cases by the MuSCoW \faWarning{} method.
-For both styles, each functional requirement should have a compact title that represents an action.
-
-The user story format \faWarning{} is: As a [type of user], I want [an action] so that [a benefit / a value]. However, the user story is incomplete without a list of acceptance criteria \faWarning{}, which could be specified in a semi-structured Given-When-Then format. Apply user story splitting \faWarning{} method for right sizing your user stories.
-
+% ===============================================================
 \subsection{MUST}
 
-\begin{enumerate}[{UC}1]
-\item \textbf{Buch manuell anlegen}: Der Nutzende kann durch Eingabe eines Titels und Autor*in ein Buch zu seiner Bibliothek hinzufügen.
-\item \textbf{eigene Bücher einsehbar}: Der Nutzende kann seine Bibliothek sehen.
-\item \textbf{Freunde verknüpfen}: Der Nutzende will Freunden erlauben seine Bibliothek zu sehen.
-\item \textbf{Bücher der Freunde einsehbar}: Der Nutzende kann die Bücher seiner Freunde sehen.
-\item \textbf{Buch suchen}: Der Nutzende kann nach einem bestimmten Tittel suchen und bekommt entsprechende Bücher angezeigt.
-\item \textbf{Registrierung}: der Nutzende will ein neues Konto anlegen
+\begin{enumerate}[label={M-\arabic*}]
+
+% ---------------------------------------------------------------
+\item \textbf{Konto registrieren und anmelden}
+
+Nutzer*innen müssen ein Konto erstellen und sich anmelden können, damit Bibliotheken eindeutig Personen zugeordnet werden können.
+
 \begin{itemize}
-	\item Akteure: Nutzer*in und System
-	\item Vorbedingungen: -
-	\item Fachlicher Auslöser: der Nutzende will ein Konto haben
-	\item Ablauf Normalfall
-	\begin{itemize}[]
-		\item 1 der Nutzende navigiert zur Registrierungs-Maske
-		\item 2 der Nutzende gibt einen gewünschten Benutzernamen und zweimal ein Passwort ein
-		\item 3 das System überprüft die Eingaben
-		\item 4 das System legt ein neues Konto an
-		\item 5 das System leitet den Nutzenden zu seinem Konto weiter
-	\end{itemize}
-	\item Erweiterungen
-	\begin{itemize}[]
-		\item 3a der Benutzername ist schon vergeben
-			\begin{itemize}[]
-			\item 3a1 das System gibt eine Warnmeldung aus
-			\item 3a2 der Nutzende muss einen neuen Benutzernamen wählen
-			\end{itemize}
-		\item 3b das Passwort ist zu schwach
-			\begin{itemize}[]
-			\item 3b1 das System gibt eine Warnmeldung aus
-			\item 3b2 der Nutzende muss einen neues Passwort wählen
-			\end{itemize}
-		\item 3c das Passwort ist zweimal unterschiedlich eingegeben worden
-			\begin{itemize}[]
-			\item 3c1 das System gibt eine Warnmeldung aus
-			\item 3c2 der Nutzende muss das Passwort nochmal korrekt eingeben
-			\end{itemize}
-	\end{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingungen:} Für die Registrierung besteht noch kein Konto; für den Login besteht bereits ein Konto.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in registriert sich mit Telefonnummer und Passwort.
+        \item Das System validiert die Eingaben und legt das Konto an.
+        \item Die Nutzer*in meldet sich mit Telefonnummer und Passwort an.
+        \item Das System erstellt eine Sitzung und leitet zur eigenen Bibliothek weiter.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Bereits verwendete Telefonnummern, ungültige Eingaben oder falsche Zugangsdaten werden mit geeigneten Fehlermeldungen angezeigt.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Buch manuell zur eigenen Bibliothek hinzufügen}
+
+Nutzer*innen können ein Buch durch Eingabe der wichtigsten Daten zur eigenen Bibliothek hinzufügen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in öffnet die Funktion \enquote{Buch hinzufügen}.
+        \item Sie gibt mindestens Titel und Autor*in ein.
+        \item Das System validiert die Pflichtfelder.
+        \item Das Buch wird gespeichert und in der eigenen Bibliothek angezeigt.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Fehlen Titel oder Autor*in, markiert das System die betroffenen Felder und verhindert das Speichern.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Eigene Bibliothek einsehen}
+
+Nutzer*innen können alle von ihnen gespeicherten Bücher in einer Übersicht anzeigen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in öffnet ihre Bibliothek.
+        \item Das System lädt alle eigenen Bücher.
+        \item Die Bücher werden als Liste mit Titel und Autor*in angezeigt.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Ist die Bibliothek leer, zeigt das System einen Hinweis und einen Link zu \enquote{Buch hinzufügen}.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Freundschaft herstellen}
+
+Nutzer*innen können andere registrierte Nutzer*innen finden und eine Freundschaft herstellen, damit Bibliotheken gegenseitig sichtbar werden.
+
+\begin{itemize}
+    \item \textit{Akteure:} Anfragende Nutzer*in, empfangende Nutzer*in, System
+    \item \textit{Vorbedingungen:} Beide Personen sind registriert; die anfragende Person ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in sucht eine andere Person über deren Telefonnummer.
+        \item Das System zeigt den passenden registrierten Account an.
+        \item Die Nutzer*in sendet eine Freundschaftsanfrage.
+        \item Das System speichert die Anfrage als \enquote{ausstehend}.
+        \item Die empfangende Person nimmt die Anfrage an.
+        \item Das System setzt die Freundschaft auf \enquote{aktiv}.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Wird kein Account gefunden oder besteht bereits eine Freundschaft bzw. Anfrage, verhindert das System eine doppelte Anfrage.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Bibliothek von Freund*innen einsehen}
+
+Nutzer*innen können die Bibliotheken bestätigter Freund*innen anzeigen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt und hat mindestens eine bestätigte Freundschaft.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in öffnet die Freundesübersicht.
+        \item Sie wählt eine befreundete Person aus.
+        \item Das System lädt deren Bibliothek.
+        \item Die Bücher werden als Liste mit Titel und Autor*in angezeigt.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Hat die befreundete Person keine Bücher, zeigt das System einen entsprechenden Hinweis.
 \end{itemize}
 
 \item \textbf{Login}: der Nutzende will sich bei seinem Konto anmelden
@@ -259,34 +283,175 @@ The user story format \faWarning{} is: As a [type of user], I want [an action] s
 \end{itemize}
 \end{enumerate}
 
-$\ldots$
-
+% ===============================================================
 \subsection{SHOULD}
 
-\begin{enumerate}[{UC}1]
-	\item \textbf{Buch mit ISBN anlegen}: Der Nutzende kann Bücher hinzufügen durch Eingabe einer ISBN.
-	\item \textbf{Buch als ausgeliehen markieren}: Der Nutzende kann vermerken, wem er sein Buch ausgeliehen hat. Bei anderen wird das Buch als ausgeliehen angezeigt.
-	\item \textbf{Bücher filtern nach Besitzendem}: 
-	\item \textbf{Details zu Büchern sichtbar}: Klappentext, Cover, Seitenzahl, Teil einer Serie und Genre können angezeigt werden. 
+\begin{enumerate}[label={S-\arabic*}]
+
+% ---------------------------------------------------------------
+\item \textbf{Ausloggen}
+
+Nutzer*innen können ihre aktive Sitzung beenden.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in wählt \enquote{Ausloggen}.
+        \item Das System beendet die Sitzung und löscht den entsprechenden Session-Token.
+        \item Die Nutzer*in wird zur Login-Maske weitergeleitet.
+    \end{itemize}
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Buch per ISBN hinzufügen}
+
+Nutzer*innen können ein Buch über eine ISBN hinzufügen; Metadaten werden automatisch über eine externe API geladen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System, externe Buch-API
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in gibt eine ISBN ein.
+        \item Das System validiert das Format und fragt eine externe Buch-API ab.
+        \item Das System zeigt gefundene Metadaten wie Titel, Autor*in und Cover an.
+        \item Nach Bestätigung speichert das System das Buch.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Bei ungültiger ISBN oder fehlendem API-Ergebnis bietet das System die manuelle Eingabe an.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Buchdetails einsehen}
+
+Nutzer*innen können Detailinformationen zu einem sichtbaren Buch anzeigen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Das Buch befindet sich in der eigenen oder einer freigegebenen Bibliothek.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in wählt ein Buch aus einer Bibliotheksliste aus.
+        \item Das System zeigt verfügbare Details wie Cover, Beschreibung, Seitenzahl, Genre und Ausleihstatus.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Fehlende Informationen werden ausgeblendet oder mit \enquote{Keine Angabe} gekennzeichnet.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Buch bearbeiten und entfernen}
+
+Nutzer*innen können eigene Bücher korrigieren oder aus ihrer Bibliothek löschen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt und besitzt das Buch.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in öffnet ein eigenes Buch.
+        \item Sie bearbeitet die Angaben oder wählt \enquote{Buch entfernen}.
+        \item Das System validiert Änderungen bzw. fordert vor dem Löschen eine Bestätigung an.
+        \item Das System speichert die Änderung oder entfernt das Buch dauerhaft.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Ungültige Pflichtfelder verhindern das Speichern; bei Abbruch des Löschdialogs bleibt das Buch erhalten.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Bücher suchen}
+
+Nutzer*innen können über die eigene Bibliothek und die Bibliotheken bestätigter Freund*innen hinweg suchen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in gibt einen Suchbegriff ein.
+        \item Das System durchsucht Titel und Autor*innen in allen sichtbaren Bibliotheken.
+        \item Treffer werden gruppiert nach Besitzer*in angezeigt.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Gibt es keine Treffer, zeigt das System \enquote{Keine Bücher gefunden}.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Ausleihstatus verwalten}
+
+Nutzer*innen können festhalten, dass ein Buch verliehen wurde. Sowohl die besitzende als auch die ausleihende Person können den Ausleihstatus aktualisieren oder beenden.
+
+\begin{itemize}
+    \item \textit{Akteure:} Besitzer*in, ausleihende Nutzer*in, System
+    \item \textit{Vorbedingung:} Das Buch gehört der Besitzer*in; die ausleihende Person ist im System auswählbar.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Besitzer*in wählt ein eigenes Buch aus.
+        \item Sie markiert es als ausgeliehen und wählt die ausleihende Person.
+        \item Das System speichert den Ausleihvermerk.
+        \item Das Buch wird in sichtbaren Bibliotheken als ausgeliehen gekennzeichnet.
+        \item Sowohl Besitzer*in als auch ausleihende Nutzer*in können den Ausleihstatus ändern oder die Ausleihe beenden.
+    \end{itemize}
+    \item \textit{Ausnahmen:}
+    \begin{itemize}
+        \item Wird die Ausleihe beendet, entfernt das System den Ausleihvermerk und zeigt das Buch wieder als verfügbar an.
+        \item Nur die Besitzer*in und die eingetragene ausleihende Person dürfen den Ausleihstatus ändern.
+    \end{itemize}
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Freundesliste und Anfragen verwalten}
+
+Nutzer*innen können bestätigte Freundschaften und offene Anfragen übersichtlich einsehen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in öffnet die Freundesübersicht.
+        \item Das System zeigt bestätigte Freundschaften sowie eingehende und ausgehende Anfragen.
+        \item Die Nutzer*in kann Anfragen annehmen oder ablehnen.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Gibt es keine Freundschaften oder Anfragen, zeigt das System einen passenden Hinweis.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Freundschaft beenden}
+
+Nutzer*innen können eine bestehende Freundschaft auflösen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Vorbedingung:} Es besteht eine bestätigte Freundschaft.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in wählt in der Freundesübersicht \enquote{Freundschaft beenden}.
+        \item Das System fordert eine Bestätigung an.
+        \item Nach Bestätigung entfernt das System die Freundschaft.
+        \item Beide Personen können die Bibliothek der jeweils anderen Person nicht mehr einsehen.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Wird der Dialog abgebrochen, bleibt die Freundschaft bestehen.
+\end{itemize}
+
 \end{enumerate}
 
-$\ldots$
+% ===============================================================
 \subsection{COULD}
 
-\begin{enumerate}[{UC}1]
-	\item \textbf{Bücher filtern nach Autor*in und Genre}: Der Nutzende kann Bücher nach Autor*in und Genre suchen.
-	\item \textbf{Nutzerprofil bearbeitbar}: Es kann ein Anzeigename und Bild festgelegt werden, sowie das Passwort geändert werden.
-	\item \textbf{Bücher mit Externen teilen}: Der Nutzende kann einen Link zu seiner Bücherliste erstellen, die auch ohne Account einsehbar ist.
-	\item \textbf{Bücher gruppieren}: Der Nutzende kann Bücher Tags geben, nachdenen er auch filtern kann.
-	\item \textbf{Bücher nur für bestimmte Freunde sichtbar}: Der Nutzende kann bei seinen Bücher bestimmen, für welche Freunde sie sichtbar sind.
+\begin{enumerate}[label={C-\arabic*}]
+    \item \textbf{Lesestatus markieren:} Nutzer*innen können Bücher als \enquote{Möchte ich lesen} markieren.
+    \item \textbf{Konto löschen:} Nutzer*innen können ihr Konto samt gespeicherter Daten dauerhaft löschen.
+    \item \textbf{Profil bearbeiten:} Nutzer*innen können Anzeigenamen und Passwort ändern.
+    \item \textbf{Bibliothek extern teilen:} Nutzer*innen können einen öffentlichen Link zu ihrer Bücherliste erstellen.
+    \item \textbf{Sichtbarkeit pro Buch einschränken:} Nutzer*innen können festlegen, welche Freund*innen einzelne Bücher sehen dürfen.
+    \item \textbf{Anzeigenamen von Freund*innen anpassen:} Nutzer*innen können eigene Spitznamen für Freund*innen vergeben.
 \end{enumerate}
-$\ldots$
+
+% ===============================================================
 \subsection{WONT}
-\begin{enumerate}[{UC}1]
-	\item \textbf{Bewertung und Empfehlungen}: den Bücher können Sterne gegeben werden.
-	\item \textbf{Buch-Vormerkung}: Es ist sichtbar, ob und von wem das Buch gerade ausgeliehen ist. Das Buch kann vorgemerkt werden.
+
+\begin{enumerate}[label={W-\arabic*}]
+    \item \textbf{Bewertungen und Empfehlungen:} Bücher können nicht bewertet werden und das System erzeugt keine automatischen Empfehlungen.
+    \item \textbf{Buch vormerken:} Nutzer*innen können ausgeliehene Bücher vorerst nicht vormerken oder automatische Benachrichtigungen zur Verfügbarkeit erhalten.
 \end{enumerate}
-$\ldots$
 
 \section{Optional: Non-Functional Requirements}
 \lipsum[3]
