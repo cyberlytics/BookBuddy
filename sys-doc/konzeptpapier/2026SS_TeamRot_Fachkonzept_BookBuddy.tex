@@ -160,22 +160,25 @@ Die funktionalen Anforderungen werden als Use Cases beschrieben und nach der MoS
 \begin{enumerate}[label={M-\arabic*}]
 
 % ---------------------------------------------------------------
-\item \textbf{Konto registrieren und anmelden}
+\item \textbf{Benutzer anmelden}
 
-Nutzer*innen müssen ein Konto erstellen und sich anmelden können, damit Bibliotheken eindeutig Personen zugeordnet werden können.
+Um mit der Anwendung interagieren zu können, müssen sich die Benutzer an ihrem Benutzerkonto anmelden.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in, System
-    \item \textit{Vorbedingungen:} Für die Registrierung besteht noch kein Konto; für den Login besteht bereits ein Konto.
+    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Vorbedingungen:} Für den Benutzer exsistiert bereits ein Benutzerkonto. Am System ist momentan kein Benutzer angemeldet.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in registriert sich mit Telefonnummer und Passwort.
-        \item Das System validiert die Eingaben und legt das Konto an.
-        \item Die Nutzer*in meldet sich mit Telefonnummer und Passwort an.
-        \item Das System erstellt eine Sitzung und leitet zur eigenen Bibliothek weiter.
+        \item Der Benutzer öffnet die Anwendung
+        \item Das System erkennt, dass kein Benutzer angemeldet ist leitet auf die Anmeldeseite um.
+        \item Der Benutzer trägt seine Zugangsdaten (Benutzername und Passwort) ein und wählt die Anmelden-Schaltfläche.
+        \item Das System verifiziert die Eingaben und leitet zur gemeinsamen Bibliothek weiter.
     \end{itemize}
-    \item \textit{Ausnahmen:} Bereits verwendete Telefonnummern, ungültige Eingaben oder falsche Zugangsdaten werden mit geeigneten Fehlermeldungen angezeigt.
+    \item \textit{Ausnahmen:} Trägt der Benutzer falsche Daten ein, weißt das Sysetm den Benutzer auf den fehlgeschlagenen Login-Versuch hin und lässt den Benutzer erneut seine Anmeldedaten eingeben.
+    \item \textit{Anmerkungen:} Bis die Registrierung fertiggestellt ist, werden die Benutzerkonten durch die Entwickler angelegt. In einer weiteren Projektausbaustufe kann die Sitzung auch nach Beenden der Anwendung bestehen bleiben.
 \end{itemize}
+
+Für alle weiteren Use-Cases (bis auf Registrierung) gilt ein angemeldet Benutzer als Vorbedingung.
 
 % ---------------------------------------------------------------
 \item \textbf{Buch manuell zur eigenen Bibliothek hinzufügen}
@@ -218,18 +221,19 @@ Nutzer*innen können alle von ihnen gespeicherten Bücher in einer Übersicht an
 Nutzer*innen können andere registrierte Nutzer*innen finden und eine Freundschaft herstellen, damit Bibliotheken gegenseitig sichtbar werden.
 
 \begin{itemize}
-    \item \textit{Akteure:} Anfragende Nutzer*in, empfangende Nutzer*in, System
-    \item \textit{Vorbedingungen:} Beide Personen sind registriert; die anfragende Person ist eingeloggt.
+    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Vorbedingungen:} Der Freund hat ein Benutzerkonto. Der Benutzername ist bekannt.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in sucht eine andere Person über deren Telefonnummer.
-        \item Das System zeigt den passenden registrierten Account an.
-        \item Die Nutzer*in sendet eine Freundschaftsanfrage.
-        \item Das System speichert die Anfrage als \enquote{ausstehend}.
-        \item Die empfangende Person nimmt die Anfrage an.
-        \item Das System setzt die Freundschaft auf \enquote{aktiv}.
+        \item Der Benutzer wechselt zu seiner Profilseite.
+        \item Der Benutzer wählt im Freundesbereich die Schaltfläche "Freundschaft hinzufügen".
+        \item Der Benutzer trägt den Benutzernamen (oder einen Teil) des Freundes in die Eingabemaske ein.
+        \item Das System zeigt die passenden Benutzerkonten an.
+        \item Die Benutzer wählt den passenden Eintrag aus und kann einen Spitznamen vergeben.
+        \item Das System speichert die Freundschaft.
     \end{itemize}
-    \item \textit{Ausnahmen:} Wird kein Account gefunden oder besteht bereits eine Freundschaft bzw. Anfrage, verhindert das System eine doppelte Anfrage.
+    \item \textit{Ausnahmen:} Wird kein Benutzer gefunden oder besteht bereits eine Freundschaft, weist das System darauf hin.
+    \item \textit{Erweiterung:} bei Implementierung von \ref{uc:friendrequest}: Freundschaften müssen erst vom Freund bestätigt werden. Besteht bereits eine Freundschaftsanfrage weist das System darauf hin.
 \end{itemize}
 
 % ---------------------------------------------------------------
@@ -250,48 +254,12 @@ Nutzer*innen können die Bibliotheken bestätigter Freund*innen anzeigen.
     \item \textit{Ausnahmen:} Hat die befreundete Person keine Bücher, zeigt das System einen entsprechenden Hinweis.
 \end{itemize}
 
-\item \textbf{Login}: der Nutzende will sich bei seinem Konto anmelden
-\begin{itemize}
-	\item Akteure: Nutzer*in und System
-	\item Vorbedingungen: -
-	\item Fachlicher Auslöser: der Nutzende will sein Konto sehen
-	\item Ablauf Normalfall
-		\begin{itemize}[]
-			\item 1 der Nutzende navigiert zur Login-Maske
-			\item 2 der Nutzende gibt seinen Benutzernamen und Passwort ein
-			\item 3 das System überprüft die Eingaben
-			\item 4 das System leitet den Nutzenden zur Startseite seines Konto weiter
-		\end{itemize}
-	\item Erweiterungen
-		\begin{itemize}[]
-			\item 3a der Benutzername oder Passwort ist falsch 
-				\begin{itemize}[]
-				\item 3a1 das System gibt eine Warnmeldung aus und bietet Hinweise auf Registrierung und Passwort zurücksetzen an 
-				\end{itemize}
-		\end{itemize}
-\end{itemize}
 \end{enumerate}
 
 % ===============================================================
 \subsection{SHOULD}
 
 \begin{enumerate}[label={S-\arabic*}]
-
-% ---------------------------------------------------------------
-\item \textbf{Ausloggen}
-
-Nutzer*innen können ihre aktive Sitzung beenden.
-
-\begin{itemize}
-    \item \textit{Akteure:} Nutzer*in, System
-    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
-    \item \textit{Normalfall:}
-    \begin{itemize}
-        \item Die Nutzer*in wählt \enquote{Ausloggen}.
-        \item Das System beendet die Sitzung und löscht den entsprechenden Session-Token.
-        \item Die Nutzer*in wird zur Login-Maske weitergeleitet.
-    \end{itemize}
-\end{itemize}
 
 % ---------------------------------------------------------------
 \item \textbf{Buch per ISBN hinzufügen}
@@ -333,7 +301,7 @@ Nutzer*innen können Detailinformationen zu einem sichtbaren Buch anzeigen.
 Nutzer*innen können eigene Bücher korrigieren oder aus ihrer Bibliothek löschen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in, System
+    \item \textit{Akteure:} Nutzer*in
     \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt und besitzt das Buch.
     \item \textit{Normalfall:}
     \begin{itemize}
@@ -342,7 +310,7 @@ Nutzer*innen können eigene Bücher korrigieren oder aus ihrer Bibliothek lösch
         \item Das System validiert Änderungen bzw. fordert vor dem Löschen eine Bestätigung an.
         \item Das System speichert die Änderung oder entfernt das Buch dauerhaft.
     \end{itemize}
-    \item \textit{Ausnahmen:} Ungültige Pflichtfelder verhindern das Speichern; bei Abbruch des Löschdialogs bleibt das Buch erhalten.
+    \item \textit{Ausnahmen:} Ungültige Pflichtfelder verhindern das Speichern; bei Abbruch des Löschdialogs bleibt das Buch erhalten. Ist das Buch derzeit verliehen, zeigt das System einen Warnhinweis.
 \end{itemize}
 
 % ---------------------------------------------------------------
@@ -386,7 +354,7 @@ Nutzer*innen können festhalten, dass ein Buch verliehen wurde. Sowohl die besit
 \end{itemize}
 
 % ---------------------------------------------------------------
-\item \textbf{Freundesliste und Anfragen verwalten}
+\item \textbf{Freundesliste und Anfragen verwalten}\label{uc:friendrequest}
 
 Nutzer*innen können bestätigte Freundschaften und offene Anfragen übersichtlich einsehen.
 
@@ -420,6 +388,44 @@ Nutzer*innen können eine bestehende Freundschaft auflösen.
     \item \textit{Ausnahmen:} Wird der Dialog abgebrochen, bleibt die Freundschaft bestehen.
 \end{itemize}
 
+% ---------------------------------------------------------------
+\item \textbf{Benutzerkonto erstellen / registrieren}
+
+Um die Anwendung nutzen zu können, müssen potenzielle Benutzer ein Benutzerkonto anlegen.
+
+\begin{itemize}
+    \item \textit{Akteure:} potenzieller Nutzer*in
+    \item \textit{Vorbedingungen:} Der potenzielle Benutzer hat noch kein Benutzerkonto erstellt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Der Benutzer öffnet die Anwendung
+        \item Das System erkennt, dass kein Benutzer angemeldet ist leitet auf die Anmeldeseite um.
+        \item Der Benutzer wählt die Registrieren-Schaltfläche.
+        \item Das System frägt Benutzername und Passwort ab.
+        \item Der Benutzer wählt einen Benutzername und trägt ein (sicheres) Passwort ein.
+        \item Das System validiert die eingegeben Daten, erzeugt ein Benutzerkonto und informiert den Benutzer.
+        \item Das System leitet zur (leeren) gemeinsamen Bibliothek weiter.
+    \end{itemize}
+    \item \textit{Ausnahmen:} Der Benutzername ist bereits vergeben. Das System verlangt einen neuen Benutzernamen.
+    \item \textit{Anmerkungen:} In dieser Projektausbaustufe wird systemseitig nicht auf ein sicheres Passwort geprüft.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Ausloggen}
+
+Nutzer*innen können ihre aktive Sitzung beenden.
+
+\begin{itemize}
+    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Nutzer*in wählt die Abmelden-Schaltfläche.
+        \item Das System beendet die Sitzung.
+        \item Das System leitet die Nutzer*in wird zur Login-Maske weiter.
+    \end{itemize}
+\end{itemize}
+
 \end{enumerate}
 
 % ===============================================================
@@ -430,8 +436,8 @@ Nutzer*innen können eine bestehende Freundschaft auflösen.
     \item \textbf{Konto löschen:} Nutzer*innen können ihr Konto samt gespeicherter Daten dauerhaft löschen.
     \item \textbf{Profil bearbeiten:} Nutzer*innen können Anzeigenamen und Passwort ändern.
     \item \textbf{Bibliothek extern teilen:} Nutzer*innen können einen öffentlichen Link zu ihrer Bücherliste erstellen.
-    \item \textbf{Sichtbarkeit pro Buch einschränken:} Nutzer*innen können festlegen, welche Freund*innen einzelne Bücher sehen dürfen.
-    \item \textbf{Anzeigenamen von Freund*innen anpassen:} Nutzer*innen können eigene Spitznamen für Freund*innen vergeben.
+    \item \textbf{Sichtbarkeit pro Buch einschränken:} Nutzer*innen können festlegen, welche Freund*innen einzelne Bücher sehen dürfen. Es besteht die Möglichkeit private Bücher einzupflegen.
+    \item \textbf{Anzeigenamen von Freund*innen anpassen:} Nutzer*innen können den Spitznamen / Anzeigenamen eines Freund*innen anpassen.
 \end{enumerate}
 
 % ===============================================================
