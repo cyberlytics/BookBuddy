@@ -144,11 +144,11 @@ Buchverwaltung; ISBN-Suche; Ausleihverwaltung; Freundschaftssystem; Zugriffskont
 
 BookBuddy richtet sich an Menschen mit ähnlichem Buchgeschmack, die ihre gesammelten Bücher miteinander teilen möchten. Im Mittelpunkt steht die Möglichkeit, die eigene Büchersammlung systematisch zu inventarisieren und diese persönliche Bibliothek ganz einfach mit Freunden zu teilen. So weiß jeder sofort, welche Titel bereits vorhanden sind.
 
-Gerade beim Kauf eines neuen Buches stellt sich oft die Frage, ob ein Freund denselben Titel schon besitzt. Mit BookBuddy lässt sich die Bibliothek der Freunde vor Ort durchsuchen. Dadurch werden Doppeltkäufe vermieden, und gleichzeitig entstehen neue Gesprächsanlässe und Empfehlungen innerhalb des Freundeskreises.
+Gerade beim Kauf eines neuen Buches stellt sich oft die Frage, ob ein Freund denselben Titel schon besitzt. Mit BookBuddy lässt sich die Bibliothek der Freunde vor Ort durchsuchen. Dadurch werden Doppelkäufe vermieden, und gleichzeitig entstehen neue Gesprächsanlässe und Empfehlungen innerhalb des Freundeskreises.
 
 Auch der Ausleihprozess wird durch BookBuddy deutlich vereinfacht. Nutzer sehen sofort, ob ein Buch verfügbar ist oder gerade verliehen wurde und ggf. an wen. Besitzer behalten den Überblick an wen sie welches Buch ausgeliehen haben.
 
-BookBuddy schafft damit eine übersichtliche Art, Bücher gemeinschaftliche zu organisieren. Dabei steht besonders der Austausch im echten Leben im Mittelpunkt: Die App unterstützt Gespräche unter Freunden, indem sie sichtbar macht, welche Bücher bereits vorhanden sind und welche sich zum Ausleihen anbieten.
+BookBuddy schafft damit eine übersichtliche Art, Bücher gemeinschaftlich zu organisieren. Dabei steht besonders der Austausch im echten Leben im Mittelpunkt: Die App unterstützt Gespräche unter Freunden, indem sie sichtbar macht, welche Bücher bereits vorhanden sind und welche sich zum Ausleihen anbieten.
 
 \section{Funktionale Anforderungen}
 
@@ -166,7 +166,7 @@ Um mit der Anwendung interagieren zu können, müssen sich die Benutzer an ihrem
 
 \begin{itemize}
     \item \textit{Akteure:} Benutzer
-    \item \textit{Vorbedingungen:} Für den Benutzer exsistiert bereits ein Benutzerkonto. Am System ist momentan kein Benutzer angemeldet.
+    \item \textit{Vorbedingungn:} Für den Benutzer existiert bereits ein Benutzerkonto. Am System ist momentan kein Benutzer angemeldet.
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer öffnet die Anwendung
@@ -174,7 +174,7 @@ Um mit der Anwendung interagieren zu können, müssen sich die Benutzer an ihrem
         \item Der Benutzer trägt seine Zugangsdaten (Benutzername und Passwort) ein und wählt die Anmelden-Schaltfläche.
         \item Das System verifiziert die Eingaben und leitet zur gemeinsamen Bibliothek weiter.
     \end{itemize}
-    \item \textit{Ausnahmen:} Trägt der Benutzer falsche Daten ein, weißt das Sysetm den Benutzer auf den fehlgeschlagenen Login-Versuch hin und lässt den Benutzer erneut seine Anmeldedaten eingeben.
+    \item \textit{Ausnahmen:} Trägt der Benutzer falsche Daten ein, weist das Sysetm den Benutzer auf den fehlgeschlagenen Login-Versuch hin und lässt den Benutzer seine Anmeldedaten erneut eingeben.
     \item \textit{Anmerkungen:} Bis die Registrierung fertiggestellt ist, werden die Benutzerkonten durch die Entwickler angelegt. In einer weiteren Projektausbaustufe kann die Sitzung auch nach Beenden der Anwendung bestehen bleiben.
 \end{itemize}
 
@@ -191,9 +191,9 @@ Die Benutzer können ein Buch durch Eingabe der wichtigsten Daten zur eigenen Bi
     \begin{itemize}
         \item Der Benutzer wechselt zu \enquote{Meine Bücher}
         \item Der Benutzer wählt die Hinzufügen-Schaltfläche.
-        \item Das System bietet öffnet eine Eingabemaske für Titel, Autor und ISBN.
+        \item Das System bietet eine Eingabemaske für Titel, Autor und ISBN.
         \item Der Benutzer füllt mindestens das Titel-Feld aus.
-        \item Das System speichert das Buch wird gespeichert und in der eigenen Bibliothek angezeigt. Freunde können das Buch ebenfalls sehen.
+        \item Das System speichert das Buch und zeigt es in der eigenen Bibliothek an. Freunde können das Buch ebenfalls sehen.
     \end{itemize}
     \item \textit{Ausnahmen:} Fehlt der Titel, markiert das System das Feld und verhindert das Speichern.
     \item \textit{Anmerkungen:} Identische Bücher können mehrfach hinzugefügt werden.
@@ -229,7 +229,7 @@ Der Anwender kann andere registrierte Benutzer finden und eine Freundschaft hers
         \item Der Benutzer wählt im Freundesbereich die Schaltfläche \enquote{Freundschaft hinzufügen}.
         \item Der Benutzer trägt den Benutzernamen des Freundes (oder einen Teil davon) in die Eingabemaske ein.
         \item Das System zeigt die passenden Benutzerkonten an.
-        \item Die Benutzer wählt einen Eintrag aus und kann einen Spitznamen vergeben.
+        \item Der Benutzer wählt einen Eintrag aus und kann einen Spitznamen vergeben.
         \item Das System speichert die Freundschaft.
     \end{itemize}
     \item \textit{Ausnahmen:} Wird kein Benutzer gefunden oder besteht bereits eine Freundschaft, weist das System darauf hin.
@@ -252,7 +252,7 @@ Der Anwender kann die Bibliotheken von Freunden durchsuchen.
         \item Das System filtert die gemeinsame Bibliothek nach den ausgewählten Freunden und zeigt die Bücher an.
     \end{itemize}
     \item \textit{Ausnahmen:} Hat die befreundete Person keine Bücher, zeigt das System einen entsprechenden Hinweis.
-    \item \textit{Anmerkungen:} Identische Bücher werden mehrfach angezeigt. Einge Gruppierung erfolgt nicht.
+    \item \textit{Anmerkungen:} Identische Bücher werden mehrfach angezeigt. Eine Gruppierung erfolgt nicht.
 \end{itemize}
 
 \end{enumerate}
@@ -265,7 +265,7 @@ Der Anwender kann die Bibliotheken von Freunden durchsuchen.
 % ---------------------------------------------------------------
 \item \textbf{Buch per ISBN hinzufügen}
 
-Der Anwender können ein Buch über eine ISBN hinzufügen; Metadaten werden automatisch über eine externe API geladen.
+Der Anwender kann ein Buch über eine ISBN hinzufügen; Metadaten werden automatisch über eine externe API geladen.
 
 \begin{itemize}
     \item \textit{Akteure:} Benutzer, externe Buch-API
@@ -273,12 +273,12 @@ Der Anwender können ein Buch über eine ISBN hinzufügen; Metadaten werden auto
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer trägt eine ISBN ein.
-        \item Der Benutzer wählt die Schalftfläche \enquote{Buchdaten laden}.
+        \item Der Benutzer wählt die Schaltfläche \enquote{Buchdaten laden}.
         \item Das System validiert das Format und fragt eine externe Buch-API ab.
         \item Das System füllt die Felder wie Titel und Autor. Außerdem wird ein Cover hinzugefügt.
         \item Der Benutzer verändert ggf. die Daten und speichert das Buch ab.
     \end{itemize}
-    \item \textit{Ausnahmen:} Bei ungültiger ISBN oder fehlendem API-Ergebnis informiert das Systen den Benutzer.
+    \item \textit{Ausnahmen:} Bei ungültiger ISBN oder fehlendem API-Ergebnis informiert das System den Benutzer.
     \item \textit{Anmerkungen:} Dieser Use-Case ist eine Erweiterung von \ref{uc:addbook}.
 \end{itemize}
 
@@ -308,7 +308,7 @@ Die Anwender können Daten eigener Bücher korrigieren oder aus ihrer Bibliothek
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer öffnet ein eigenes Buch.
-        \item Sie bearbeitet die Angaben oder wählt \enquote{Buch entfernen}.
+        \item Der Benutzer bearbeitet die Angaben oder wählt \enquote{Buch entfernen}.
         \item Das System validiert Änderungen bzw. fordert vor dem Löschen eine Bestätigung an.
         \item Das System speichert die Änderung oder entfernt das Buch dauerhaft. (Ein entferntes Buch verschwindet auch aus der Liste der Freunde.)
     \end{itemize}
@@ -318,7 +318,7 @@ Die Anwender können Daten eigener Bücher korrigieren oder aus ihrer Bibliothek
 % ---------------------------------------------------------------
 \item \textbf{Bücher suchen}
 
-Die Benutzer können in der Anwendung sämtliche Bücherlisten druchsuchen. Das umfasst die eigene Bibliothek und die gemeinsame Bibliothek mit den Büchern der Freunde.
+Die Benutzer können in der Anwendung sämtliche Bücherlisten durchsuchen. Das umfasst die eigene Bibliothek und die gemeinsame Bibliothek mit den Büchern der Freunde.
 
 \begin{itemize}
     \item \textit{Akteure:} Benutzer
@@ -343,12 +343,12 @@ Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
     \item \textit{Vorbedingung:} Das Buch ist noch nicht anderweitig verliehen.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Eigentümer wählt ein eigenes Buch aus.
+        \item Der Eigentümer wählt ein eigenes Buch aus.
         \item Das System zeigt an, ob es bereits verliehen ist.
-        \item Der Eigentümer wählt die die Schalftfläche \enquote{verleihen}
-        \item Das System frägt ab, an wen das Buch verliehen werden soll.
+        \item Der Eigentümer wählt die Schaltfläche \enquote{verleihen}
+        \item Das System fragt ab, an wen das Buch verliehen werden soll.
         \item Der Eigentümer kann einen Freund auswählen.
-        \item Das System zeigt das Buch als verliehen an. (Es zeigt optinal den Freundesnamen an.)
+        \item Das System zeigt das Buch als verliehen an. (Es zeigt optional den Freundesnamen an.)
     \end{itemize}
     \item \textit{Anmerkungen:}
     \begin{itemize}
@@ -366,9 +366,9 @@ Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
     \item \textit{Vorbedingung:} Das Buch ist noch nicht anderweitig verliehen.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Freund such sich ein Buch aus der Bibliothek des Eigentümers aus.
+        \item Der Freund sucht sich ein Buch aus der Bibliothek des Eigentümers aus.
         \item Das System zeigt an, ob es bereits verliehen ist.
-        \item Der Eigentümer wählt die die Schalftfläche \enquote{leihen}
+        \item Der Freund wählt die Schaltfläche \enquote{leihen}
         \item Das System zeigt das Buch als ausgeliehen an.
     \end{itemize}
     \item \textit{Anmerkung:} Ein Freund kann ein Buch ohne Bestätigung des Eigentümers ausleihen. (Vertrauensbasis!)
@@ -385,8 +385,8 @@ Sowohl der Eigentümer als auch der ausleihende Freund kann ein Buch als zurück
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer wählt das entsprechende Buch aus
-        \item Das System lädt die Buchdaten und bietet eine \enquote{zurückgegeben}- bzw. \enquote{zurückbekommen}-Schalftfläche an.
-        \item Der Benutzer wählt die Schalftfläche aus.
+        \item Das System lädt die Buchdaten und bietet eine \enquote{zurückgegeben}- bzw. \enquote{zurückbekommen}-Schaltfläche an.
+        \item Der Benutzer wählt die Schaltfläche aus.
         \item Das System kennzeichnet das Buch als nicht verliehen.
     \end{itemize}
 \end{itemize}
@@ -402,7 +402,7 @@ Der Benutzer kann bestätigte Freundschaften und offene Anfragen übersichtlich 
     \begin{itemize}
         \item Der Anwender öffnet die Freundesübersicht.
         \item Das System zeigt bestätigte Freundschaften sowie eingehende und ausgehende Anfragen.
-        \item Der Anwender kann Freundschafsanfragen annehmen oder ablehnen.
+        \item Der Anwender kann Freundschaftsanfragen annehmen oder ablehnen.
     \end{itemize}
     \item \textit{Ausnahmen:} Gibt es keine Freundschaften oder Anfragen, zeigt das System einen passenden Hinweis.
 \end{itemize}
@@ -439,9 +439,9 @@ Um die Anwendung nutzen zu können, müssen potenzielle Benutzer ein Benutzerkon
         \item Der Benutzer öffnet die Anwendung
         \item Das System erkennt, dass kein Benutzer angemeldet ist und leitet auf die Anmeldeseite um.
         \item Der Benutzer wählt die Registrieren-Schaltfläche.
-        \item Das System frägt Benutzername und Passwort ab.
-        \item Der Benutzer wählt einen Benutzername und trägt ein (sicheres) Passwort ein.
-        \item Das System validiert die eingegeben Daten, erzeugt ein Benutzerkonto und informiert den Benutzer.
+        \item Das System fragt Benutzername und Passwort ab.
+        \item Der Benutzer wählt einen Benutzernamen und trägt ein (sicheres) Passwort ein.
+        \item Das System validiert die eingegebenen Daten, erzeugt ein Benutzerkonto und informiert den Benutzer.
         \item Das System leitet zur (leeren) gemeinsamen Bibliothek weiter.
     \end{itemize}
     \item \textit{Ausnahmen:} Der Benutzername ist bereits vergeben. Das System verlangt einen neuen Benutzernamen.
@@ -488,7 +488,7 @@ Benutzer können ihre aktive Sitzung beenden.
 \section{Nicht-Funktionale Anforderungen}
 \begin{itemize}
     \item Die Anwendung ist für mobile Geräte optimiert.
-    \item Die Anwendung soll sol gestaltet sein, dass der Anwender sie als Erleichterung wahrnimmt. (Möglichst wenig Pflichtfelder, mehrere Wege zum Aufrufen von Büchern)
+    \item Die Anwendung soll so gestaltet sein, dass die Anwendung als intuitive Erleichterung wahrgenommen wird. (Möglichst wenig Pflichtfelder, mehrere Wege zum Aufrufen von Büchern)
 \end{itemize}
 
 \section{Fachbegriffe und Definitionen}
@@ -496,7 +496,7 @@ Benutzer können ihre aktive Sitzung beenden.
     \item \textbf{Anwender:} Benutzer der Anwendung
     \item \textbf{Freunde:} Andere Anwender, die mit dem aktuellen Anwender verknüpft sind
     \item \textbf{Bibliothek:} Sammlung von Büchern des Anwenders
-    \item \textbf{gemeinsame Bibliothek:} Sammlung aller eigenen Büchern und die der Freunde
+    \item \textbf{gemeinsame Bibliothek:} Sammlung aller eigenen Bücher sowie der Bücher befreundeter Benutzer
     \item \textbf{Eigentümer:} Anwender der das Buch unter eigene Bücher findet.
     \item \textbf{Besitzer:} Befindet sich das Buch beim Eigentümer ist dieser gleichzeitig Besitzer. Hat ein anderer Anwender das Buch ausgeliehen, so wird dieser zum Besitzer.
 \end{itemize}
