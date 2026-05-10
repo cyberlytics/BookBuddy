@@ -129,7 +129,7 @@
 \maketitle
 
 \begin{abstract}
-BookBuddy ist eine Webanwendung zur Verwaltung und gemeinschaftlichen Nutzung physischer Buchbestände. Nutzende können ihre eigene Bibliothek manuell oder über eine ISBN-Eingabe erfassen, nach Titeln suchen und den Ausleihstatus einzelner Bücher verwalten. Über ein geschlossenes Freundschaftssystem lassen sich Bibliotheken innerhalb eines persönlichen Kreises teilen, wodurch sowohl Verfügbarkeit als auch Besitzverhältnisse transparent werden.
+BookBuddy ist eine Webanwendung zur Verwaltung und gemeinschaftlichen Nutzung physischer Buchbestände. Anwender können ihre eigene Bibliothek manuell oder über eine ISBN-Eingabe erfassen, nach Titeln suchen und den Ausleihstatus einzelner Bücher verwalten. Über ein geschlossenes Freundschaftssystem lassen sich Bibliotheken innerhalb eines persönlichen Kreises teilen, wodurch sowohl Verfügbarkeit als auch Besitzverhältnisse transparent werden.
 
 Die Anwendung wird mit einem ASP.NET-Core-Backend umgesetzt und kommuniziert über eine REST-API mit einem Vue-basierten Frontend. Persistente Daten, beispielsweise Benutzerdaten, Buchbestände, Freundschaftsbeziehungen und Ausleihinformationen, werden in einer relationalen Microsoft-SQL-Server-Datenbank gespeichert. Für die lokale Entwicklung und Bereitstellung der einzelnen Komponenten wird Docker Compose verwendet.
 \end{abstract}
@@ -165,7 +165,7 @@ Die funktionalen Anforderungen werden als Use Cases beschrieben und nach der MoS
 Um mit der Anwendung interagieren zu können, müssen sich die Benutzer an ihrem Benutzerkonto anmelden.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Vorbedingungen:} Für den Benutzer exsistiert bereits ein Benutzerkonto. Am System ist momentan kein Benutzer angemeldet.
     \item \textit{Normalfall:}
     \begin{itemize}
@@ -183,10 +183,10 @@ Für alle weiteren Use-Cases (bis auf Registrierung) gilt ein angemeldeter Benut
 % ---------------------------------------------------------------
 \item \textbf{Buch zur Bibliothek hinzufügen}\label{uc:addbook}
 
-Nutzer*innen können ein Buch durch Eingabe der wichtigsten Daten zur eigenen Bibliothek hinzufügen.
+Die Benutzer können ein Buch durch Eingabe der wichtigsten Daten zur eigenen Bibliothek hinzufügen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer wechselt zu \enquote{Meine Bücher}
@@ -202,15 +202,15 @@ Nutzer*innen können ein Buch durch Eingabe der wichtigsten Daten zur eigenen Bi
 % ---------------------------------------------------------------
 \item \textbf{Eigene Bibliothek einsehen}
 
-Nutzer*innen können alle von ihnen gespeicherten Bücher in einer Übersicht anzeigen.
+Anwender können alle von ihnen gespeicherten Bücher in einer Übersicht anzeigen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in öffnet ihre Bibliothek. (\enquote{Meine Bücher})
+        \item Der Benutzer öffnet seine Bibliothek. (\enquote{Meine Bücher})
         \item Das System lädt alle eigenen Bücher.
-        \item Die Bücher werden als Liste mit Titel und Autor*in angezeigt.
+        \item Die Bücher werden als Liste mit Titel und Autor angezeigt.
     \end{itemize}
     \item \textit{Ausnahmen:} Ist die Bibliothek leer, zeigt das System einen Hinweis und einen Link zu \enquote{Buch hinzufügen}.
 \end{itemize}
@@ -218,10 +218,10 @@ Nutzer*innen können alle von ihnen gespeicherten Bücher in einer Übersicht an
 % ---------------------------------------------------------------
 \item \textbf{Freundschaft herstellen}
 
-Nutzer*innen können andere registrierte Nutzer*innen finden und eine Freundschaft herstellen, damit Bibliotheken gegenseitig sichtbar werden.
+Der Anwender kann andere registrierte Benutzer finden und eine Freundschaft herstellen. Damit werden die Bibliotheken gegenseitig sichtbar.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Vorbedingungen:} Der Freund hat ein Benutzerkonto. Der Benutzername ist bekannt.
     \item \textit{Normalfall:}
     \begin{itemize}
@@ -237,13 +237,13 @@ Nutzer*innen können andere registrierte Nutzer*innen finden und eine Freundscha
 \end{itemize}
 
 % ---------------------------------------------------------------
-\item \textbf{Bibliothek von Freund*innen einsehen}
+\item \textbf{Bibliothek von Freundn einsehen}
 
-Nutzer*innen können die Bibliotheken von Freund*innen durchsuchen.
+Der Anwender kann die Bibliotheken von Freunden durchsuchen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
-    \item \textit{Vorbedingung:} Die Nutzer*in ist eingeloggt und hat mindestens eine Freundschaft.
+    \item \textit{Akteure:} Benutzer
+    \item \textit{Vorbedingung:} Es besteht mindestens eine Freundschaft.
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer wechselt zu \enquote{Alle Bücher}
@@ -265,34 +265,34 @@ Nutzer*innen können die Bibliotheken von Freund*innen durchsuchen.
 % ---------------------------------------------------------------
 \item \textbf{Buch per ISBN hinzufügen}
 
-Nutzer*innen können ein Buch über eine ISBN hinzufügen; Metadaten werden automatisch über eine externe API geladen.
+Der Anwender können ein Buch über eine ISBN hinzufügen; Metadaten werden automatisch über eine externe API geladen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in, externe Buch-API
+    \item \textit{Akteure:} Benutzer, externe Buch-API
     \item \textit{Vorbedingung:} Der Benutzer befindet sich in der Eingabemaske für neue Bücher.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in trägt eine ISBN ein.
-        \item Die Nutzer*in wählt die Schalftfläche \enquote{Buchdaten laden}.
+        \item Der Benutzer trägt eine ISBN ein.
+        \item Der Benutzer wählt die Schalftfläche \enquote{Buchdaten laden}.
         \item Das System validiert das Format und fragt eine externe Buch-API ab.
-        \item Das System füllt die Felder wie Titel und Autor*in. Außerdem wird ein Cover hinzugefügt.
-        \item Die Nutzer*in verändert ggf. die Daten und speichert das Buch ab.
+        \item Das System füllt die Felder wie Titel und Autor. Außerdem wird ein Cover hinzugefügt.
+        \item Der Benutzer verändert ggf. die Daten und speichert das Buch ab.
     \end{itemize}
-    \item \textit{Ausnahmen:} Bei ungültiger ISBN oder fehlendem API-Ergebnis informiert das Systen die Nutzer*in.
+    \item \textit{Ausnahmen:} Bei ungültiger ISBN oder fehlendem API-Ergebnis informiert das Systen den Benutzer.
     \item \textit{Anmerkungen:} Dieser Use-Case ist eine Erweiterung von \ref{uc:addbook}.
 \end{itemize}
 
 % ---------------------------------------------------------------
 \item \textbf{Buchdetails einsehen}
 
-Nutzer*innen können Detailinformationen zu einem sichtbaren Buch anzeigen.
+Detailinformationen zu einem Buch anzeigen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Vorbedingung:} Das Buch befindet sich in der eigenen oder einer freigegebenen Bibliothek.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in wählt ein Buch aus einer Bibliotheksliste aus.
+        \item Der Benutzer wählt ein Buch aus einer Bibliotheksliste aus.
         \item Das System zeigt verfügbare Details wie Cover, Beschreibung, Seitenzahl, Genre und Ausleihstatus.
     \end{itemize}
     \item \textit{Ausnahmen:} Fehlende Informationen werden ausgeblendet oder mit \enquote{Keine Angabe} gekennzeichnet.
@@ -301,13 +301,13 @@ Nutzer*innen können Detailinformationen zu einem sichtbaren Buch anzeigen.
 % ---------------------------------------------------------------
 \item \textbf{Buch bearbeiten und entfernen}
 
-Nutzer*innen können Daten eigener Bücher korrigieren oder aus ihrer Bibliothek löschen.
+Die Anwender können Daten eigener Bücher korrigieren oder aus ihrer Bibliothek löschen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in öffnet ein eigenes Buch.
+        \item Der Benutzer öffnet ein eigenes Buch.
         \item Sie bearbeitet die Angaben oder wählt \enquote{Buch entfernen}.
         \item Das System validiert Änderungen bzw. fordert vor dem Löschen eine Bestätigung an.
         \item Das System speichert die Änderung oder entfernt das Buch dauerhaft. (Ein entferntes Buch verschwindet auch aus der Liste der Freunde.)
@@ -321,11 +321,11 @@ Nutzer*innen können Daten eigener Bücher korrigieren oder aus ihrer Bibliothek
 Die Benutzer können in der Anwendung sämtliche Bücherlisten druchsuchen. Das umfasst die eigene Bibliothek und die gemeinsame Bibliothek mit den Büchern der Freunde.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in gibt einen Suchbegriff ein.
-        \item Das System durchsucht Titel, Autor*innen und ISBN in allen sichtbaren Bibliotheken.
+        \item Der Benutzer gibt einen Suchbegriff ein.
+        \item Das System durchsucht Titel, Autor und ISBN in allen sichtbaren Bibliotheken.
         \item Das System zeigt die Liste gefiltert an.
     \end{itemize}
     \item \textit{Ausnahmen:} Gibt es keine Treffer, zeigt das System \enquote{Keine Bücher gefunden}. Ist die Liste zu Beginn leer, wird das Suchfeld ausgeblendet.
@@ -357,15 +357,15 @@ Nutzer*innen können festhalten, dass ein Buch verliehen wurde. Sowohl die besit
 % ---------------------------------------------------------------
 \item \textbf{Freundesliste und Anfragen verwalten}\label{uc:friendrequest}
 
-Nutzer*innen können bestätigte Freundschaften und offene Anfragen übersichtlich einsehen.
+Der Benutzer kann bestätigte Freundschaften und offene Anfragen übersichtlich einsehen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in öffnet die Freundesübersicht.
+        \item Der Anwender öffnet die Freundesübersicht.
         \item Das System zeigt bestätigte Freundschaften sowie eingehende und ausgehende Anfragen.
-        \item Die Nutzer*in kann Freundschafsanfragen annehmen oder ablehnen.
+        \item Der Anwender kann Freundschafsanfragen annehmen oder ablehnen.
     \end{itemize}
     \item \textit{Ausnahmen:} Gibt es keine Freundschaften oder Anfragen, zeigt das System einen passenden Hinweis.
 \end{itemize}
@@ -373,14 +373,14 @@ Nutzer*innen können bestätigte Freundschaften und offene Anfragen übersichtli
 % ---------------------------------------------------------------
 \item \textbf{Freundschaft beenden}
 
-Nutzer*innen können eine bestehende Freundschaft auflösen.
+Benutzer können eine bestehende Freundschaft auflösen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Vorbedingung:} Es besteht eine bestätigte Freundschaft.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in wählt in der Freundesübersicht \enquote{Freundschaft beenden}.
+        \item Der Benutzer wählt in der Freundesübersicht \enquote{Freundschaft beenden}.
         \item Das System fordert eine Bestätigung an.
         \item Nach Bestätigung entfernt das System die Freundschaft.
         \item Beide Personen können die Bibliothek der jeweils anderen Person nicht mehr einsehen.
@@ -395,7 +395,7 @@ Nutzer*innen können eine bestehende Freundschaft auflösen.
 Um die Anwendung nutzen zu können, müssen potenzielle Benutzer ein Benutzerkonto anlegen.
 
 \begin{itemize}
-    \item \textit{Akteure:} potenzieller Nutzer*in
+    \item \textit{Akteure:} potenzieller Benutzer
     \item \textit{Vorbedingungen:} Der potenzielle Benutzer hat noch kein Benutzerkonto erstellt.
     \item \textit{Normalfall:}
     \begin{itemize}
@@ -414,15 +414,15 @@ Um die Anwendung nutzen zu können, müssen potenzielle Benutzer ein Benutzerkon
 % ---------------------------------------------------------------
 \item \textbf{Ausloggen}
 
-Nutzer*innen können ihre aktive Sitzung beenden.
+Benutzer können ihre aktive Sitzung beenden.
 
 \begin{itemize}
-    \item \textit{Akteure:} Nutzer*in
+    \item \textit{Akteure:} Benutzer
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Nutzer*in wählt die Abmelden-Schaltfläche.
+        \item Der Benutzer wählt die Abmelden-Schaltfläche.
         \item Das System beendet die Sitzung.
-        \item Das System leitet die Nutzer*in zur Login-Maske weiter.
+        \item Das System leitet zur Login-Maske weiter.
     \end{itemize}
 \end{itemize}
 
@@ -432,12 +432,12 @@ Nutzer*innen können ihre aktive Sitzung beenden.
 \subsection{COULD}
 
 \begin{enumerate}[label={C-\arabic*}]
-    \item \textbf{Lesestatus markieren:} Nutzer*innen können Bücher als \enquote{Möchte ich lesen} markieren.
-    \item \textbf{Konto löschen:} Nutzer*innen können ihr Konto samt gespeicherter Daten dauerhaft löschen.
-    \item \textbf{Profil bearbeiten:} Nutzer*innen können Anzeigenamen und Passwort ändern.
-    \item \textbf{Bibliothek extern teilen:} Nutzer*innen können einen öffentlichen Link zu ihrer Bücherliste erstellen.
-    \item \textbf{Sichtbarkeit pro Buch einschränken:} Nutzer*innen können festlegen, welche Freund*innen einzelne Bücher sehen dürfen. Es besteht die Möglichkeit private Bücher einzupflegen.
-    \item \textbf{Anzeigenamen von Freund*innen anpassen:} Nutzer*innen können den Spitznamen / Anzeigenamen eines Freund*innen anpassen.
+    \item \textbf{Lesestatus markieren:} Benutzer können Bücher als \enquote{Möchte ich lesen} markieren.
+    \item \textbf{Konto löschen:} Benutzer können ihr Konto samt gespeicherter Daten dauerhaft löschen.
+    \item \textbf{Profil bearbeiten:} Benutzer können Anzeigenamen und Passwort ändern.
+    \item \textbf{Bibliothek extern teilen:} Benutzer können einen öffentlichen Link zu ihrer Bücherliste erstellen.
+    \item \textbf{Sichtbarkeit pro Buch einschränken:} Benutzer können festlegen, welche Freunde einzelne Bücher sehen dürfen. Es besteht die Möglichkeit private Bücher einzupflegen.
+    \item \textbf{Anzeigenamen von Freunden anpassen:} Benutzer können den Spitznamen / Anzeigenamen eines Freunden anpassen.
 \end{enumerate}
 
 % ===============================================================
@@ -445,7 +445,7 @@ Nutzer*innen können ihre aktive Sitzung beenden.
 
 \begin{enumerate}[label={W-\arabic*}]
     \item \textbf{Bewertungen und Empfehlungen:} Bücher können nicht bewertet werden und das System erzeugt keine automatischen Empfehlungen.
-    \item \textbf{Buch vormerken:} Nutzer*innen können ausgeliehene Bücher vorerst nicht vormerken oder automatische Benachrichtigungen zur Verfügbarkeit erhalten.
+    \item \textbf{Buch vormerken:} Benutzer können ausgeliehene Bücher vorerst nicht vormerken oder automatische Benachrichtigungen zur Verfügbarkeit erhalten.
 \end{enumerate}
 
 \end{document}
