@@ -505,9 +505,19 @@ Benutzer können ihre aktive Sitzung beenden.
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.6\linewidth]{ui_skizzen/alle.png}
+    \includegraphics[width=0.5\linewidth]{ui_skizzen/alle.png}
     \caption{Bücherseite \enquote{Alle}: Gemeinsame Bibliothek mit Suchfunktion, Freundesfilter und Anzeige von Buch und Leihstatus}
     \label{fig:alle}
 \end{figure}
+
+\section{Technologie-Stack}
+\subsection{Datenhaltung}
+Für die persistente Speicherung der Anwendungsdaten wird eine relationale Microsoft SQL Server Datenbank eingesetzt.
+\subsection{Backend}
+Das Backend wird als REST-API realisiert, die alle benötigten Daten im JSON-Format bereitstellt. Als technische Grundlage dient das .NET Framework, wobei der Datenbankzugriff über ADO.NET erfolgt.
+\subsection{Frontend}
+Die Benutzeroberfläche wird mit dem JavaScript-Framework Vue umgesetzt, das sowohl die Darstellung der Daten als auch die gesamte Benutzerinteraktion im Browser übernimmt.
+\subsection{Containerisierung}
+Um eine cloud-native Architektur zu gewährleisten, werden Front- und Backend jeweils in eigenständigen Docker-Containern betrieben. Die Orchestrierung der einzelnen Container zu einer lauffähigen Gesamtanwendung erfolgt dabei über Docker Compose.
 
 \end{document}
