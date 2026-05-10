@@ -332,25 +332,62 @@ Die Benutzer können in der Anwendung sämtliche Bücherlisten druchsuchen. Das 
 \end{itemize}
 
 % ---------------------------------------------------------------
-\item \textbf{Ausleihstatus verwalten}
+\item \textbf{Buch verleihen} (Eigentümer verleiht)
 
-Nutzer*innen können festhalten, dass ein Buch verliehen wurde. Sowohl die besitzende als auch die ausleihende Person können den Ausleihstatus aktualisieren oder beenden.
+Benutzer (Eigentümer) können ein Buch ausleihen. Der Eigentümer kann einen Freund angeben, an den er das Buch verliehen hat. Alternativ lässt er die Angabe weg, falls er das Buch an einen Nicht-App-Benutzer verleihen möchte.
+
+Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Besitzer*in, ausleihende Nutzer*in
-    \item \textit{Vorbedingung:} Das Buch gehört der Besitzer*in; die ausleihende Person ist im System auswählbar.
+    \item \textit{Akteure:} Eigentümer (Benutzer)
+    \item \textit{Vorbedingung:} Das Buch ist noch nicht anderweitig verliehen.
     \item \textit{Normalfall:}
     \begin{itemize}
-        \item Die Besitzer*in wählt ein eigenes Buch aus.
-        \item Sie markiert es als ausgeliehen und wählt die ausleihende Person.
-        \item Das System speichert den Ausleihvermerk.
-        \item Das Buch wird in sichtbaren Bibliotheken als ausgeliehen gekennzeichnet.
-        \item Sowohl Besitzer*in als auch ausleihende Nutzer*in können den Ausleihstatus ändern oder die Ausleihe beenden.
+        \item Die Eigentümer wählt ein eigenes Buch aus.
+        \item Das System zeigt an, ob es bereits verliehen ist.
+        \item Der Eigentümer wählt die die Schalftfläche \enquote{verleihen}
+        \item Das System frägt ab, an wen das Buch verliehen werden soll.
+        \item Der Eigentümer kann einen Freund auswählen.
+        \item Das System zeigt das Buch als verliehen an. (Es zeigt optinal den Freundesnamen an.)
     \end{itemize}
-    \item \textit{Ausnahmen:}
+    \item \textit{Anmerkungen:}
     \begin{itemize}
-        \item Wird die Ausleihe beendet, entfernt das System den Ausleihvermerk und zeigt das Buch wieder als verfügbar an.
-        \item Nur die Besitzer*in und die eingetragene ausleihende Person dürfen den Ausleihstatus ändern.
+        \item Leiht ein Freund das Buch aus, ist keine Bestätigung des Eigentümers notwendig. (Vertrauensbasis!)
+    \end{itemize}
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Buch ausleihen} (Freund leiht)
+
+Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
+
+\begin{itemize}
+    \item \textit{Akteure:} Freund (Benutzer)
+    \item \textit{Vorbedingung:} Das Buch ist noch nicht anderweitig verliehen.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Die Freund such sich ein Buch aus der Bibliothek des Eigentümers aus.
+        \item Das System zeigt an, ob es bereits verliehen ist.
+        \item Der Eigentümer wählt die die Schalftfläche \enquote{leihen}
+        \item Das System zeigt das Buch als ausgeliehen an.
+    \end{itemize}
+    \item \textit{Anmerkung:} Ein Freund kann ein Buch ohne Bestätigung des Eigentümers ausleihen. (Vertrauensbasis!)
+\end{itemize}
+
+% ---------------------------------------------------------------
+\item \textbf{Buch zurückgegeben / zurückbekommen}
+
+Sowohl der Eigentümer als auch der ausleihende Freund kann ein Buch als zurückgegeben bzw. zurückbekommen markieren.
+
+\begin{itemize}
+    \item \textit{Akteure:} Eigentümer oder ausleihender Freund
+    \item \textit{Vorbedingung:} Das Buch wurde ausgeliehen oder verliehen.
+    \item \textit{Normalfall:}
+    \begin{itemize}
+        \item Der Benutzer wählt das entsprechende Buch aus
+        \item Das System lädt die Buchdaten und bietet eine \enquote{zurückgegeben}- bzw. \enquote{zurückbekommen}-Schalftfläche an.
+        \item Der Benutzer wählt die Schalftfläche aus.
+        \item Das System kennzeichnet das Buch als nicht verliehen.
     \end{itemize}
 \end{itemize}
 
@@ -447,5 +484,30 @@ Benutzer können ihre aktive Sitzung beenden.
     \item \textbf{Bewertungen und Empfehlungen:} Bücher können nicht bewertet werden und das System erzeugt keine automatischen Empfehlungen.
     \item \textbf{Buch vormerken:} Benutzer können ausgeliehene Bücher vorerst nicht vormerken oder automatische Benachrichtigungen zur Verfügbarkeit erhalten.
 \end{enumerate}
+
+\section{Nicht-Funktionale Anforderungen}
+\begin{itemize}
+    \item Die Anwendung ist für mobile Geräte optimiert.
+    \item Die Anwendung soll sol gestaltet sein, dass der Anwender sie als Erleichterung wahrnimmt. (Möglichst wenig Pflichtfelder, mehrere Wege zum Aufrufen von Büchern)
+\end{itemize}
+
+\section{Fachbegriffe und Definitionen}
+\begin{itemize}
+    \item \textbf{Anwender:} Benutzer der Anwendung
+    \item \textbf{Freunde:} Andere Anwender, die mit dem aktuellen Anwender verknüpft sind
+    \item \textbf{Bibliothek:} Sammlung von Büchern des Anwenders
+    \item \textbf{gemeinsame Bibliothek:} Sammlung aller eigenen Büchern und die der Freunde
+    \item \textbf{Eigentümer:} Anwender der das Buch unter eigene Bücher findet.
+    \item \textbf{Besitzer:} Befindet sich das Buch beim Eigentümer ist dieser gleichzeitig Besitzer. Hat ein anderer Anwender das Buch ausgeliehen, so wird dieser zum Besitzer.
+\end{itemize}
+
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{ui_skizzen/alle.png}
+    \caption{Bücherseite \enquote{Alle}: Gemeinsame Bibliothek mit Suchfunktion, Freundesfilter und Anzeige von Buch und Leihstatus}
+    \label{fig:alle}
+\end{figure}
 
 \end{document}
