@@ -137,7 +137,7 @@ Die Anwendung wird mit einem ASP.NET-Core-Backend umgesetzt und kommuniziert üb
 % A list of IEEE Computer Society appoved keywords can be obtained at
 % http://www.computer.org/mc/keywords/keywords.htm
 \begin{IEEEkeywords}
-Buchverwaltung; ISBN-Suche; Ausleihverwaltung; Freundschaftssystem; Zugriffskontrolle; Webanwendung; REST API; Vue.js; ASP.NET Core; Docker Compose; Microsoft SQL Server
+ASP.NET Core; Ausleihverwaltung; Buchverwaltung; Docker Compose; Freundschaftssystem; ISBN-Suche; Microsoft SQL Server; REST API; Vue.js; Webanwendung; Zugriffskontrolle
 \end{IEEEkeywords}
 
 \section{Einleitung und Motivation}
@@ -146,9 +146,7 @@ BookBuddy richtet sich an Menschen mit ähnlichem Buchgeschmack, die ihre gesamm
 
 Gerade beim Kauf eines neuen Buches stellt sich oft die Frage, ob ein Freund denselben Titel schon besitzt. Mit BookBuddy lässt sich die Bibliothek der Freunde vor Ort durchsuchen. Dadurch werden Doppelkäufe vermieden, und gleichzeitig entstehen neue Gesprächsanlässe und Empfehlungen innerhalb des Freundeskreises.
 
-Auch der Ausleihprozess wird durch BookBuddy deutlich vereinfacht. Nutzer sehen sofort, ob ein Buch verfügbar ist oder gerade verliehen wurde und ggf. an wen. Besitzer behalten den Überblick an wen sie welches Buch ausgeliehen haben.
-
-BookBuddy schafft damit eine übersichtliche Art, Bücher gemeinschaftlich zu organisieren. Dabei steht besonders der Austausch im echten Leben im Mittelpunkt: Die App unterstützt Gespräche unter Freunden, indem sie sichtbar macht, welche Bücher bereits vorhanden sind und welche sich zum Ausleihen anbieten.
+Auch der Ausleihprozess wird vereinfacht: Nutzer sehen sofort, ob ein Buch verfügbar ist oder verliehen wurde und an wen. So entsteht eine übersichtliche Art, Bücher gemeinschaftlich zu organisieren und im echten Leben Gesprächsanlässe zu schaffen.
 
 \section{Funktionale Anforderungen}
 
@@ -166,15 +164,15 @@ Um mit der Anwendung interagieren zu können, müssen sich die Benutzer an ihrem
 
 \begin{itemize}
     \item \textit{Akteure:} Benutzer
-    \item \textit{Vorbedingungn:} Für den Benutzer existiert bereits ein Benutzerkonto. Am System ist momentan kein Benutzer angemeldet.
+    \item \textit{Vorbedingungen:} Für den Benutzer existiert bereits ein Benutzerkonto. Am System ist momentan kein Benutzer angemeldet.
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer öffnet die Anwendung
-        \item Das System erkennt, dass kein Benutzer angemeldet ist leitet auf die Anmeldeseite um.
+        \item Das System erkennt, dass kein Benutzer angemeldet ist, und leitet auf die Anmeldeseite um.
         \item Der Benutzer trägt seine Zugangsdaten (Benutzername und Passwort) ein und wählt die Anmelden-Schaltfläche.
         \item Das System verifiziert die Eingaben und leitet zur gemeinsamen Bibliothek weiter.
     \end{itemize}
-    \item \textit{Ausnahmen:} Trägt der Benutzer falsche Daten ein, weist das Sysetm den Benutzer auf den fehlgeschlagenen Login-Versuch hin und lässt den Benutzer seine Anmeldedaten erneut eingeben.
+    \item \textit{Ausnahmen:} Trägt der Benutzer falsche Daten ein, weist das System den Benutzer auf den fehlgeschlagenen Login-Versuch hin und lässt den Benutzer seine Anmeldedaten erneut eingeben.
     \item \textit{Anmerkungen:} Bis die Registrierung fertiggestellt ist, werden die Benutzerkonten durch die Entwickler angelegt. In einer weiteren Projektausbaustufe kann die Sitzung auch nach Beenden der Anwendung bestehen bleiben.
 \end{itemize}
 
@@ -237,9 +235,9 @@ Der Anwender kann andere registrierte Benutzer finden und eine Freundschaft hers
 \end{itemize}
 
 % ---------------------------------------------------------------
-\item \textbf{Bibliothek von Freundn einsehen}
+\item \textbf{Bibliothek von Freunden einsehen}
 
-Der Anwender kann die Bibliotheken von Freunden durchsuchen.
+Der Anwender kann die Bibliotheken von Freunden durchsuchen. Abbildung~\ref{fig:alle} zeigt eine mobile Ansicht der gemeinsamen Bibliothek mit aktivem Freundesfilter.
 
 \begin{itemize}
     \item \textit{Akteure:} Benutzer
@@ -362,14 +360,14 @@ Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
 Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
 
 \begin{itemize}
-    \item \textit{Akteure:} Freund (Benutzer)
+    \item \textit{Akteure:} Freund des Eigentümers (wird durch den Vorgang zum Besitzer)
     \item \textit{Vorbedingung:} Das Buch ist noch nicht anderweitig verliehen.
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Freund sucht sich ein Buch aus der Bibliothek des Eigentümers aus.
         \item Das System zeigt an, ob es bereits verliehen ist.
         \item Der Freund wählt die Schaltfläche \enquote{leihen}
-        \item Das System zeigt das Buch als ausgeliehen an.
+        \item Das System kennzeichnet den Freund als neuen Besitzer und zeigt das Buch als ausgeliehen an.
     \end{itemize}
     \item \textit{Anmerkung:} Ein Freund kann ein Buch ohne Bestätigung des Eigentümers ausleihen. (Vertrauensbasis!)
 \end{itemize}
@@ -377,17 +375,17 @@ Freunde können sich selbstständig ein Buch vom Eigentümer ausleihen.
 % ---------------------------------------------------------------
 \item \textbf{Buch zurückgegeben / zurückbekommen}
 
-Sowohl der Eigentümer als auch der ausleihende Freund kann ein Buch als zurückgegeben bzw. zurückbekommen markieren.
+Sowohl der Eigentümer als auch der aktuelle Besitzer (der ausleihende Freund) kann ein Buch als zurückgegeben bzw. zurückbekommen markieren.
 
 \begin{itemize}
-    \item \textit{Akteure:} Eigentümer oder ausleihender Freund
+    \item \textit{Akteure:} Eigentümer oder aktueller Besitzer
     \item \textit{Vorbedingung:} Das Buch wurde ausgeliehen oder verliehen.
     \item \textit{Normalfall:}
     \begin{itemize}
         \item Der Benutzer wählt das entsprechende Buch aus
         \item Das System lädt die Buchdaten und bietet eine \enquote{zurückgegeben}- bzw. \enquote{zurückbekommen}-Schaltfläche an.
         \item Der Benutzer wählt die Schaltfläche aus.
-        \item Das System kennzeichnet das Buch als nicht verliehen.
+        \item Das System kennzeichnet das Buch als nicht verliehen und setzt den Eigentümer wieder als Besitzer.
     \end{itemize}
 \end{itemize}
 
@@ -497,8 +495,8 @@ Benutzer können ihre aktive Sitzung beenden.
     \item \textbf{Freunde:} Andere Anwender, die mit dem aktuellen Anwender verknüpft sind
     \item \textbf{Bibliothek:} Sammlung von Büchern des Anwenders
     \item \textbf{gemeinsame Bibliothek:} Sammlung aller eigenen Bücher sowie der Bücher befreundeter Benutzer
-    \item \textbf{Eigentümer:} Anwender der das Buch unter eigene Bücher findet.
-    \item \textbf{Besitzer:} Befindet sich das Buch beim Eigentümer ist dieser gleichzeitig Besitzer. Hat ein anderer Anwender das Buch ausgeliehen, so wird dieser zum Besitzer.
+    \item \textbf{Eigentümer:} Anwender, dem das Buch dauerhaft zugeordnet ist und der es in seiner eigenen Bibliothek führt.
+    \item \textbf{Besitzer:} Anwender, der das Buch aktuell physisch in Händen hält. Solange das Buch nicht verliehen ist, sind Eigentümer und Besitzer dieselbe Person. Wird das Buch an einen Freund verliehen, so wird dieser zum Besitzer, während der Eigentümer unverändert bleibt.
 \end{itemize}
 
 
@@ -514,10 +512,10 @@ Benutzer können ihre aktive Sitzung beenden.
 \subsection{Datenhaltung}
 Für die persistente Speicherung der Anwendungsdaten wird eine relationale Microsoft SQL Server Datenbank eingesetzt.
 \subsection{Backend}
-Das Backend wird als REST-API realisiert, die alle benötigten Daten im JSON-Format bereitstellt. Als technische Grundlage dient das .NET Framework, wobei der Datenbankzugriff über ADO.NET erfolgt.
+Das Backend wird als REST-API realisiert, die alle benötigten Daten im JSON-Format bereitstellt. Als technische Grundlage dient ASP.NET Core, wobei der Datenbankzugriff über ADO.NET erfolgt.
 \subsection{Frontend}
 Die Benutzeroberfläche wird mit dem JavaScript-Framework Vue umgesetzt, das sowohl die Darstellung der Daten als auch die gesamte Benutzerinteraktion im Browser übernimmt.
 \subsection{Containerisierung}
-Um eine cloud-native Architektur zu gewährleisten, werden Front- und Backend jeweils in eigenständigen Docker-Containern betrieben. Die Orchestrierung der einzelnen Container zu einer lauffähigen Gesamtanwendung erfolgt dabei über Docker Compose.
+Front- und Backend laufen in eigenständigen Docker-Containern. Die Orchestrierung erfolgt über Docker Compose.
 
 \end{document}
