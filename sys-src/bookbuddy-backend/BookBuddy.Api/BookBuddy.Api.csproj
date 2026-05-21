@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="DatabaseSchema/DatabaseSchema.sql" />
+    <EmbeddedResource Include="DatabaseSchema/DatabaseSchema.Init.sql" />
   </ItemGroup>
 
   <ItemGroup>

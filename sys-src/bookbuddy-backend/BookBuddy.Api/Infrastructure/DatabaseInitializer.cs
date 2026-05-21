@@ -36,7 +36,7 @@ public static class DatabaseInitializer
     private static async Task ExecuteSchemaAsync(SqlConnection conn)
     {
         using var stream = typeof(DatabaseInitializer).Assembly
-            .GetManifestResourceStream("BookBuddy.Api.DatabaseSchema.DatabaseSchema.sql")!;
+            .GetManifestResourceStream("BookBuddy.Api.DatabaseSchema.DatabaseSchema.Init.sql")!;
         using var reader = new StreamReader(stream);
         var sql = await reader.ReadToEndAsync();
 
