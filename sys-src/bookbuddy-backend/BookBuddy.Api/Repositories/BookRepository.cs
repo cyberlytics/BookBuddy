@@ -19,19 +19,13 @@ public class BookRepository : IBookRepository
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
 
-        using var cmd = new SqlCommand("SELECT Id, Name, Author, ISBN FROM Books", conn);
+        using var cmd = new SqlCommand(
+            "SELECT BookID, OwnerID, Title, Author, ISBN, Description, CreatedAt FROM Books WHERE DeletedAt IS NULL",
+            conn);
         using var reader = await cmd.ExecuteReaderAsync();
 
         while (await reader.ReadAsync())
-        {
-            books.Add(new Book
-            {
-                Id = reader.GetInt32(0),
-                Name = reader.GetString(1),
-                Author = reader.GetString(2),
-                ISBN = reader.GetString(3)
-            });
-        }
+            books.Add(MapBook(reader));
 
         return books;
     }
@@ -41,22 +35,24 @@ public class BookRepository : IBookRepository
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
 
-        using var cmd = new SqlCommand("SELECT Id, Name, Author, ISBN FROM Books WHERE Id = @id", conn);
+        using var cmd = new SqlCommand(
+            "SELECT BookID, OwnerID, Title, Author, ISBN, Description, CreatedAt FROM Books WHERE BookID = @id AND DeletedAt IS NULL",
+            conn);
         cmd.Parameters.AddWithValue("@id", id);
 
         using var reader = await cmd.ExecuteReaderAsync();
 
-        if (await reader.ReadAsync())
-        {
-            return new Book
-            {
-                Id = reader.GetInt32(0),
-                Name = reader.GetString(1),
-                Author = reader.GetString(2),
-                ISBN = reader.GetString(3)
-            };
-        }
-
-        return null;
+        return await reader.ReadAsync() ? MapBook(reader) : null;
     }
+
+    private static Book MapBook(SqlDataReader r) => new()
+    {
+        BookID      = r.GetInt32(0),
+        OwnerID     = r.GetInt32(1),
+        Title       = r.GetString(2),
+        Author      = r.IsDBNull(3) ? null : r.GetString(3),
+        ISBN        = r.IsDBNull(4) ? null : r.GetString(4),
+        Description = r.IsDBNull(5) ? null : r.GetString(5),
+        CreatedAt   = r.GetDateTime(6)
+    };
 }

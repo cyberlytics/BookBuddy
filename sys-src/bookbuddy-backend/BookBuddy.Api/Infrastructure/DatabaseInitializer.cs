@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.Data.SqlClient;
 
 namespace BookBuddy.Api.Infrastructure;
@@ -11,7 +12,7 @@ public static class DatabaseInitializer
         using var conn = new SqlConnection(connectionString);
         await conn.OpenAsync();
 
-        await CreateBooksTable(conn);
+        await ExecuteSchemaAsync(conn);
     }
 
     private static async Task EnsureDatabaseExists(string connectionString)
@@ -26,24 +27,28 @@ public static class DatabaseInitializer
 
         using var cmd = new SqlCommand("""
             IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'BookBuddy')
-            CREATE DATABASE BookBuddy
+                CREATE DATABASE BookBuddy
             """, conn);
 
         await cmd.ExecuteNonQueryAsync();
     }
 
-    private static async Task CreateBooksTable(SqlConnection conn)
+    private static async Task ExecuteSchemaAsync(SqlConnection conn)
     {
-        using var cmd = new SqlCommand("""
-            IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='Books' AND xtype='U')
-            CREATE TABLE Books (
-                Id     INT IDENTITY(1,1) PRIMARY KEY,
-                Name   NVARCHAR(255) NOT NULL,
-                Author NVARCHAR(255) NOT NULL,
-                ISBN   NVARCHAR(50)  NOT NULL
-            )
-            """, conn);
+        using var stream = typeof(DatabaseInitializer).Assembly
+            .GetManifestResourceStream("BookBuddy.Api.DatabaseSchema.DatabaseSchema.sql")!;
+        using var reader = new StreamReader(stream);
+        var sql = await reader.ReadToEndAsync();
 
-        await cmd.ExecuteNonQueryAsync();
+        var batches = sql.Split(
+            ["\nGO\n", "\nGO\r\n", "\r\nGO\r\n", "\r\nGO\n"],
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        foreach (var batch in batches)
+        {
+            if (string.IsNullOrWhiteSpace(batch)) continue;
+            using var cmd = new SqlCommand(batch, conn);
+            await cmd.ExecuteNonQueryAsync();
+        }
     }
 }
