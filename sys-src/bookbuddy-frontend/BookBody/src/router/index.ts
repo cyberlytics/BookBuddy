@@ -15,8 +15,8 @@ const router = createRouter({
       component: () => import('@/views/OwnView.vue'),
     },
     {
-      path: '/lent',
-      name: 'lent',
+      path: '/borrowed',
+      name: 'borrowed',
       component: () => import('@/views/BorrowedView.vue'),
     },
     {

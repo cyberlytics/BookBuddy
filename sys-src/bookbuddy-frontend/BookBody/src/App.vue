@@ -11,10 +11,10 @@ const router = useRouter()
 const tabs = [
   { label: 'Alle Bücher', to: '/' },
   { label: 'Meine Bücher', to: '/mine' },
-  { label: 'Ausgeliehen', to: '/lent' },
+  { label: 'Ausgeliehen', to: '/borrowed' },
 ]
 
-// Hide person-filter pills on /mine (you're already viewing your own books)
+// Hide person-filter pills on /mine
 const showFilters = computed(() => route.path !== '/mine')
 
 // ─── Layout state ────────────────────────────────────────────────────────────
