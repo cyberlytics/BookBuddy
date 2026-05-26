@@ -1,12 +1,12 @@
 import { ref, nextTick, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
-import { genres } from '@/data/books'
+import { categories } from '@/data/books'
 import { selectedFilterOptions, markedFilter } from './useSharedState'
 
 export function useMobileLayout() {
   const route = useRoute()
 
-  const activeGenre      = ref(genres[0].id)
+  const activeCategory      = ref(categories[0].id)
   const layoutOpen       = ref(false)
   const isMobile         = ref(false)
   const mobileBarVisible = ref(true)
@@ -62,13 +62,13 @@ export function useMobileLayout() {
     lastScrollY = y
   }
 
-  // ─── Active-genre detection ─────────────────────────────────────────────────
+  // ─── Active-category detection ─────────────────────────────────────────────────
 
   const setActive = (): void => {
     if (isMobile.value && !layoutOpen.value) return
     const sections = [...document.querySelectorAll<HTMLElement>('.section')]
     if (!sections.length) {
-      if (selectedFilterOptions.value.length) activeGenre.value = ''
+      if (selectedFilterOptions.value.length) activeCategory.value = ''
       return
     }
     const probeY = window.scrollY + (isMobile.value
@@ -76,12 +76,12 @@ export function useMobileLayout() {
       : window.innerHeight * 0.34)
     let current = sections[0].id
     sections.forEach(s => { if (s.offsetTop <= probeY) current = s.id })
-    activeGenre.value = current
+    activeCategory.value = current
   }
 
-  // ─── Genre scroll / open / close ───────────────────────────────────────────
+  // ─── Category scroll / open / close ───────────────────────────────────────────
 
-  const scrollToGenre = (id: string, behavior: ScrollBehavior = 'smooth'): void => {
+  const scrollToCategory = (id: string, behavior: ScrollBehavior = 'smooth'): void => {
     const el = document.getElementById(id)
     if (!el) return
     const offset = isMobile.value ? getBarHeight() + cssContentGap() : 0
@@ -90,13 +90,13 @@ export function useMobileLayout() {
 
   const openBooks = (id: string, behavior: ScrollBehavior = 'smooth'): void => {
     const wasOpen = layoutOpen.value
-    activeGenre.value = id
+    activeCategory.value = id
     layoutOpen.value  = true
     showBar(900)
     nextTick(() => {
       syncBarHeight()
       window.setTimeout(() => {
-        syncBarHeight(); showBar(900); scrollToGenre(id, behavior)
+        syncBarHeight(); showBar(900); scrollToCategory(id, behavior)
         lastScrollY = window.scrollY
         window.setTimeout(() => {
           showBar(350); syncBarHeight(); setActive(); lastScrollY = window.scrollY
@@ -110,15 +110,15 @@ export function useMobileLayout() {
     mobileBarVisible.value = true
     forceBarUntil          = 0
     setBarVar(0)
-    // Remove the genre hash but keep query params (filter state)
+    // Remove the category hash but keep query params (filter state)
     if (pushState) history.pushState(null, '', location.pathname + location.search)
     nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }))
   }
 
-  const onGenreClick = (e: Event, id: string): void => {
+  const onCategoryClick = (e: Event, id: string): void => {
     if (!isMobile.value) { window.setTimeout(setActive, 350); return }
     e.preventDefault()
-    // Push genre hash while preserving any filter query params
+    // Push category hash while preserving any filter query params
     if (location.hash !== '#' + id)
       history.pushState(null, '', location.pathname + location.search + '#' + id)
     openBooks(id)
@@ -129,7 +129,7 @@ export function useMobileLayout() {
   const handleRoute = (): void => {
     if (!isMobile.value) { setActive(); return }
     const hash = location.hash.slice(1)
-    if (genres.some(g => g.id === hash)) {
+    if (categories.some(g => g.id === hash)) {
       openBooks(hash, 'auto')
     } else {
       layoutOpen.value       = false
@@ -163,7 +163,7 @@ export function useMobileLayout() {
 
   // ─── Watchers ───────────────────────────────────────────────────────────────
 
-  // Re-check active genre + bar height whenever filters change
+  // Re-check active category + bar height whenever filters change
   watch([selectedFilterOptions, markedFilter], () =>
     nextTick(() => { syncBarHeight(); setActive() }), { deep: true })
   // Re-measure bar on any layout-state change
@@ -211,5 +211,5 @@ export function useMobileLayout() {
     mobileBarObserver?.disconnect()
   })
 
-  return { activeGenre, layoutOpen, isMobile, mobileBarVisible, ready, closeBooks, onGenreClick }
+  return { activeCategory, layoutOpen, isMobile, mobileBarVisible, ready, closeBooks, onCategoryClick }
 }

@@ -4,7 +4,7 @@ export interface Book {
   owner: string
 }
 
-export interface Genre {
+export interface Category {
   id: string
   name: string
   books: Book[]

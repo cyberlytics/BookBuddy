@@ -293,6 +293,7 @@ main {
   border-top: 0;
   padding: 5px 0;
   font-size: 15px;
+  font-variation-settings: 'wght' 500;
 }
 
 .ico,

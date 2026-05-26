@@ -53,14 +53,14 @@ export function useUrlSync() {
   fromFilterQuery()
   fromOverlayQuery()
 
-  // State → URL  (replace so filters/overlay don't pollute the history stack)
+  // State to URL  (replace so filters/overlay don't pollute the history stack)
   watch(
     [selectedFilterOptions, markedFilter, activeOverlay],
     () => router.replace({ query: toFullQuery() }),
     { deep: true },
   )
 
-  // URL → State  (back / forward navigation)
+  // URL to State  (back / forward navigation)
   watch(() => route.query, () => {
     fromFilterQuery()
     fromOverlayQuery()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
 import { useRoute, useRouter, RouterView } from 'vue-router'
-import { genres } from '@/data/books'
+import { categories } from '@/data/books'
 import FilterBar from '@/components/FilterBar.vue'
 import { activeOverlay, openOverlay } from '@/composables/useOverlay'
 import SearchOverlay from '@/components/SearchOverlay.vue'
@@ -37,7 +37,7 @@ const goTo = (path: string) => {
 }
 
 // ─── Mobile layout ────────────────────────────────────────────────────────────
-const { activeGenre, layoutOpen, isMobile, mobileBarVisible, ready, closeBooks, onGenreClick } =
+const { activeCategory, layoutOpen, isMobile, mobileBarVisible, ready, closeBooks, onCategoryClick } =
   useMobileLayout()
 
 // ─── Owner-filter visibility (Gemerkt pill always stays) ─────────────────────
@@ -67,7 +67,6 @@ const showOwnerFilters = computed(() => route.path !== '/mine')
       <button
         class="mobile-back"
         type="button"
-        aria-label="Zurück zu Genres"
         @click="closeBooks()"
       >
         <svg viewBox="0 0 24 24">
@@ -84,15 +83,15 @@ const showOwnerFilters = computed(() => route.path !== '/mine')
     <!-- Main layout -->
     <div class="layout" :class="{ open: layoutOpen, 'no-anim': !ready }">
 
-      <!-- Sidebar: genre nav + tools -->
+      <!-- Sidebar: category nav + tools -->
       <aside class="side">
         <nav>
           <a
-            v-for="g in genres"
+            v-for="g in categories"
             :key="g.id"
-            :class="{ active: activeGenre === g.id }"
+            :class="{ active: activeCategory === g.id }"
             :href="'#' + g.id"
-            @click="onGenreClick($event, g.id)"
+            @click="onCategoryClick($event, g.id)"
           >{{ g.name }}</a>
         </nav>
 

@@ -1,4 +1,4 @@
-import type { Genre } from '@/types'
+import type { Category } from '@/types'
 import { ref } from 'vue'
 
 const raw: [string, string, string[]][] = [
@@ -55,7 +55,7 @@ const raw: [string, string, string[]][] = [
   ]],
 ]
 
-export const genres: Genre[] = raw.map(([id, name, books]) => ({
+export const categories: Category[] = raw.map(([id, name, books]) => ({
   id,
   name,
   books: books.map(s => {
