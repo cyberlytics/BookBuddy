@@ -2,56 +2,56 @@ import type { Genre } from '@/types'
 import { ref } from 'vue'
 
 const raw: [string, string, string[]][] = [
-  ['roman', 'Roman', [
-    '9780060837020|The Bell Jar|Lea',
-    '9780441172719|Dune|Karin',
-    '9780451524935|1984|Lea',
-    '9780141439518|Pride and Prejudice|Karin',
-    '9780307387899|The Road|Tim',
-    '9780156628709|Mrs Dalloway|Lea',
+  ['unterhaltung', 'Unterhaltung', [
+    "9780439708180|Harry Potter and the Philosopher's Stone|Lea",
+    '9781847245458|The Girl with the Dragon Tattoo|Tim',
+    "9780345391803|The Hitchhiker's Guide to the Galaxy|Karin",
+    '9780307588364|Gone Girl|Tim',
+    '9780756404741|The Name of the Wind|Lea',
+    '9780439023481|The Hunger Games|Karin',
   ]],
-  ['design', 'Design', [
-    '9780465050659|The Design of Everyday Things|Tim',
-    "9780321965516|Don't Make Me Think, Revisited|Lea",
-    '9780761169253|Steal Like an Artist|Karin',
-    '9781501121746|Sprint|Tim',
-    '9780385349369|Creative Confidence|Lea',
-    '9781568989693|Thinking with Type|Karin',
-  ]],
-  ['sachbuch', 'Sachbuch', [
+  ['wissen', 'Wissen', [
+    '9780062316097|Sapiens|Tim',
     '9780735211292|Atomic Habits|Karin',
     '9780374533557|Thinking, Fast and Slow|Lea',
-    '9780062316097|Sapiens|Tim',
-    '9780143127741|The Body Keeps the Score|Karin',
-    '9780553380163|A Brief History of Time|Lea',
-  ]],
-  ['klassiker', 'Klassiker', [
-    '9780743273565|The Great Gatsby|Tim',
-    '9780061120084|To Kill a Mockingbird|Lea',
-    '9780316769488|The Catcher in the Rye|Karin',
-    '9780142437247|Moby-Dick|Tim',
-  ]],
-  ['biografie', 'Biografie', [
-    '9781451648539|Steve Jobs|Karin',
     '9781524763138|Becoming|Lea',
-    '9781501135927|Shoe Dog|Tim',
-    '9780060936228|Just Kids|Lea',
+    '9780399590504|Educated|Karin',
+    '9780143127741|The Body Keeps the Score|Tim',
   ]],
-  ['poesie', 'Poesie', [
-    '9780060931728|Ariel|Karin',
-    '9780140421996|Leaves of Grass|Tim',
-    '9780062509598|The Essential Rumi|Lea',
-    '9780374528379|The Wild Iris|Karin',
+  ['lernen', 'Lernen', [
+    '9780132350884|Clean Code|Tim',
+    '9780135957059|The Pragmatic Programmer|Lea',
+    '9781455586691|Deep Work|Karin',
+    '9780674729018|Make It Stick|Tim',
+    '9780399165245|A Mind for Numbers|Lea',
   ]],
-  ['kunst', 'Kunst', [
-    '9780714832470|The Story of Art|Lea',
-    '9780141035796|Ways of Seeing|Tim',
-    '9780593652886|The Creative Act: A Way of Being|Karin',
+  ['kinder', 'Kinder', [
+    '9780156012195|The Little Prince|Lea',
+    '9780061124952|Charlotte\'s Web|Karin',
+    '9780142410370|Matilda|Tim',
+    '9780064431781|Where the Wild Things Are|Lea',
+  ]],
+  ['comics', 'Comics', [
+    '9780375422300|Persepolis|Karin',
+    '9780679748403|Maus|Tim',
+    '9780930289232|Watchmen|Lea',
+    '9781569319017|One Piece, Vol. 1|Karin',
+  ]],
+  ['freizeit', 'Freizeit', [
+    '9781476753836|Salt, Fat, Acid, Heat|Karin',
+    '9780743246262|The Joy of Cooking|Lea',
+    '9780143130727|Ikigai|Tim',
+    '9781607747307|The Life-Changing Magic of Tidying Up|Lea',
+  ]],
+  ['reise', 'Reise & Sprache', [
+    '9780385486804|Into the Wild|Tim',
+    '9780679731146|A Year in Provence|Karin',
+    '9780143038412|Eat Pray Love|Lea',
   ]],
   ['sonstige', 'Sonstige', [
-    '9781476753836|Salt, Fat, Acid, Heat|Karin',
-    '9780375725340|The Art of Travel|Lea',
-    '9780385486804|Into the Wild|Tim',
+    '9781599869773|The Art of War|Tim',
+    '9780140449334|Meditations|Karin',
+    '9780807014271|Man\'s Search for Meaning|Lea',
   ]],
 ]
 
@@ -67,11 +67,11 @@ export const genres: Genre[] = raw.map(([id, name, books]) => ({
 export const filterOptions = ['Karin', 'Tim', 'Lea', 'Tom'] as const
 
 export const markedIsbns = ref<Set<string>>(new Set([
-  '9780451524935',
+  '9780439708180',
   '9780062316097',
-  '9780465050659',
-  '9780743273565',
-  '9781451648539',
+  '9780132350884',
+  '9780375422300',
+  '9780385486804',
 ]))
 
 export const coverUrl = (isbn: string): string =>
