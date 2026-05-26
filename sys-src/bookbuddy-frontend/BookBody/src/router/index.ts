@@ -19,11 +19,6 @@ const router = createRouter({
       name: 'borrowed',
       component: () => import('@/views/BorrowedView.vue'),
     },
-    {
-      path: '/profil',
-      name: 'profil',
-      component: () => import('@/views/ProfilView.vue'),
-    },
   ],
 })
 

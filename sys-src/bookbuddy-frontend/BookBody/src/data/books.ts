@@ -63,7 +63,7 @@ export const genres: Genre[] = raw.map(([id, name, books]) => ({
   }),
 }))
 
-export const filterOptions = ['Karin', 'Tim', 'Lea'] as const
+export const filterOptions = ['Karin', 'Tim', 'Lea', 'Tom'] as const
 
 export const coverUrl = (isbn: string): string =>
   `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`

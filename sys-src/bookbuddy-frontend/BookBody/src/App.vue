@@ -4,6 +4,9 @@ import { useRoute, useRouter, RouterView } from 'vue-router'
 import { genres } from '@/data/books'
 import { selectedFilterOptions } from '@/composables/useSharedState'
 import FilterBar from '@/components/FilterBar.vue'
+import { activeOverlay, openOverlay } from '@/composables/useOverlay'
+import SearchOverlay from '@/components/SearchOverlay.vue'
+import ProfilOverlay from '@/components/ProfilOverlay.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -97,7 +100,10 @@ const onScrollForBar = (): void => {
 const setActive = (): void => {
   if (isMobile.value && !layoutOpen.value) return
   const sections = [...document.querySelectorAll('.section')]
-  if (!sections.length) return
+  if (!sections.length) {
+    activeGenre.value = ''
+    return
+  }
 
   let current = sections[0].id
   const probeY = window.scrollY + (isMobile.value
@@ -231,7 +237,7 @@ const observeMobileBar = (): void => {
 
 // ─── Watchers ────────────────────────────────────────────────────────────────
 
-watch(selectedFilterOptions, updateMobileBarHeight, { deep: true })
+watch(selectedFilterOptions, () => nextTick(() => { updateMobileBarHeight(); setActive() }), { deep: true })
 watch([layoutOpen, mobileBarVisible, isMobile], updateMobileBarHeight)
 // Remeasure after the filter-bar collapse animation (0.22s) finishes
 watch(() => route.path, () => { window.setTimeout(updateMobileBarHeight, 260) })
@@ -329,7 +335,7 @@ onBeforeUnmount(() => {
         </nav>
 
         <div class="tools">
-          <button type="button">
+          <button type="button" @click="openOverlay('search')">
             <span class="ico">
               <svg viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="7"/>
@@ -348,7 +354,7 @@ onBeforeUnmount(() => {
             <span>Favoriten</span>
           </button>
 
-          <a href="/profil" @click.prevent="router.push('/profil')">
+          <button type="button" @click="openOverlay('profil')">
             <span class="avatar">
               <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10.25"/>
@@ -356,7 +362,7 @@ onBeforeUnmount(() => {
               </svg>
             </span>
             <span>Profil</span>
-          </a>
+          </button>
         </div>
       </aside>
 
@@ -381,4 +387,6 @@ onBeforeUnmount(() => {
     </footer>
 
   </main>
+  <SearchOverlay v-if="activeOverlay === 'search'" />
+  <ProfilOverlay v-if="activeOverlay === 'profil'" />
 </template>

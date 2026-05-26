@@ -16,5 +16,5 @@ const myGenres = computed<Genre[]>(() =>
 
 <template>
   <BookSection v-for="g in myGenres" :key="g.id" :genre="g" :ignore-filters="true"/>
-  <div v-if="!myGenres.length" class="empty">Keine eigenen Bücher vorhanden.</div>
+  <p v-if="!myGenres.length">Keine eigenen Bücher vorhanden.</p>
 </template>
