@@ -4,6 +4,8 @@ import { genres } from '@/data/books'
 import { selectedFilterOptions } from '@/composables/useSharedState'
 import BookSection from '@/components/BookSection.vue'
 
+const totalBooks = genres.reduce((n, g) => n + g.books.length, 0)
+
 const hasVisibleBooks = computed(() => {
   const active = selectedFilterOptions.value
   return genres.some(g =>
@@ -16,7 +18,7 @@ const hasVisibleBooks = computed(() => {
   <template v-if="hasVisibleBooks">
     <BookSection v-for="g in genres" :key="g.id" :genre="g" />
   </template>
-  <div v-else class="section empty-state">
-    <p class="empty-msg">Keine Bücher gefunden.</p>
+  <div v-else class="section">
+    <p>{{ totalBooks === 0 ? 'Noch keine Bücher vorhanden.' : 'Keine Bücher für diesen Filter gefunden.' }}</p>
   </div>
 </template>

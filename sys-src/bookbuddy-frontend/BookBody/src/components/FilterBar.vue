@@ -37,11 +37,6 @@ watch(selectedFilterOptions, () => nextTick(updateOverflow), { deep: true })
 </script>
 
 <template>
-  <!--
-    .filter-bar-collapse uses grid-template-rows: 1fr → 0fr to animate
-    height to zero without a layout shift. The inner .filters-inner
-    must have overflow:hidden (set in main.css) for the trick to work.
-  -->
   <div class="filter-bar-collapse" :class="{ collapsed: !showFilters }">
     <div class="filters-inner">
       <div

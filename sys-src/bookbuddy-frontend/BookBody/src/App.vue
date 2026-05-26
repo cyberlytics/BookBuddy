@@ -101,7 +101,7 @@ const setActive = (): void => {
   if (isMobile.value && !layoutOpen.value) return
   const sections = [...document.querySelectorAll('.section')]
   if (!sections.length) {
-    activeGenre.value = ''
+    if (selectedFilterOptions.value.length) activeGenre.value = ''
     return
   }
 

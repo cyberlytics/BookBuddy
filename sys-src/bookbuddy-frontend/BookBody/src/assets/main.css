@@ -254,7 +254,7 @@ main{max-width:1360px;min-height:100svh;margin:auto;padding:54px var(--pad) 0}
 
   .layout > .side,
   .layout > .content{
-    transition:transform .42s cubic-bezier(.32,.72,0,1),opacity .3s cubic-bezier(.4,0,.6,1);
+    transition:transform .42s cubic-bezier(.32,.72,0,1);
     will-change:transform;
     backface-visibility:hidden;
   }
@@ -291,8 +291,7 @@ main{max-width:1360px;min-height:100svh;margin:auto;padding:54px var(--pad) 0}
     top:0;
     left:0;
     right:0;
-    transform:translate3d(-22%,0,0);
-    opacity:0;
+    transform:translate3d(-100%,0,0);
     pointer-events:none;
   }
 
@@ -430,7 +429,7 @@ main{max-width:1360px;min-height:100svh;margin:auto;padding:54px var(--pad) 0}
     padding:0 6px 42px;
     scroll-margin-top:calc(var(--mobile-bar-h) + var(--mobile-content-gap));
   }
-
+ 
   .section:last-of-type{
     height:auto;
     min-height:0;
