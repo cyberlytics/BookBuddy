@@ -1,17 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Genre } from '@/types'
-import { selectedFilterOptions } from '@/composables/useSharedState'
+import { selectedFilterOptions, markedFilter } from '@/composables/useSharedState'
 import BookCard from './BookCard.vue'
+import { markedIsbns } from '@/data/books'
 
-const props = defineProps<{ genre: Genre; ignoreFilters?: boolean }>()
+const props = defineProps<{ genre: Genre; ignoreOwnerFilter?: boolean }>()
 
 const filteredBooks = computed(() =>
-  props.ignoreFilters || selectedFilterOptions.value.length === 0
-    ? props.genre.books
-    : props.genre.books.filter(b => selectedFilterOptions.value.includes(b.owner)),
+  props.genre.books.filter(b => {
+    const ownerOk  = props.ignoreOwnerFilter
+      || selectedFilterOptions.value.length === 0
+      || selectedFilterOptions.value.includes(b.owner)
+    const markedOk = !markedFilter.value || markedIsbns.value.has(b.isbn)
+    return ownerOk && markedOk
+  })
 )
 </script>
+
 <template>
   <section v-if="filteredBooks.length" class="section" :id="genre.id">
     <h2 class="section-title">{{ genre.name }}</h2>

@@ -1,4 +1,5 @@
 import type { Genre } from '@/types'
+import { ref } from 'vue'
 
 const raw: [string, string, string[]][] = [
   ['roman', 'Roman', [
@@ -64,6 +65,14 @@ export const genres: Genre[] = raw.map(([id, name, books]) => ({
 }))
 
 export const filterOptions = ['Karin', 'Tim', 'Lea', 'Tom'] as const
+
+export const markedIsbns = ref<Set<string>>(new Set([
+  '9780451524935',
+  '9780062316097',
+  '9780465050659',
+  '9780743273565',
+  '9781451648539',
+]))
 
 export const coverUrl = (isbn: string): string =>
   `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`

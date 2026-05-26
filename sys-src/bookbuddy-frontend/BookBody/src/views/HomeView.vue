@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { genres } from '@/data/books'
-import { selectedFilterOptions } from '@/composables/useSharedState'
+import { genres, markedIsbns } from '@/data/books'
+import { selectedFilterOptions, markedFilter } from '@/composables/useSharedState'
 import BookSection from '@/components/BookSection.vue'
 
 const totalBooks = genres.reduce((n, g) => n + g.books.length, 0)
@@ -9,7 +9,11 @@ const totalBooks = genres.reduce((n, g) => n + g.books.length, 0)
 const hasVisibleBooks = computed(() => {
   const active = selectedFilterOptions.value
   return genres.some(g =>
-    g.books.some(b => active.length === 0 || active.includes(b.owner))
+    g.books.some(b => {
+      const ownerOk = active.length === 0 || active.includes(b.owner)
+      const markedOk = !markedFilter.value || markedIsbns.value.has(b.isbn)
+      return ownerOk && markedOk
+    })
   )
 })
 </script>
