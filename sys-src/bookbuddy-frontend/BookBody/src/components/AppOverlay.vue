@@ -2,8 +2,6 @@
 import { onMounted, onBeforeUnmount } from 'vue'
 import { closeOverlay } from '@/composables/useOverlay'
 
-defineProps<{ label: string }>()
-
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeOverlay() }
 onMounted(()      => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
@@ -20,7 +18,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       >
         <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <p class="overlay-todo">{{ label }} – TODO</p>
+      <slot />
     </div>
   </Teleport>
 </template>
