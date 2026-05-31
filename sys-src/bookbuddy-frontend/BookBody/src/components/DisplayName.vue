@@ -1,18 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { updateDisplayname } from '@/services/mockApi'
+import { updateDisplayname, type User } from '@/services/mockApi'
 
-// Props
-const props = defineProps<{
-  name: string
-  displayname: string
-}>()
-
-// Emits
-const emit = defineEmits<{
-  (e: 'update:displayname', value: string): void
-}>()
-
+const user = defineModel<User>({default:{}})
 // Edit state
 const editing = ref(false)
 const newDisplayname = ref('')
@@ -23,7 +13,7 @@ const saving = ref(false)
 // Start editing
 function startEdit() {
   editing.value = true
-  newDisplayname.value = props.displayname ?? ''
+  newDisplayname.value = user.value.displayname ?? ''
   message.value = ''
 }
 
@@ -44,19 +34,19 @@ async function saveDisplayname() {
     return
   }
 
-  if (newDisplayname.value === props.displayname) {
+  if (newDisplayname.value === user.value.displayname) {
     cancelEdit()
     return
   }
 
   saving.value = true
   try {
-    const result = await updateDisplayname(props.name, newDisplayname.value)
+    const result = await updateDisplayname(user.value.name, newDisplayname.value)
     message.value = result.message
     messageType.value = result.success ? 'success' : 'error'
 
     if (result.success) {
-      emit('update:displayname', newDisplayname.value)
+      user.value.displayname = newDisplayname.value
       cancelEdit()
     }
   } catch (error) {
@@ -71,7 +61,7 @@ async function saveDisplayname() {
 <template>
   <!-- View mode -->
   <div v-if="!editing">
-    <span>{{ props.displayname }}</span>
+    <span>{{ user.displayname }}</span>
     <button @click="startEdit">Bearbeiten</button>
   </div>
 

@@ -40,8 +40,7 @@ onMounted(() => {
         <strong>Anzeigename:</strong>
         <DisplayName
           v-if="user"
-          :name="user.name"
-          v-model:displayname="user.displayname"
+          v-model="user"
         />
       </div>
 

@@ -15,7 +15,7 @@ const currentUser: User = {
   displayname: 'MaxMustermann',
 }
 
-let friends: User[] = [
+const friends: User[] = [
   { name: 'ani3', displayname: 'AnnaSchmnamet' },
   { name: 'pe3', displayname: 'PeterMueller' },
   { name: 'delphin', displayname: 'LisaWeber' },

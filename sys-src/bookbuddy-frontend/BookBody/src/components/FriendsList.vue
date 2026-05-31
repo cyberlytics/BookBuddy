@@ -114,11 +114,9 @@ onMounted(() => {
     <div v-if="loading">Lade Freunde...</div>
     <div v-else-if="friends.length === 0">Keine Freunde vorhanden</div>
       <div v-else class="friends-list">
-        <div v-for="(friend) in friends" :key="friend.name" class="friend-item">
+        <div v-for="(friend, index) in friends" :key="friend.name" class="friend-item">
           <DisplayName
-            :name="friend.name"
-            :displayname="friend.displayname"
-            @update:displayname="(newName) => loadFriends()"
+            v-model="friends[index]"
           />
           <button @click="handleRemoveFriend(friend.name)">Löschen</button>
         </div>
