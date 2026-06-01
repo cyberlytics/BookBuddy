@@ -81,13 +81,13 @@ main {
 
 .tabs {
   margin: 34px 0 86px;
-  padding-left: clamp(24px, 8vw, 60px);
+  padding-left: clamp(24px, 4.5vw, 80px);
 }
 
 .tabs button {
   display: block;
   margin: 0 0 22px;
-  font-size: clamp(78px, 8vw, 100px);
+  font-size: clamp(78px, 8vw, 95px);
   line-height: 0.76;
   letter-spacing: -0.07em;
 }
@@ -103,11 +103,11 @@ main {
 }
 
 .tabs button:nth-child(2) {
-  margin-left: clamp(150px, 14vw, 210px);
+  margin-left: clamp(150px, 14vw, 190px);
 }
 
 .tabs button:nth-child(3) {
-  margin-left: clamp(60px, 6vw, 92px);
+  margin-left: clamp(60px, 6vw, 90px);
 }
 
 /* ─── Filters ────────────────────────────────────────────────────────────── */
