@@ -11,6 +11,7 @@
   --footer: 62px;
   --mobile-bar-h: 0px;
   --mobile-content-gap: 18px;
+  --mobile-bp: 799px;
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────────────── */
@@ -522,7 +523,7 @@ main {
     font-size: clamp(25px, 7vw, 32px);
     letter-spacing: -0.045em;
     font-variation-settings: 'wght' 620;
-    color: #111;
+    color: var(--color);
   }
 
   .tools {
@@ -575,7 +576,7 @@ main {
     background: linear-gradient(
       to bottom,
       var(--bg) 0%,
-      rgba(233, 233, 233, 0.7) 50%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 50%,
       transparent 100%
     );
   }

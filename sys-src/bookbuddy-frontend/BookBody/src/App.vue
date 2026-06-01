@@ -8,7 +8,8 @@ import SearchOverlay from '@/components/SearchOverlay.vue'
 import AddOverlay from '@/components/AddOverlay.vue'
 import ProfilOverlay from '@/components/ProfilOverlay.vue'
 import { useUrlSync } from '@/composables/useUrlSync'
-import { useMobileLayout } from '@/composables/useMobileLayout'
+import { useLayoutOrchestrator } from '@/composables/useLayoutOrchestrator'
+import { currentUser } from '@/composables/useCurrentUser'
 
 const route = useRoute()
 const router = useRouter()
@@ -45,12 +46,10 @@ const {
   ready,
   closeBooks,
   onCategoryClick,
-} = useMobileLayout()
+} = useLayoutOrchestrator()
 
 // ─── Owner-filter visibility (Gemerkt pill always stays) ─────────────────────
 const showOwnerFilters = computed(() => route.path !== '/mine')
-
-const ME = 'Lea'
 </script>
 
 <template>
@@ -121,7 +120,7 @@ const ME = 'Lea'
             <span class="avatar">
               <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10.25" />
-                <text x="12" y="12">{{ ME.charAt(0) }}</text>
+                <text x="12" y="12">{{ currentUser.charAt(0) }}</text>
               </svg>
             </span>
             <span>Profil</span>

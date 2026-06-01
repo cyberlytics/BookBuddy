@@ -1,21 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Category } from '@/types'
-import { selectedFilterOptions, markedFilter } from '@/composables/useSharedState'
 import BookCard from './BookCard.vue'
-import { markedIsbns } from '@/data/books'
-
+import { bookMatchesFilters } from '@/composables/useBookFilter'
 const props = defineProps<{ category: Category; ignoreOwnerFilter?: boolean }>()
-
 const filteredBooks = computed(() =>
-  props.category.books.filter((b) => {
-    const ownerOk =
-      props.ignoreOwnerFilter ||
-      selectedFilterOptions.value.length === 0 ||
-      selectedFilterOptions.value.includes(b.owner)
-    const markedOk = !markedFilter.value || markedIsbns.value.has(b.isbn)
-    return ownerOk && markedOk
-  }),
+  props.category.books.filter((b) => bookMatchesFilters(b, props.ignoreOwnerFilter)),
 )
 </script>
 

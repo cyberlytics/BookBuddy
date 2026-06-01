@@ -1,21 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { categories, markedIsbns } from '@/data/books'
-import { selectedFilterOptions, markedFilter } from '@/composables/useSharedState'
+import { categories } from '@/data/books'
 import BookSection from '@/components/BookSection.vue'
-
+import { bookMatchesFilters } from '@/composables/useBookFilter'
 const totalBooks = categories.reduce((n, g) => n + g.books.length, 0)
-
-const hasVisibleBooks = computed(() => {
-  const active = selectedFilterOptions.value
-  return categories.some((g) =>
-    g.books.some((b) => {
-      const ownerOk = active.length === 0 || active.includes(b.owner)
-      const markedOk = !markedFilter.value || markedIsbns.value.has(b.isbn)
-      return ownerOk && markedOk
-    }),
-  )
-})
+const hasVisibleBooks = computed(() =>
+  categories.some((g) => g.books.some((b) => bookMatchesFilters(b))),
+)
 </script>
 
 <template>
