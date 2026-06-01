@@ -104,6 +104,9 @@ export function useLayoutOrchestrator() {
     () =>
       nextTick(() => {
         bar.syncBarHeight()
+        if (isMobile.value && layoutOpen.value) {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
         setActive()
       }),
     { deep: true },

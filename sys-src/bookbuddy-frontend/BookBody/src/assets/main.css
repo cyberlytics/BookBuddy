@@ -612,6 +612,10 @@ main {
 
   /* ─── Mobile filters ───────────────────────────────────────────────────── */
 
+  .filters-wrap {
+    gap: 16px;
+  }
+
   .mobile-filters .filters-scroller {
     gap: 9px;
   }
