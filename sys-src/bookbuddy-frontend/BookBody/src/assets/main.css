@@ -45,6 +45,10 @@ body {
   font-variation-settings: 'wght' 500;
 }
 
+body:has(.app-overlay) {
+  overflow: hidden;
+}
+
 [v-cloak] {
   visibility: hidden;
 }
