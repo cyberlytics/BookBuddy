@@ -2,21 +2,18 @@
 import { onMounted, onBeforeUnmount } from 'vue'
 import { closeOverlay } from '@/composables/useOverlay'
 
-const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeOverlay() }
-onMounted(()      => window.addEventListener('keydown', onKey))
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') closeOverlay()
+}
+onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
   <Teleport to="body">
     <div class="app-overlay" @click.self="closeOverlay">
-      <button
-        class="overlay-close"
-        type="button"
-        aria-label="Schließen"
-        @click="closeOverlay"
-      >
-        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <button class="overlay-close" type="button" aria-label="Schließen" @click="closeOverlay">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
       </button>
       <slot />
     </div>

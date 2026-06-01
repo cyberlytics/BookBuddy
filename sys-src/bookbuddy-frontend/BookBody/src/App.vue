@@ -10,7 +10,7 @@ import ProfilOverlay from '@/components/ProfilOverlay.vue'
 import { useUrlSync } from '@/composables/useUrlSync'
 import { useMobileLayout } from '@/composables/useMobileLayout'
 
-const route  = useRoute()
+const route = useRoute()
 const router = useRouter()
 
 // ─── Document title ──────────────────────────────────────────────────────────
@@ -23,9 +23,9 @@ const { toFilterQuery } = useUrlSync()
 
 // ─── Tabs ────────────────────────────────────────────────────────────────────
 const tabs = [
-  { label: 'Alle Bücher',  to: '/'        },
-  { label: 'Meine Bücher', to: '/mine'    },
-  { label: 'Ausgeliehen',  to: '/borrowed'},
+  { label: 'Alle Bücher', to: '/' },
+  { label: 'Meine Bücher', to: '/mine' },
+  { label: 'Ausgeliehen', to: '/borrowed' },
 ]
 
 // Navigate while preserving active filter params; overlay is intentionally dropped on tab change.
@@ -37,8 +37,15 @@ const goTo = (path: string) => {
 }
 
 // ─── Mobile layout ────────────────────────────────────────────────────────────
-const { activeCategory, layoutOpen, isMobile, mobileBarVisible, ready, closeBooks, onCategoryClick } =
-  useMobileLayout()
+const {
+  activeCategory,
+  layoutOpen,
+  isMobile,
+  mobileBarVisible,
+  ready,
+  closeBooks,
+  onCategoryClick,
+} = useMobileLayout()
 
 // ─── Owner-filter visibility (Gemerkt pill always stays) ─────────────────────
 const showOwnerFilters = computed(() => route.path !== '/mine')
@@ -48,7 +55,6 @@ const ME = 'Lea'
 
 <template>
   <main :class="{ 'book-open': isMobile && layoutOpen }">
-
     <!-- Tabs -->
     <nav class="tabs">
       <button
@@ -56,7 +62,9 @@ const ME = 'Lea'
         :key="t.to"
         :class="{ active: route.path === t.to }"
         @click="goTo(t.to)"
-      >{{ t.label }}</button>
+      >
+        {{ t.label }}
+      </button>
     </nav>
 
     <!-- Desktop filters -->
@@ -66,14 +74,10 @@ const ME = 'Lea'
 
     <!-- Mobile top bar (back button + filters) -->
     <div class="mobile-controls" :class="{ visible: mobileBarVisible }">
-      <button
-        class="mobile-back"
-        type="button"
-        @click="closeBooks()"
-      >
+      <button class="mobile-back" type="button" @click="closeBooks()">
         <svg viewBox="0 0 24 24">
-          <path d="M15 18 9 12l6-6"/>
-          <path d="M10 12h11"/>
+          <path d="M15 18 9 12l6-6" />
+          <path d="M10 12h11" />
         </svg>
         <span>Zurück</span>
       </button>
@@ -84,7 +88,6 @@ const ME = 'Lea'
 
     <!-- Main layout -->
     <div class="layout" :class="{ open: layoutOpen, 'no-anim': !ready }">
-
       <!-- Sidebar: category nav + tools -->
       <aside class="side">
         <nav>
@@ -94,26 +97,30 @@ const ME = 'Lea'
             :class="{ active: activeCategory === g.id }"
             :href="'#' + g.id"
             @click="onCategoryClick($event, g.id)"
-          >{{ g.name }}</a>
+            >{{ g.name }}</a
+          >
         </nav>
 
         <div class="tools">
           <button type="button" @click="openOverlay('search')">
             <span class="ico">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16.5 16.5 4 4" />
+              </svg>
             </span>
             <span>Suche</span>
           </button>
           <button type="button" @click="openOverlay('add')">
             <span class="ico">
-              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
             </span>
             <span>Hinzufügen</span>
           </button>
           <button type="button" @click="openOverlay('profil')">
             <span class="avatar">
               <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10.25"/>
+                <circle cx="12" cy="12" r="10.25" />
                 <text x="12" y="12">{{ ME.charAt(0) }}</text>
               </svg>
             </span>
@@ -126,7 +133,6 @@ const ME = 'Lea'
       <div class="content">
         <RouterView />
       </div>
-
     </div>
 
     <!-- Footer -->
@@ -142,10 +148,9 @@ const ME = 'Lea'
         </span>
       </nav>
     </footer>
-
   </main>
 
   <SearchOverlay v-if="activeOverlay === 'search'" />
-  <AddOverlay    v-if="activeOverlay === 'add'" />
+  <AddOverlay v-if="activeOverlay === 'add'" />
   <ProfilOverlay v-if="activeOverlay === 'profil'" />
 </template>

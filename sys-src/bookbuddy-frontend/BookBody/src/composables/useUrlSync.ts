@@ -7,7 +7,7 @@ import type { OverlayId } from './useOverlay'
 const VALID_OVERLAYS: Exclude<OverlayId, null>[] = ['search', 'add', 'profil']
 
 export function useUrlSync() {
-  const route  = useRoute()
+  const route = useRoute()
   const router = useRouter()
 
   // ─── Filters ──────────────────────────────────────────────────────────────
@@ -15,20 +15,18 @@ export function useUrlSync() {
   /** Filter params only — used when navigating between tabs so overlay isn't carried over */
   const toFilterQuery = (): Record<string, string> => {
     const q: Record<string, string> = {}
-    if (selectedFilterOptions.value.length)
-      q.owners = selectedFilterOptions.value.join(',')
+    if (selectedFilterOptions.value.length) q.owners = selectedFilterOptions.value.join(',')
     if (markedFilter.value) q.marked = '1'
     return q
   }
 
   const fromFilterQuery = (): void => {
-    const raw        = route.query.owners
+    const raw = route.query.owners
     const nextOwners = raw ? String(raw).split(',').filter(Boolean) : []
     const nextMarked = route.query.marked === '1'
     if (JSON.stringify(nextOwners) !== JSON.stringify(selectedFilterOptions.value))
       selectedFilterOptions.value = nextOwners
-    if (nextMarked !== markedFilter.value)
-      markedFilter.value = nextMarked
+    if (nextMarked !== markedFilter.value) markedFilter.value = nextMarked
   }
 
   // ─── Overlay ──────────────────────────────────────────────────────────────
@@ -61,10 +59,14 @@ export function useUrlSync() {
   )
 
   // URL to State  (back / forward navigation)
-  watch(() => route.query, () => {
-    fromFilterQuery()
-    fromOverlayQuery()
-  }, { deep: true })
+  watch(
+    () => route.query,
+    () => {
+      fromFilterQuery()
+      fromOverlayQuery()
+    },
+    { deep: true },
+  )
 
   return { toFilterQuery }
 }

@@ -6,23 +6,25 @@ import { selectedFilterOptions, markedFilter } from './useSharedState'
 export function useMobileLayout() {
   const route = useRoute()
 
-  const activeCategory      = ref(categories[0].id)
-  const layoutOpen       = ref(false)
-  const isMobile         = ref(false)
+  const activeCategory = ref(categories[0].id)
+  const layoutOpen = ref(false)
+  const isMobile = ref(false)
   const mobileBarVisible = ref(true)
-  const ready            = ref(false)
-  const mobileBarHeight  = ref(0)
+  const ready = ref(false)
+  const mobileBarHeight = ref(0)
 
-  let lastScrollY   = 0
+  let lastScrollY = 0
   let forceBarUntil = 0
-  let ticking       = false
+  let ticking = false
   let mql: MediaQueryList
   let mobileBarObserver: ResizeObserver | null = null
 
   // ─── CSS-var helpers ────────────────────────────────────────────────────────
 
   const cssContentGap = (): number =>
-    parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mobile-content-gap')) || 0
+    parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--mobile-content-gap'),
+    ) || 0
 
   const setBarVar = (h: number): void => {
     mobileBarHeight.value = h
@@ -39,7 +41,7 @@ export function useMobileLayout() {
     nextTick(() => requestAnimationFrame(() => setBarVar(measureBar())))
 
   const getBarHeight = (): number =>
-    isMobile.value && layoutOpen.value ? (mobileBarHeight.value || measureBar()) : 0
+    isMobile.value && layoutOpen.value ? mobileBarHeight.value || measureBar() : 0
 
   // ─── Mobile bar show / hide on scroll ──────────────────────────────────────
 
@@ -50,8 +52,11 @@ export function useMobileLayout() {
 
   const tickBar = (): void => {
     ticking = false
-    if (!isMobile.value || !layoutOpen.value) { lastScrollY = window.scrollY; return }
-    const y     = window.scrollY
+    if (!isMobile.value || !layoutOpen.value) {
+      lastScrollY = window.scrollY
+      return
+    }
+    const y = window.scrollY
     const delta = y - lastScrollY
     if (delta > 10 && y > getBarHeight() + 18) {
       mobileBarVisible.value = false
@@ -71,11 +76,12 @@ export function useMobileLayout() {
       if (selectedFilterOptions.value.length) activeCategory.value = ''
       return
     }
-    const probeY = window.scrollY + (isMobile.value
-      ? getBarHeight() + 90
-      : window.innerHeight * 0.34)
+    const probeY =
+      window.scrollY + (isMobile.value ? getBarHeight() + 90 : window.innerHeight * 0.34)
     let current = sections[0].id
-    sections.forEach(s => { if (s.offsetTop <= probeY) current = s.id })
+    sections.forEach((s) => {
+      if (s.offsetTop <= probeY) current = s.id
+    })
     activeCategory.value = current
   }
 
@@ -85,30 +91,44 @@ export function useMobileLayout() {
     const el = document.getElementById(id)
     if (!el) return
     const offset = isMobile.value ? getBarHeight() + cssContentGap() : 0
-    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior })
+    window.scrollTo({
+      top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset),
+      behavior,
+    })
   }
 
   const openBooks = (id: string, behavior: ScrollBehavior = 'smooth'): void => {
     const wasOpen = layoutOpen.value
     activeCategory.value = id
-    layoutOpen.value  = true
+    layoutOpen.value = true
     showBar(900)
     nextTick(() => {
       syncBarHeight()
-      window.setTimeout(() => {
-        syncBarHeight(); showBar(900); scrollToCategory(id, behavior)
-        lastScrollY = window.scrollY
-        window.setTimeout(() => {
-          showBar(350); syncBarHeight(); setActive(); lastScrollY = window.scrollY
-        }, behavior === 'smooth' ? 520 : 50)
-      }, wasOpen ? 30 : 70)
+      window.setTimeout(
+        () => {
+          syncBarHeight()
+          showBar(900)
+          scrollToCategory(id, behavior)
+          lastScrollY = window.scrollY
+          window.setTimeout(
+            () => {
+              showBar(350)
+              syncBarHeight()
+              setActive()
+              lastScrollY = window.scrollY
+            },
+            behavior === 'smooth' ? 520 : 50,
+          )
+        },
+        wasOpen ? 30 : 70,
+      )
     })
   }
 
   const closeBooks = (pushState = true): void => {
-    layoutOpen.value       = false
+    layoutOpen.value = false
     mobileBarVisible.value = true
-    forceBarUntil          = 0
+    forceBarUntil = 0
     setBarVar(0)
     // Remove the category hash but keep query params (filter state)
     if (pushState) history.pushState(null, '', location.pathname + location.search)
@@ -116,7 +136,10 @@ export function useMobileLayout() {
   }
 
   const onCategoryClick = (e: Event, id: string): void => {
-    if (!isMobile.value) { window.setTimeout(setActive, 350); return }
+    if (!isMobile.value) {
+      window.setTimeout(setActive, 350)
+      return
+    }
     e.preventDefault()
     // Push category hash while preserving any filter query params
     if (location.hash !== '#' + id)
@@ -127,14 +150,17 @@ export function useMobileLayout() {
   // ─── Hash / popstate routing ────────────────────────────────────────────────
 
   const handleRoute = (): void => {
-    if (!isMobile.value) { setActive(); return }
+    if (!isMobile.value) {
+      setActive()
+      return
+    }
     const hash = location.hash.slice(1)
-    if (categories.some(g => g.id === hash)) {
+    if (categories.some((g) => g.id === hash)) {
       openBooks(hash, 'auto')
     } else {
-      layoutOpen.value       = false
+      layoutOpen.value = false
       mobileBarVisible.value = true
-      forceBarUntil          = 0
+      forceBarUntil = 0
       setBarVar(0)
     }
   }
@@ -143,17 +169,23 @@ export function useMobileLayout() {
 
   const onScroll = (): void => {
     setActive()
-    if (!ticking) { ticking = true; requestAnimationFrame(tickBar) }
+    if (!ticking) {
+      ticking = true
+      requestAnimationFrame(tickBar)
+    }
   }
 
   const onResize = (): void => {
-    const next    = mql.matches
+    const next = mql.matches
     const changed = next !== isMobile.value
     isMobile.value = next
     syncBarHeight()
     if (changed) {
       if (!isMobile.value) {
-        layoutOpen.value = false; mobileBarVisible.value = true; forceBarUntil = 0; setBarVar(0)
+        layoutOpen.value = false
+        mobileBarVisible.value = true
+        forceBarUntil = 0
+        setBarVar(0)
       } else {
         handleRoute()
       }
@@ -164,22 +196,32 @@ export function useMobileLayout() {
   // ─── Watchers ───────────────────────────────────────────────────────────────
 
   // Re-check active category + bar height whenever filters change
-  watch([selectedFilterOptions, markedFilter], () =>
-    nextTick(() => { syncBarHeight(); setActive() }), { deep: true })
+  watch(
+    [selectedFilterOptions, markedFilter],
+    () =>
+      nextTick(() => {
+        syncBarHeight()
+        setActive()
+      }),
+    { deep: true },
+  )
   // Re-measure bar on any layout-state change
   watch([layoutOpen, mobileBarVisible, isMobile], syncBarHeight)
   // Re-measure after the filter-bar collapse animation (0.22 s) finishes on route change
-  watch(() => route.path, () => window.setTimeout(syncBarHeight, 260))
+  watch(
+    () => route.path,
+    () => window.setTimeout(syncBarHeight, 260),
+  )
 
   // ─── Lifecycle ──────────────────────────────────────────────────────────────
 
   onMounted(() => {
-    mql            = window.matchMedia('(max-width:799px)')
+    mql = window.matchMedia('(max-width:799px)')
     isMobile.value = mql.matches
-    lastScrollY    = window.scrollY
+    lastScrollY = window.scrollY
 
-    window.addEventListener('scroll',   onScroll, { passive: true })
-    window.addEventListener('resize',   onResize)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
     window.addEventListener('popstate', handleRoute)
 
     handleRoute()
@@ -198,18 +240,28 @@ export function useMobileLayout() {
 
     // Two rAFs so the first paint is done before we mark ready (prevents
     // layout transition flicker on initial load)
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      ready.value = true
-      syncBarHeight()
-    }))
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        ready.value = true
+        syncBarHeight()
+      }),
+    )
   })
 
   onBeforeUnmount(() => {
-    window.removeEventListener('scroll',   onScroll)
-    window.removeEventListener('resize',   onResize)
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', onResize)
     window.removeEventListener('popstate', handleRoute)
     mobileBarObserver?.disconnect()
   })
 
-  return { activeCategory, layoutOpen, isMobile, mobileBarVisible, ready, closeBooks, onCategoryClick }
+  return {
+    activeCategory,
+    layoutOpen,
+    isMobile,
+    mobileBarVisible,
+    ready,
+    closeBooks,
+    onCategoryClick,
+  }
 }

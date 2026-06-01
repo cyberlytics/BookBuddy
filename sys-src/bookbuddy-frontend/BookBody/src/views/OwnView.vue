@@ -9,17 +9,12 @@ const ME = 'Lea'
 
 const myCategories = computed<Category[]>(() =>
   categories
-    .map(g => ({ ...g, books: g.books.filter(b => b.owner === ME) }))
-    .filter(g => g.books.length > 0)
+    .map((g) => ({ ...g, books: g.books.filter((b) => b.owner === ME) }))
+    .filter((g) => g.books.length > 0),
 )
 </script>
 
 <template>
-  <BookSection
-    v-for="g in myCategories"
-    :key="g.id"
-    :category="g"
-    :ignore-owner-filter="true"
-  />
+  <BookSection v-for="g in myCategories" :key="g.id" :category="g" :ignore-owner-filter="true" />
   <p v-if="!myCategories.length">Keine eigenen Bücher vorhanden.</p>
 </template>
