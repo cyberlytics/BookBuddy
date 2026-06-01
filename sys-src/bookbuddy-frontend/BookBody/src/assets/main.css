@@ -56,7 +56,7 @@ button,
   transition: opacity 0.18s;
 }
 
-@media (hover:hover) and (pointer:fine){
+@media (hover: hover) and (pointer: fine) {
   a:hover:not(.active),
   button:hover:not(.active),
   .book:hover {
@@ -515,7 +515,7 @@ main {
   .side a.active {
     min-height: 48px;
     border-top: 1.35px solid var(--color);
-    font-size: clamp(25px, 7vw, 32px);;
+    font-size: clamp(25px, 7vw, 32px);
     letter-spacing: -0.045em;
     font-variation-settings: 'wght' 620;
     color: #111;
@@ -541,7 +541,6 @@ main {
     width: 22px;
     height: 22px;
   }
-
 
   /* ─── Mobile top bar ───────────────────────────────────────────────────── */
 
@@ -607,6 +606,7 @@ main {
   }
 
   /* ─── Mobile filters ───────────────────────────────────────────────────── */
+
   .mobile-filters .filters-scroller {
     gap: 9px;
   }
