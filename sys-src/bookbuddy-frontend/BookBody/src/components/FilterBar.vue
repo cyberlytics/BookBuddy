@@ -6,71 +6,89 @@ import {
   markedFilter, toggleMarkedFilter,
 } from '@/composables/useSharedState'
 
-withDefaults(defineProps<{ showOwnerFilters?: boolean }>(), { showOwnerFilters: true })
-
-const scrollerRef   = ref<HTMLElement | null>(null)
-const canScrollLeft  = ref(false)
+const props = withDefaults(defineProps<{ showOwnerFilters?: boolean }>(), { showOwnerFilters: true })
+const scrollerRef = ref<HTMLElement | null>(null)
+const canScrollLeft = ref(false)
 const canScrollRight = ref(false)
+const hasAnyFilterSet = computed(() => selectedFilterOptions.value.length > 0 || markedFilter.value)
 
-const updateOverflow = (): void => {
+const updateOverflow = () => {
   const el = scrollerRef.value
-  if (!el) { canScrollLeft.value = false; canScrollRight.value = false; return }
-  const max = Math.max(0, el.scrollWidth - el.clientWidth)
-  canScrollLeft.value  = el.scrollLeft > 3
-  canScrollRight.value = max > 3 && el.scrollLeft < max - 3
+  const max = el ? Math.max(0, el.scrollWidth - el.clientWidth) : 0
+  canScrollLeft.value  = !!el && el.scrollLeft > 3
+  canScrollRight.value = !!el && max > 3 && el.scrollLeft < max - 3
 }
 
-const hasAnyFilter = computed(() => selectedFilterOptions.value.length > 0 || markedFilter.value)
+const onMouseDown = (e: MouseEvent) => {
+  const el = scrollerRef.value!
+  let x = e.clientX, s = el.scrollLeft, dragged = false
 
-let ro: ResizeObserver | null = null
+  const onMove = (e: MouseEvent) => {
+    if (!dragged && Math.abs(e.clientX - x) < 5) return
+    dragged = true
+    el.scrollLeft = s - (e.clientX - x)
+  }
+
+  const onUp = () => {
+    window.removeEventListener('mousemove', onMove)
+    window.removeEventListener('mouseup', onUp)
+    if (dragged) el.addEventListener('click', e => e.stopPropagation(), { capture: true, once: true })
+  }
+
+  window.addEventListener('mousemove', onMove)
+  window.addEventListener('mouseup', onUp)
+}
+
+watch(() => props.showOwnerFilters, () => {
+  canScrollLeft.value = false
+  canScrollRight.value = false
+})
+
+watch(selectedFilterOptions, () => nextTick(updateOverflow), { deep: true })
+
 onMounted(() => {
   nextTick(updateOverflow)
-  if (typeof ResizeObserver !== 'undefined' && scrollerRef.value) {
-    ro = new ResizeObserver(updateOverflow)
-    ro.observe(scrollerRef.value)
-  }
+  const ro = new ResizeObserver(updateOverflow)
+  if (scrollerRef.value) ro.observe(scrollerRef.value)
+  onUnmounted(() => ro.disconnect())
 })
-onUnmounted(() => ro?.disconnect())
-watch(selectedFilterOptions, () => nextTick(updateOverflow), { deep: true })
 </script>
 
 <template>
-  <div class="filters-inner">
-    <div
-      class="filters-scroll-fade"
-      :class="{ 'can-scroll-left': canScrollLeft, 'can-scroll-right': canScrollRight }"
-    >
-      <div class="filters-scroller" ref="scrollerRef" @scroll.passive="updateOverflow">
+  <div
+    class="filters-scroll-fade"
+    :class="{ 'can-scroll-left': canScrollLeft, 'can-scroll-right': canScrollRight }"
+  >
+    <div class="filters-scroller" ref="scrollerRef" @scroll.passive="updateOverflow" @mousedown="onMouseDown">
 
-        <!-- "Gemerkt" — always visible -->
-        <div class="filter-group">
-          <button :class="{ active: markedFilter }" @click="toggleMarkedFilter()">
-            Gemerkt
-          </button>
-        </div>
-
-        <!-- Owner filters — hidden on /mine -->
-        <div v-if="showOwnerFilters" class="filter-group">
-          <button
-            v-for="f in filterOptions"
-            :key="f"
-            :class="{ active: selectedFilterOptions.includes(f) }"
-            @click="toggleFilterOption(f)"
-          >{{ f }}</button>
-        </div>
-
+      <!-- "Gemerkt" — always visible -->
+      <div class="filter-group">
+        <button :class="{ active: markedFilter }" @click="toggleMarkedFilter()">
+          Gemerkt
+        </button>
       </div>
-    </div>
 
-    <button
-      v-if="hasAnyFilter"
-      class="reset-filters"
-      type="button"
-      aria-label="Alle Filter entfernen"
-      @click="clearFilters"
-    >
-      <span class="reset-x" aria-hidden="true">×</span>
-      <span>Alle Filter entfernen</span>
-    </button>
+      <!-- Owner filters — hidden on /mine -->
+      <div v-if="showOwnerFilters" class="filter-group">
+        <button
+          v-for="f in filterOptions"
+          :key="f"
+          :class="{ active: selectedFilterOptions.includes(f) }"
+          @click="toggleFilterOption(f)"
+        >{{ f }}</button>
+      </div>
+
+    </div>
   </div>
+
+  <button
+    v-if="hasAnyFilterSet"
+    class="reset-filters"
+    type="button"
+    aria-label="Alle Filter entfernen"
+    @click="clearFilters"
+  >
+    <span class="reset-x" aria-hidden="true">×</span>
+    <span>Alle Filter entfernen</span>
+  </button>
 </template>

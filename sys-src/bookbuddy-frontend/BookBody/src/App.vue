@@ -42,6 +42,8 @@ const { activeCategory, layoutOpen, isMobile, mobileBarVisible, ready, closeBook
 
 // ─── Owner-filter visibility (Gemerkt pill always stays) ─────────────────────
 const showOwnerFilters = computed(() => route.path !== '/mine')
+
+const ME = 'Lea'
 </script>
 
 <template>
@@ -112,7 +114,7 @@ const showOwnerFilters = computed(() => route.path !== '/mine')
             <span class="avatar">
               <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10.25"/>
-                <text x="12" y="12">M</text>
+                <text x="12" y="12">{{ ME.charAt(0) }}</text>
               </svg>
             </span>
             <span>Profil</span>

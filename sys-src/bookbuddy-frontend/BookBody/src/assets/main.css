@@ -5,12 +5,12 @@
   --color: #111;
   --accent: #2737ff;
   --side: 200px;
-  --gap: 28px;
+  --layout-gap: 28px;
   --stick: 92px;
-  --pad: 44px;
+  --side-pad: 44px;
   --footer: 62px;
   --mobile-bar-h: 0px;
-  --mobile-content-gap: 6px;
+  --mobile-content-gap: 18px;
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────────────── */
@@ -21,7 +21,17 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-anchor: none;
+}
+
+a,
+button {
+  cursor: pointer;
+  font-family: inherit;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+  padding: 0;
+  border: 0;
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
@@ -29,7 +39,6 @@ html {
 body {
   margin: 0;
   overflow-x: hidden;
-  overflow-anchor: none;
   background: var(--bg);
   color: var(--color);
   font-family: 'early-sans-variable', sans-serif;
@@ -45,15 +54,9 @@ button,
 .book {
   cursor: pointer;
   transition: opacity 0.18s;
-  font-family: inherit;
-  color: inherit;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  text-decoration: none;
 }
 
-@media (hover: hover) {
+@media (hover:hover) and (pointer:fine){
   a:hover:not(.active),
   button:hover:not(.active),
   .book:hover {
@@ -67,25 +70,22 @@ main {
   max-width: 1370px;
   min-height: 100svh;
   margin: auto;
-  padding: 54px var(--pad) 0;
+  padding: 54px var(--side-pad) 0;
 }
 
 /* ─── Tabs ───────────────────────────────────────────────────────────────── */
 
 .tabs {
   margin: 34px 0 86px;
-  padding-left: clamp(24px, 4vw, 60px);
+  padding-left: clamp(24px, 8vw, 60px);
 }
 
 .tabs button {
   display: block;
-  border: 0;
-  background: 0;
-  padding: 0;
   margin: 0 0 22px;
   font-size: clamp(78px, 8vw, 100px);
   line-height: 0.76;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.07em;
 }
 
 .tabs .active {
@@ -99,34 +99,24 @@ main {
 }
 
 .tabs button:nth-child(2) {
-  margin-left: 220px;
+  margin-left: clamp(150px, 14vw, 210px);
 }
 
 .tabs button:nth-child(3) {
-  margin-left: 92px;
+  margin-left: clamp(60px, 6vw, 92px);
 }
 
 /* ─── Filters ────────────────────────────────────────────────────────────── */
 
 .filters-wrap {
-  position: relative;
-  min-width: 0;
-}
-
-.filters-inner {
   display: flex;
-  align-items: center;
-  gap: 15px 18px;
+  gap: 16px 28px;
   flex-wrap: wrap;
-  min-width: 0;
+  padding: 2px 4px;
 }
 
-/* Scroll container with left/right fade edges */
 .filters-scroll-fade {
   position: relative;
-  flex: 0 1 auto;
-  width: max-content;
-  max-width: 100%;
   min-width: 0;
 }
 
@@ -140,7 +130,6 @@ main {
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.18s ease;
 }
 
 .filters-scroll-fade::before {
@@ -153,51 +142,34 @@ main {
   background: linear-gradient(to left, var(--bg) 20%, transparent);
 }
 
-.filters-scroll-fade.can-scroll-left::before {
-  opacity: 1;
-}
-
+.filters-scroll-fade.can-scroll-left::before,
 .filters-scroll-fade.can-scroll-right::after {
   opacity: 1;
 }
 
 .filters-scroller {
   display: flex;
-  gap: 22px;
-  align-items: center;
-  flex-wrap: nowrap;
-  width: max-content;
-  max-width: 100%;
+  gap: 28px;
   overflow-x: auto;
-  overflow-y: hidden;
-  padding: 2px 4px;
   scrollbar-width: none;
-  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
 }
+
 .filters-scroller::-webkit-scrollbar {
   display: none;
 }
 
-/* Pill buttons only — .reset-filters has its own block below */
+/* Pill buttons */
 .filters-scroller button:not(.reset-filters) {
-  flex: 0 0 auto;
   border: 1.3px solid var(--color);
   border-radius: 999px;
-  background: 0;
   padding: 6px 18px;
   font-size: 18px;
   font-variation-settings: 'wght' 520;
-  transition:
-    background 0.18s,
-    color 0.18s,
-    opacity 0.18s;
 }
 
 .filter-group {
   display: flex;
-  flex-shrink: 0;
   gap: 9px;
 }
 
@@ -208,33 +180,24 @@ main {
 }
 
 .reset-filters {
-  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 4px;
   font-size: 16px;
-  line-height: 1;
   font-variation-settings: 'wght' 500;
-  text-decoration: none;
   white-space: nowrap;
 }
 
 .reset-x {
-  display: inline-block;
   font-size: 19px;
-  line-height: 0.6;
   font-variation-settings: 'wght' 380;
-  transform: translateY(-1px);
 }
 
 .desktop-filters {
-  margin: 0 0 16px calc(var(--side) + var(--gap));
+  margin: 0 0 16px calc(var(--side) + var(--layout-gap));
 }
 
-/* Mobile-only filter/nav elements — hidden until the mobile breakpoint */
-.mobile-filters,
-.mobile-back,
+/* Hide mobile-only elements */
 .mobile-controls,
 .section-title {
   display: none !important;
@@ -245,7 +208,7 @@ main {
 .layout {
   display: grid;
   grid-template-columns: var(--side) 1fr;
-  gap: var(--gap);
+  gap: var(--layout-gap);
   align-items: start;
 }
 
@@ -261,7 +224,6 @@ main {
   display: flex;
   align-items: center;
   border-top: 1.2px solid var(--color);
-  text-align: left;
   padding: 5px 0 6px;
   font-size: 18px;
   line-height: 1.05;
@@ -285,10 +247,7 @@ main {
   margin-top: 44px;
 }
 
-.tools a,
 .tools button {
-  display: grid;
-  grid-template-columns: 23px 1fr;
   gap: 9px;
   border-top: 0;
   padding: 5px 0;
@@ -326,8 +285,6 @@ main {
 }
 
 .avatar text {
-  fill: currentColor;
-  font-family: 'early-sans-variable', sans-serif;
   font-size: 10.5px;
   dominant-baseline: central;
   text-anchor: middle;
@@ -343,7 +300,6 @@ main {
 
 .section:last-of-type {
   height: calc(100svh - var(--stick) - var(--footer));
-  min-height: 390px;
   padding-bottom: 0;
 }
 
@@ -421,7 +377,7 @@ main {
 .footer {
   display: grid;
   grid-template-columns: var(--side) 1fr;
-  gap: var(--gap);
+  gap: var(--layout-gap);
   border-top: 1.2px solid var(--color);
   padding: 22px 0;
 }
@@ -451,13 +407,12 @@ main {
 @media (max-width: 799px) {
   :root {
     --stick: 18px;
-    --pad: 22px;
-    --mobile-content-gap: 18px;
+    --side-pad: 22px;
   }
 
   main {
     min-height: 0;
-    padding: 0 var(--pad);
+    padding: 0 var(--side-pad);
     overflow: visible;
   }
 
@@ -606,7 +561,7 @@ main {
     left: 0;
     right: 0;
     z-index: 1000;
-    padding: 14px var(--pad) 8px;
+    padding: 14px var(--side-pad) 8px;
     background: var(--bg);
     opacity: 0;
     transform: translateY(-115%);
@@ -670,8 +625,7 @@ main {
   /* ─── Mobile filters ───────────────────────────────────────────────────── */
 
   .mobile-filters {
-    display: block !important;
-    margin: 0;
+    flex-direction: column;
   }
 
   .mobile-filters .filters-scroller button:not(.reset-filters) {
@@ -772,7 +726,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--pad);
+  padding: var(--side-pad);
   animation: overlay-in 0.18s ease;
 }
 
@@ -788,7 +742,7 @@ main {
 .overlay-close {
   position: absolute;
   top: 28px;
-  left: var(--pad);
+  left: var(--side-pad);
   display: grid;
   place-items: center;
   width: 32px;
