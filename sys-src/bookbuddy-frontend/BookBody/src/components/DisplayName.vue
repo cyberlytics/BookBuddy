@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { updateDisplayname, type User } from '@/services/mockApi'
+import { updateDisplaynameApi, type User } from '@/services/mockApi'
 
 const user = defineModel<User>({default:{}})
 // Edit state
@@ -41,7 +41,7 @@ async function saveDisplayname() {
 
   saving.value = true
   try {
-    const result = await updateDisplayname(user.value.name, newDisplayname.value)
+    const result = await updateDisplaynameApi(user.value.name, newDisplayname.value)
     message.value = result.message
     messageType.value = result.success ? 'success' : 'error'
 

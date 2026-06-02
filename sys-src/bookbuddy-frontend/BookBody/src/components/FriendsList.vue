@@ -1,12 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import {
-  getFriends,
-  addFriend,
-  removeFriend,
-  type User
-} from '@/services/mockApi'
+import { type User } from '@/services/mockApi'
 import DisplayName from '@/components/DisplayName.vue'
+import { addFriend, deleteFriend, getFriends } from '@/data/friends.ts'
 
 // Friends state
 const friends = ref<User[]>([])
@@ -21,13 +17,10 @@ const adding = ref(false)
 // Load friends list
 async function loadFriends() {
   loading.value = true
-  try {
-    friends.value = await getFriends()
-  } catch (error) {
-    console.error('Error loading friends:', error)
-  } finally {
-    loading.value = false
-  }
+  await getFriends().then((result) => {
+    friends.value = result
+      loading.value = false
+    })
 }
 
 // Handle add friend
@@ -41,42 +34,26 @@ async function handleAddFriend() {
   }
 
   adding.value = true
-  try {
-    const result = await addFriend(newFriendName.value.trim())
-    addMessage.value = result.message
-    addMessageType.value = result.success ? 'success' : 'error'
-
-    if (result.success) {
-      newFriendName.value = ''
-      if (result.friend) {
-        friends.value.push(result.friend)
+  await addFriend(newFriendName.value.trim())
+    .then((result) => {
+      addMessage.value = result.message
+      addMessageType.value = result.success ? 'success' : 'error'
+      if (result.success) {
+        newFriendName.value = ''
       }
-    }
-  } catch (error) {
-    addMessage.value = 'Ein Fehler ist aufgetreten'+error
-    addMessageType.value = 'error'
-  } finally {
-    adding.value = false
-  }
+    })
+    .then(() => {
+      loadFriends()
+    })
+  adding.value = false
 }
 
-  // Handle remove friend
-  async function handleRemoveFriend(friendName: string) {
-    if (!confirm('Möchten Sie diesen Freund wirklich entfernen?')) {
-      return
-    }
-
-    try {
-      const result = await removeFriend(friendName)
-      if (result.success) {
-        friends.value = friends.value.filter(f => f.name !== friendName)
-      }
-      alert(result.message)
-    } catch (error) {
-      console.error('Error removing friend:', error)
-    }
-  }
-
+// Handle remove friend
+async function handleRemoveFriend(friendName: string) {
+  await deleteFriend(friendName).then(() => {
+    loadFriends()
+  })
+}
 
 // Load data on mount
 onMounted(() => {
@@ -113,14 +90,12 @@ onMounted(() => {
     <!-- Friends List -->
     <div v-if="loading">Lade Freunde...</div>
     <div v-else-if="friends.length === 0">Keine Freunde vorhanden</div>
-      <div v-else class="friends-list">
-        <div v-for="(friend, index) in friends" :key="friend.name" class="friend-item">
-          <DisplayName
-            v-model="friends[index]"
-          />
-          <button @click="handleRemoveFriend(friend.name)">Löschen</button>
-        </div>
+    <div v-else class="friends-list">
+      <div v-for="(friend, index) in friends" :key="friend.name" class="friend-item">
+        <DisplayName v-model="friends[index]" />
+        <button @click="handleRemoveFriend(friend.name)">Löschen</button>
       </div>
+    </div>
   </section>
 </template>
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { updatePassword } from '@/services/mockApi'
+import { updatePasswordApi } from '@/services/mockApi'
 
 // Form state
 const oldPassword = ref('')
@@ -29,7 +29,7 @@ async function handleSubmit() {
 
   loading.value = true
   try {
-    const result = await updatePassword(oldPassword.value, newPassword.value)
+    const result = await updatePasswordApi(oldPassword.value, newPassword.value)
     message.value = result.message
     messageType.value = result.success ? 'success' : 'error'
 

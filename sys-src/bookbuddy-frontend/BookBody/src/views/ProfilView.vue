@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { getCurrentUser, type User } from '@/services/mockApi'
+import { getCurrentUserApi, type User } from '@/services/mockApi'
 import PasswordChange from '@/components/PasswordChange.vue'
 import FriendsList from '@/components/FriendsList.vue'
 import DisplayName from '@/components/DisplayName.vue'
@@ -14,7 +14,7 @@ const showPasswordChange = ref(false)
 async function loadUser() {
   loading.value = true
   try {
-    user.value = await getCurrentUser()
+    user.value = await getCurrentUserApi()
   } catch (error) {
     console.error('Error loading user:', error)
   } finally {

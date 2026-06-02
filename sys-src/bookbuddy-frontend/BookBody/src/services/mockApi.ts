@@ -27,7 +27,7 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 /**
  * Get current user profile
  */
-export async function getCurrentUser(): Promise<User> {
+export async function getCurrentUserApi(): Promise<User> {
   await delay(300) // Simulate network delay
   return { ...currentUser }
 }
@@ -35,7 +35,7 @@ export async function getCurrentUser(): Promise<User> {
 /**
  * Update current user's password
  */
-export async function updatePassword(oldPassword: string, newPassword: string): Promise<{ success: boolean; message: string }> {
+export async function updatePasswordApi(oldPassword: string, newPassword: string): Promise<{ success: boolean; message: string }> {
   await delay(500) // Simulate network delay
 
   if (newPassword.length < 6) {
@@ -48,7 +48,7 @@ export async function updatePassword(oldPassword: string, newPassword: string): 
 /**
  * Get list of friends
  */
-export async function getFriends(): Promise<User[]> {
+export async function getFriendsApi(): Promise<User[]> {
   await delay(300) // Simulate network delay
   return [...friends]
 }
@@ -56,7 +56,7 @@ export async function getFriends(): Promise<User[]> {
 /**
  * Add a new friend by name
  */
-export async function addFriend(
+export async function addFriendApi(
   name: string,
 ): Promise<{ success: boolean; message: string; friend?: User }> {
   await delay(500) // Simulate network delay
@@ -83,7 +83,7 @@ export async function addFriend(
 /**
  * Remove a friend by Name
  */
-export async function removeFriend(friendName: string): Promise<{ success: boolean; message: string }> {
+export async function removeFriendApi(friendName: string): Promise<{ success: boolean; message: string }> {
   await delay(300) // Simulate network delay
 
   const index = friends.findIndex((f) => f.name === friendName)
@@ -98,7 +98,7 @@ export async function removeFriend(friendName: string): Promise<{ success: boole
 /**
  * Update a user's displayname (works for both current user and friends)
  */
-export async function updateDisplayname(name: string, newDisplayname: string): Promise<{ success: boolean; message: string; user?: User }> {
+export async function updateDisplaynameApi(name: string, newDisplayname: string): Promise<{ success: boolean; message: string; user?: User }> {
   await delay(300) // Simulate network delay
 
   if (!newDisplayname || newDisplayname.trim().length === 0) {
