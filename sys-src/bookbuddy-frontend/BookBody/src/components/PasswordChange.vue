@@ -51,7 +51,6 @@ async function handleSubmit() {
   <section class="password-change">
     <form @submit.prevent="handleSubmit">
       <div>
-        <label for="old-password">Altes Passwort:</label>
         <input
           id="old-password"
           type="password"
@@ -60,7 +59,6 @@ async function handleSubmit() {
         />
       </div>
       <div>
-        <label for="new-password">Neues Passwort:</label>
         <input
           id="new-password"
           type="password"
@@ -69,7 +67,6 @@ async function handleSubmit() {
         />
       </div>
       <div>
-        <label for="confirm-password">Passwort bestätigen:</label>
         <input
           id="confirm-password"
           type="password"
@@ -77,8 +74,8 @@ async function handleSubmit() {
           placeholder="Neues Passwort wiederholen"
         />
       </div>
-      <button type="submit" :disabled="loading">
-        {{ loading ? 'Ändere...' : 'Passwort ändern' }}
+      <button class="standard-btn secondary"  type="submit" :disabled="loading">
+        {{ loading ? 'Ändere...' : 'Speichern' }}
       </button>
       <p v-if="message" :class="messageType">
         {{ message }}
@@ -87,4 +84,22 @@ async function handleSubmit() {
   </section>
 </template>
 
-<style scoped> </style>
+<style scoped>
+.password-change {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.password-change form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+}
+
+.password-change div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+</style>
