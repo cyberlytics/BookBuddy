@@ -1,0 +1,78 @@
+/* ─── Form messages ────────────────────────────────────────────────────────── */
+
+.success {
+  color: #15803d;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ─── Standard Button ────────────────────────────────────────────────────────── */
+
+.standard-btn {
+  border: 1.3px solid var(--color);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-variation-settings: 'wght' 520;
+  width: fit-content;
+}
+
+.standard-btn.active {
+  background: var(--color);
+  color: var(--bg);
+  opacity: 1;
+}
+
+.standard-btn.danger {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+.standard-btn.secondary  {
+  background: gray;
+  color: white;
+  border: 0;
+}
+
+.standard-btn.secondary  button:hover:not(:disabled) {
+  background: var(--color);
+  color: var(--bg);
+}
+
+.standard-btn.secondary  button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Layout ────────────────────────────────────────────────────────── */
+.layout-row{
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+.layout-column{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Input ────────────────────────────────────────────────────────── */
+
+input[type='password'], input[type='text'] {
+  padding: 10px 14px;
+  border: 1.3px solid var(--color);
+  border-radius: 999px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--color);
+  outline: none;
+}
+
+input[type='password']:focus, input[type='text']:focus {
+  border-color: var(--accent);
+}

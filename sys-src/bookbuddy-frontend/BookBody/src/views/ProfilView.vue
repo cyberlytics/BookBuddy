@@ -4,6 +4,7 @@ import { getCurrentUserApi, type User } from '@/services/mockApi'
 import PasswordChange from '@/components/PasswordChange.vue'
 import FriendsList from '@/components/FriendsList.vue'
 import DisplayName from '@/components/DisplayName.vue'
+import { deleteKonto, logout } from '@/data/user.ts'
 
 // User state
 const user = ref<User | null>(null)
@@ -30,34 +31,57 @@ onMounted(() => {
 
 <template>
   <div class="profile-container">
-    <h1>Mein Profil</h1>
+    <h1>Profil</h1>
 
     <!-- User Profile Section -->
-    <h2>Benutzerkonto</h2>
-    <div v-if="loading">Lade Profildaten...</div>
-    <div v-else>
-      <div>
-        <strong>Anzeigename:</strong>
-        <DisplayName
-          v-if="user"
-          v-model="user"
-        />
+    <section class="profile-section">
+      <div v-if="loading">Lade Profildaten...</div>
+      <div v-else>
+        <DisplayName v-if="user" v-model="user" />
       </div>
-
-      <h2>Passwort</h2>
-      <button @click="showPasswordChange = !showPasswordChange">
-        {{ showPasswordChange ? 'Passwort ändern v' : 'Passwort ändern Ʌ' }}
-      </button>
-      <div v-if="showPasswordChange">
-        <PasswordChange />
-      </div>
-    </div>
+    </section>
 
     <!-- Friends List Component -->
-    <FriendsList />
+    <section class="profile-section">
+      <h2>Freunde</h2>
+      <FriendsList />
+    </section>
+
+    <!-- Password Section -->
+    <section class="profile-section">
+      <h2>Konto</h2>
+      <div v-if="loading">Lade Profildaten...</div>
+      <div v-else class="layout-column">
+        <div class="layout-row">
+          <button @click="logout" class="standard-btn active">Abmelden</button>
+          <button @click="showPasswordChange = !showPasswordChange" class="standard-btn">
+            {{ showPasswordChange ? 'Passwort ändern  ˅' : 'Passwort ändern   ˄' }}
+          </button>
+        </div>
+        <div v-if="showPasswordChange">
+          <PasswordChange />
+        </div>
+          <button @click="deleteKonto" class="standard-btn danger">Konto löschen</button>
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
-/* No CSS as requested - only HTML and JS */
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-section {
+  padding: 24px 0;
+  border-bottom: 1.2px solid var(--color);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-section:last-child {
+  border-bottom: none;
+}
 </style>
