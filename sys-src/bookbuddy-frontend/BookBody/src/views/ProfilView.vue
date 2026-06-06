@@ -53,7 +53,7 @@ onMounted(() => {
       <div v-if="loading">Lade Profildaten...</div>
       <div v-else class="layout-column">
         <div class="layout-row">
-          <button @click="logout" class="standard-btn active">Abmelden</button>
+          <button @click="logout" class="active-btn">Abmelden</button>
           <button @click="showPasswordChange = !showPasswordChange" class="standard-btn">
             {{ showPasswordChange ? 'Passwort ändern  ˅' : 'Passwort ändern   ˄' }}
           </button>
@@ -61,7 +61,7 @@ onMounted(() => {
         <div v-if="showPasswordChange">
           <PasswordChange />
         </div>
-          <button @click="deleteKonto" class="standard-btn danger">Konto löschen</button>
+        <button @click="deleteKonto" class="standard-btn danger">Konto löschen</button>
       </div>
     </section>
   </div>

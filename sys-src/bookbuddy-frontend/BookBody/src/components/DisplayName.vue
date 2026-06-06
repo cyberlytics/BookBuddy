@@ -2,7 +2,8 @@
 import { ref } from 'vue'
 import { updateDisplaynameApi, type User } from '@/services/mockApi'
 
-const user = defineModel<User>({default:{}})
+// Icons as SVG strings
+const user = defineModel<User>({ default: {} })
 // Edit state
 const editing = ref(false)
 const newDisplayname = ref('')
@@ -59,27 +60,82 @@ async function saveDisplayname() {
 </script>
 
 <template>
-  <!-- View mode -->
-  <div v-if="!editing">
-    <span>{{ user.displayname }}</span>
-    <button @click="startEdit">Bearbeiten</button>
-  </div>
+  <div >
+    <!-- View mode -->
+    <div v-if="!editing" class="layout-row">
+      <div class="layout-coloumn">
+        <strong class="title">{{ user.displayname }}</strong>
+        <div class="owner">@{{ user.name }}</div>
+      </div>
+      <div class="layout-row">
+        <button @click="startEdit" class="action-btn" title="Bearbeiten">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
-  <!-- Edit mode -->
-  <div v-else>
-    <input type="text" v-model="newDisplayname" placeholder="Neuer Anzeigename" />
-    <button @click="saveDisplayname" :disabled="saving">
-      {{ saving ? 'Speichere...' : 'Speichern' }}
-    </button>
-    <button @click="cancelEdit">Abbrechen</button>
-  </div>
+    <!-- Edit mode -->
+    <div v-else class="layout-row">
+      <input type="text" v-model="newDisplayname" placeholder="Neuer Anzeigename" />
+      <div class="layout-row">
+        <button
+          @click="saveDisplayname"
+          :disabled="saving"
+          class="action-btn secondary"
+          title="Speichern"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+            <polyline points="17 21 17 13 7 13 7 21" />
+            <polyline points="7 3 7 8 15 8" />
+          </svg>
+        </button>
+        <button @click="cancelEdit" class="action-btn" title="Abbrechen">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
-  <!-- Message -->
-  <p v-if="message" :class="messageType">
-    {{ message }}
-  </p>
+    <!-- Message -->
+    <p v-if="message" :class="messageType">
+      {{ message }}
+    </p>
+  </div>
 </template>
 
-<style scoped>
-/* No CSS as requested - only HTML and JS */
-</style>
+<style scoped></style>

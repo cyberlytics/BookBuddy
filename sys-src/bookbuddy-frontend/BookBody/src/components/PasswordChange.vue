@@ -48,58 +48,33 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <section class="password-change">
-    <form @submit.prevent="handleSubmit">
-      <div>
-        <input
-          id="old-password"
-          type="password"
-          v-model="oldPassword"
-          placeholder="Aktuelles Passwort eingeben"
-        />
-      </div>
-      <div>
-        <input
-          id="new-password"
-          type="password"
-          v-model="newPassword"
-          placeholder="Neues Passwort eingeben"
-        />
-      </div>
-      <div>
-        <input
-          id="confirm-password"
-          type="password"
-          v-model="confirmPassword"
-          placeholder="Neues Passwort wiederholen"
-        />
-      </div>
-      <button class="standard-btn secondary"  type="submit" :disabled="loading">
-        {{ loading ? 'Ändere...' : 'Speichern' }}
-      </button>
-      <p v-if="message" :class="messageType">
-        {{ message }}
-      </p>
-    </form>
-  </section>
+  <form @submit.prevent="handleSubmit" class="list-group layout-column">
+    <input
+      id="old-password"
+      type="password"
+      v-model="oldPassword"
+      placeholder="Aktuelles Passwort eingeben"
+    />
+    <input
+      id="new-password"
+      type="password"
+      v-model="newPassword"
+      placeholder="Neues Passwort eingeben"
+    />
+    <input
+      id="confirm-password"
+      type="password"
+      v-model="confirmPassword"
+      placeholder="Neues Passwort wiederholen"
+    />
+    <button class="standard-btn secondary" type="submit" :disabled="loading">
+      {{ loading ? 'Ändere...' : 'Speichern' }}
+    </button>
+    <p v-if="message" :class="messageType">
+      {{ message }}
+    </p>
+  </form>
 </template>
 
 <style scoped>
-.password-change {
-  margin-top: 24px;
-  margin-bottom: 24px;
-}
-
-.password-change form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  max-width: 400px;
-}
-
-.password-change div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
 </style>
