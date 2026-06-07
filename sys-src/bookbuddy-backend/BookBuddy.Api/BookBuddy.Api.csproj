@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="DatabaseSchema/DatabaseSchema.Init.sql" />
+    <EmbeddedResource Include="DatabaseSchema/Views.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_GetUserLibrary.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_GetUserAndFriendsBooks.sql" />
   </ItemGroup>
 
   <ItemGroup>
