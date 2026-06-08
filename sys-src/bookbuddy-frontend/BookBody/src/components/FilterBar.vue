@@ -95,7 +95,7 @@ watch(
   },
 )
 
-watch([ownerOptions, selectedOwnerIds], updateOverflowLater, { deep: true })
+watch([selectedOwnerIds], updateOverflowLater, { deep: true })
 
 // Lifecycle
 onMounted(() => {

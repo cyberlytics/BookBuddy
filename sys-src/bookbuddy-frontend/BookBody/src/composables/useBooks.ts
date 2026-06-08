@@ -14,8 +14,6 @@ const hasGenre = (book: Book, genre: Genre) => book.genreId === genre.id
 const hasKnownGenre = (book: Book, genreIds: Set<number>) =>
   book.genreId != null && genreIds.has(book.genreId)
 
-const onlyWithBooks = (genre: GroupedBooks) => genre.books.length > 0
-
 const toNavGenre = (genre: GroupedBooks): Genre => ({
   id: genre.id,
   name: genre.name,
@@ -45,15 +43,6 @@ const genresWithBooks = computed<GroupedBooks[]>(() => {
 // Genres used in the side navigation
 const navGenres = computed<Genre[]>(() => genresWithBooks.value.map(toNavGenre))
 
-// Applies a book predicate while keeping the genre structure
-const filterGenres = (predicate: (book: Book) => boolean): GroupedBooks[] =>
-  genresWithBooks.value
-    .map((genre) => ({
-      ...genre,
-      books: genre.books.filter(predicate),
-    }))
-    .filter(onlyWithBooks)
-
 // Book actions
 const toggleBookmark = (book: Book) => {
   book.isBookmarked = !book.isBookmarked
@@ -65,7 +54,6 @@ export function useBooks() {
     books,
     genresWithBooks,
     navGenres,
-    filterGenres,
     toggleBookmark,
   }
 }

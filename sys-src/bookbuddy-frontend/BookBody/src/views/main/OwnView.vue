@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import BookSection from '@/components/BookSection.vue'
 import { useBooks } from '@/composables/useBooks'
 import { useFilteredGenres } from '@/composables/useBookFilters'
 import { currentUser } from '@/composables/useCurrentUser'
 
-const { filterGenres } = useBooks()
-
-const myGenres = computed(() => filterGenres((book) => book.owner.id === currentUser.value.id))
-
-const { visibleGenres, hasVisibleBooks } = useFilteredGenres(myGenres)
+const { genresWithBooks } = useBooks()
+const { visibleGenres, hasVisibleBooks } = useFilteredGenres(
+  genresWithBooks,
+  (book) => book.owner.id === currentUser.value.id,
+)
 </script>
 
 <template>

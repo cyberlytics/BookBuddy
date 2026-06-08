@@ -59,16 +59,6 @@ export function useBookFilters() {
     return matchesOwner && matchesBookmark
   }
 
-  const filterGroupedBooks = (source: Ref<GroupedBooks[]>) =>
-    computed(() =>
-      source.value
-        .map((genre) => ({
-          ...genre,
-          books: genre.books.filter(matchesBook),
-        }))
-        .filter((genre) => genre.books.length > 0),
-    )
-
   // URL sync
   const toFilterQuery = (): BookFilterQuery => {
     const query: BookFilterQuery = {}
@@ -105,7 +95,7 @@ export function useBookFilters() {
     toggleBookmarkedOnly,
     clearFilters,
 
-    filterGroupedBooks,
+    matchesBook,
 
     toFilterQuery,
     readFilterQuery,
@@ -113,10 +103,22 @@ export function useBookFilters() {
 }
 
 // Convenience composable for views
-export function useFilteredGenres(source: Ref<GroupedBooks[]>) {
-  const { filterGroupedBooks } = useBookFilters()
+export function useFilteredGenres(
+  source: Ref<GroupedBooks[]>,
+  predicate?: (book: Book) => boolean,
+) {
+  const { matchesBook } = useBookFilters()
 
-  const visibleGenres = filterGroupedBooks(source)
+  const visibleGenres = computed(() =>
+    source.value
+      .map((genre) => ({
+        ...genre,
+        books: genre.books.filter(
+          (book) => matchesBook(book) && (predicate ? predicate(book) : true),
+        ),
+      }))
+      .filter((genre) => genre.books.length > 0),
+  )
   const hasVisibleBooks = computed(() => visibleGenres.value.length > 0)
 
   return {
