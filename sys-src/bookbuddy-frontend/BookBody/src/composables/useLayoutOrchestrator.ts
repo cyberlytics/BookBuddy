@@ -1,168 +1,217 @@
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { useRoute } from 'vue-router'
-import { categories } from '@/data/books'
-import { selectedFilterOptions, markedFilter } from './useSharedState'
+import { useRoute, useRouter } from 'vue-router'
+import { useBookFilters } from './useBookFilters'
+import { useBooks } from './useBooks'
 import { useMobileBar } from './useMobileBar'
 import { useScrollTracker } from './useScrollTracker'
 
+const BAR_HOLD_LONG = 900
+const BAR_HOLD_SHORT = 350
+
+const OPEN_DELAY = 70
+const REOPEN_DELAY = 30
+
+const SMOOTH_SCROLL_DONE = 520
+const AUTO_SCROLL_DONE = 50
 
 export function useLayoutOrchestrator() {
   const route = useRoute()
-  const layoutOpen = ref(false)
+  const router = useRouter()
+
+  // Layout state
+  const bookListOpen = ref(false)
   const ready = ref(false)
   const isMobile = ref(false)
 
-  let mql: MediaQueryList | null = null
-  const onBreakpoint = (e: MediaQueryListEvent): void => {
-    isMobile.value = e.matches
+  // Other composables
+  const bar = useMobileBar(isMobile, bookListOpen)
+  const { activeCategory, setActive } = useScrollTracker(isMobile, bookListOpen, bar.getBarHeight)
+  const { navGenres } = useBooks()
+  const { selectedOwnerIds, bookmarkedOnly } = useBookFilters()
+
+  let mediaQuery: MediaQueryList | null = null
+
+  // Helpers
+  const pushHash = (hash: string) => {
+    router.push({
+      path: route.path,
+      query: route.query,
+      hash,
+    })
   }
 
-  const bar = useMobileBar(isMobile, layoutOpen)
-  const { activeCategory, setActive } = useScrollTracker(isMobile, layoutOpen, bar.getBarHeight)
+  const getMobileBreakpoint = () =>
+    getComputedStyle(document.documentElement).getPropertyValue('--mobile-bp').trim() || '799px'
 
-  // ─── Reset / scroll / open / close ──────────────────────────────────────────
+  const getGenreIdFromHash = () => {
+    const value = route.hash.slice(1)
+    if (!value) return null
 
-  const resetLayout = (): void => {
-    layoutOpen.value = false
+    const id = Number(value)
+    const exists = navGenres.value.some((genre) => genre.id === id)
+
+    return exists ? id : null
+  }
+
+  const resetLayout = () => {
+    bookListOpen.value = false
     bar.reset()
   }
 
-  const scrollToCategory = (id: string, behavior: ScrollBehavior = 'smooth'): void => {
-    const el = document.getElementById(id)
+  const showMeasuredBar = (holdMs: number) => {
+    bar.syncBarHeight()
+    bar.showBar(holdMs)
+  }
+
+  const scrollToCategory = (id: number, behavior: ScrollBehavior = 'smooth') => {
+    const el = document.getElementById(String(id))
     if (!el) return
+
     const offset = isMobile.value ? bar.getBarHeight() + bar.cssContentGap() : 0
+
     window.scrollTo({
       top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset),
       behavior,
     })
   }
 
-  const openBooks = (id: string, behavior: ScrollBehavior = 'smooth'): void => {
-    const wasOpen = layoutOpen.value
+  // Opening/closing mobile book list
+  const finishOpenBookList = (id: number, behavior: ScrollBehavior) => {
+    showMeasuredBar(BAR_HOLD_LONG)
+    scrollToCategory(id, behavior)
+    bar.resetScrollAnchor()
+
+    window.setTimeout(
+      () => {
+        showMeasuredBar(BAR_HOLD_SHORT)
+        setActive()
+        bar.resetScrollAnchor()
+      },
+      behavior === 'smooth' ? SMOOTH_SCROLL_DONE : AUTO_SCROLL_DONE,
+    )
+  }
+
+  const openBookList = (id: number, behavior: ScrollBehavior = 'smooth') => {
+    const delay = bookListOpen.value ? REOPEN_DELAY : OPEN_DELAY
+
     activeCategory.value = id
-    layoutOpen.value = true
-    bar.showBar(900)
+    bookListOpen.value = true
+    bar.showBar(BAR_HOLD_LONG)
+
     nextTick(() => {
       bar.syncBarHeight()
-      window.setTimeout(
-        () => {
-          bar.syncBarHeight()
-          bar.showBar(900)
-          scrollToCategory(id, behavior)
-          bar.resetScrollAnchor()
-          window.setTimeout(
-            () => {
-              bar.showBar(350)
-              bar.syncBarHeight()
-              setActive()
-              bar.resetScrollAnchor()
-            },
-            behavior === 'smooth' ? 520 : 50,
-          )
-        },
-        wasOpen ? 30 : 70,
-      )
+      window.setTimeout(() => finishOpenBookList(id, behavior), delay)
     })
   }
 
-  const closeBooks = (pushState = true): void => {
+  const closeBookList = () => {
     resetLayout()
-    // Remove the category hash but keep query params (filter state)
-    if (pushState) history.pushState(null, '', location.pathname + location.search)
-    nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }))
+
+    if (route.hash) {
+      pushHash('')
+    }
+
+    nextTick(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
   }
 
-  const onCategoryClick = (e: Event, id: string): void => {
+  // Category navigation
+  const onCategoryClick = (e: Event, id: number) => {
     if (!isMobile.value) {
       window.setTimeout(setActive, 350)
       return
     }
+
     e.preventDefault()
-    // Push category hash while preserving any filter query params
-    if (location.hash !== '#' + id)
-      history.pushState(null, '', location.pathname + location.search + '#' + id)
-    openBooks(id)
+
+    if (route.hash === `#${id}`) {
+      openBookList(id)
+    } else {
+      pushHash(`#${id}`)
+    }
   }
 
-  // ─── Hash / popstate routing ────────────────────────────────────────────────
-
-  const handleRoute = (): void => {
+  // Route/hash handling
+  const handleRoute = () => {
     if (!isMobile.value) {
       setActive()
       return
     }
-    const hash = location.hash.slice(1)
-    if (categories.some((g) => g.id === hash)) openBooks(hash, 'auto')
-    else resetLayout()
+
+    const genreId = getGenreIdFromHash()
+
+    if (genreId) {
+      openBookList(genreId, 'auto')
+    } else {
+      resetLayout()
+    }
   }
 
-  // ─── Watchers ───────────────────────────────────────────────────────────────
-
-  // Filters changed → re-measure bar + re-check active category
+  // Watchers
   watch(
-    [selectedFilterOptions, markedFilter],
-    () =>
+    [selectedOwnerIds, bookmarkedOnly],
+    () => {
       nextTick(() => {
         bar.syncBarHeight()
-        if (isMobile.value && layoutOpen.value) {
+
+        if (isMobile.value && bookListOpen.value) {
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }
+
         setActive()
-      }),
+      })
+    },
     { deep: true },
   )
-  // Re-measure after the filter-bar collapse animation (0.22 s) finishes on route change
+
   watch(
-    () => route.path,
-    () => window.setTimeout(bar.syncBarHeight, 260),
+    () => [route.path, route.hash],
+    () => {
+      handleRoute()
+      window.setTimeout(bar.syncBarHeight, 260)
+    },
   )
-  // Crossing the breakpoint → collapse (to desktop) or re-resolve the hash (to mobile)
-  watch(isMobile, () => {
-    if (!isMobile.value) resetLayout()
-    else handleRoute()
-  })
 
-  // ─── Lifecycle ──────────────────────────────────────────────────────────────
+  watch(isMobile, handleRoute)
 
+  // Lifecycle
   onMounted(() => {
-    // Breakpoint is read from CSS so the JS follows the declared value.
-    // NOTE: a CSS @media query can't read a custom property, so --mobile-bp and
-    // the @media (max-width:799px) rule in main.css MUST be kept in sync.
-    const bp =
-      getComputedStyle(document.documentElement).getPropertyValue('--mobile-bp').trim() || '799px'
-    mql = window.matchMedia(`(max-width:${bp})`)
-    isMobile.value = mql.matches
-    mql.addEventListener('change', onBreakpoint)
+    mediaQuery = window.matchMedia(`(max-width:${getMobileBreakpoint()})`)
+    isMobile.value = mediaQuery.matches
+
+    mediaQuery.addEventListener('change', (e) => {
+      isMobile.value = e.matches
+    })
 
     bar.resetScrollAnchor()
-    window.addEventListener('popstate', handleRoute)
     handleRoute()
 
-    if (!isMobile.value && location.hash)
-      nextTick(() => document.querySelector(location.hash)?.scrollIntoView())
+    if (!isMobile.value && route.hash) {
+      nextTick(() => document.querySelector(route.hash)?.scrollIntoView())
+    }
 
-    // Two rAFs so the first paint is done before we mark ready (prevents
-    // layout transition flicker on initial load)
-    requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         ready.value = true
         bar.syncBarHeight()
-      }),
-    )
+      })
+    })
   })
 
   onBeforeUnmount(() => {
-    mql?.removeEventListener('change', onBreakpoint)
-    window.removeEventListener('popstate', handleRoute)
+    mediaQuery?.removeEventListener('change', (e) => {
+      isMobile.value = e.matches
+    })
   })
 
   return {
     activeCategory,
-    layoutOpen,
+    bookListOpen,
     isMobile,
     mobileBarVisible: bar.mobileBarVisible,
     ready,
-    closeBooks,
+    closeBookList,
     onCategoryClick,
   }
 }

@@ -165,11 +165,14 @@ main {
 
 /* Pill buttons */
 .filters-scroller button:not(.reset-filters) {
+  max-width: 150px;
+  padding: 6px 18px;
   border: 1.3px solid var(--color);
   border-radius: 999px;
-  padding: 6px 18px;
   font-size: 18px;
   font-variation-settings: 'wght' 520;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .filter-group {
@@ -315,6 +318,10 @@ main {
   gap: 58px 44px;
 }
 
+.book {
+  min-width: 0;
+}
+
 .book img {
   display: block;
   width: 100%;
@@ -349,10 +356,14 @@ main {
 }
 
 .owner {
+  max-width: 65%;
   margin-top: 5px;
   font:
     italic 16px/1.05 'late-serif-variable',
     sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (min-width: 980px) {

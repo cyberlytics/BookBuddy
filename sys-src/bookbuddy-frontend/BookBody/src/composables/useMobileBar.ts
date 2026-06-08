@@ -1,96 +1,135 @@
 import { ref, nextTick, watch, onMounted, onBeforeUnmount, type Ref } from 'vue'
 
-export function useMobileBar(isMobile: Ref<boolean>, layoutOpen: Ref<boolean>) {
+const MOBILE_CONTROLS_SELECTOR = '.mobile-controls'
+
+const HIDE_SCROLL_DELTA = 10
+const SHOW_SCROLL_DELTA = -2
+const TOP_VISIBLE_Y = 4
+const HIDE_AFTER_BAR_OFFSET = 18
+
+export function useMobileBar(isMobile: Ref<boolean>, bookListOpen: Ref<boolean>) {
+  // State
   const mobileBarVisible = ref(true)
   const mobileBarHeight = ref(0)
 
   let lastScrollY = 0
   let forceBarUntil = 0
   let ticking = false
-  let observer: ResizeObserver | null = null
+  let resizeObserver: ResizeObserver | null = null
 
-  const cssContentGap = (): number =>
-    parseFloat(
-      getComputedStyle(document.documentElement).getPropertyValue('--mobile-content-gap'),
-    ) || 0
+  // Helpers
+  const getControlsEl = () => document.querySelector<HTMLElement>(MOBILE_CONTROLS_SELECTOR)
 
-  const setBarVar = (h: number): void => {
-    mobileBarHeight.value = h
-    document.documentElement.style.setProperty('--mobile-bar-h', h + 'px')
+  const cssContentGap = () =>
+    parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mobile-content-gap')) ||
+    0
+
+  const setBarHeight = (height: number) => {
+    mobileBarHeight.value = height
+    document.documentElement.style.setProperty('--mobile-bar-h', `${height}px`)
   }
 
-  const measureBar = (): number => {
-    if (!isMobile.value || !layoutOpen.value) return 0
-    const el = document.querySelector<HTMLElement>('.mobile-controls')
+  // Bar height
+  const measureBar = () => {
+    if (!isMobile.value || !bookListOpen.value) return 0
+
+    const el = getControlsEl()
     return el ? Math.ceil(el.getBoundingClientRect().height) : 0
   }
 
-  const syncBarHeight = (): void =>
-    nextTick(() => requestAnimationFrame(() => setBarVar(measureBar())))
-
-  const getBarHeight = (): number =>
-    isMobile.value && layoutOpen.value ? mobileBarHeight.value || measureBar() : 0
-
-  /** Force the bar visible, optionally pinned for `holdMs` against scroll-hide. */
-  const showBar = (holdMs = 0): void => {
-    mobileBarVisible.value = true
-    if (holdMs) forceBarUntil = Date.now() + holdMs
+  const syncBarHeight = () => {
+    nextTick(() => {
+      requestAnimationFrame(() => setBarHeight(measureBar()))
+    })
   }
 
-  /** Re-anchor the scroll baseline after a programmatic scroll (prevents a spurious hide). */
-  const resetScrollAnchor = (): void => {
+  const getBarHeight = () =>
+    isMobile.value && bookListOpen.value ? mobileBarHeight.value || measureBar() : 0
+
+  // Bar visibility
+  const showBar = (holdMs = 0) => {
+    mobileBarVisible.value = true
+
+    if (holdMs) {
+      forceBarUntil = Date.now() + holdMs
+    }
+  }
+
+  const hideBar = () => {
+    mobileBarVisible.value = false
+    forceBarUntil = 0
+  }
+
+  const resetScrollAnchor = () => {
     lastScrollY = window.scrollY
   }
 
-  /** Collapse to hidden/zero-height (closed or desktop state). */
-  const reset = (): void => {
+  const reset = () => {
     mobileBarVisible.value = true
     forceBarUntil = 0
-    setBarVar(0)
+    setBarHeight(0)
   }
 
-  const tickBar = (): void => {
+  // Scroll behavior
+  const updateVisibility = () => {
     ticking = false
-    if (!isMobile.value || !layoutOpen.value) {
-      lastScrollY = window.scrollY
+
+    if (!isMobile.value || !bookListOpen.value) {
+      resetScrollAnchor()
       return
     }
+
     const y = window.scrollY
     const delta = y - lastScrollY
-    if (delta > 10 && y > getBarHeight() + 18) {
-      mobileBarVisible.value = false
-      forceBarUntil = 0
-    } else if (y <= 4 || Date.now() < forceBarUntil || delta < -2) {
+
+    if (delta > HIDE_SCROLL_DELTA && y > getBarHeight() + HIDE_AFTER_BAR_OFFSET) {
+      hideBar()
+    } else if (y <= TOP_VISIBLE_Y || Date.now() < forceBarUntil || delta < SHOW_SCROLL_DELTA) {
       mobileBarVisible.value = true
     }
+
     lastScrollY = y
   }
 
-  const onScroll = (): void => {
-    if (!ticking) {
-      ticking = true
-      requestAnimationFrame(tickBar)
-    }
+  const onScroll = () => {
+    if (ticking) return
+
+    ticking = true
+    requestAnimationFrame(updateVisibility)
   }
 
-  // Re-measure whenever layout state changes.
-  watch([layoutOpen, mobileBarVisible, isMobile], syncBarHeight)
+  // Watchers
+  watch([bookListOpen, mobileBarVisible, isMobile], syncBarHeight)
 
+  // Lifecycle
   onMounted(() => {
     window.addEventListener('scroll', onScroll, { passive: true })
+
     nextTick(() => {
-      const el = document.querySelector('.mobile-controls')
-      if (el && typeof ResizeObserver !== 'undefined') {
-        observer = new ResizeObserver(syncBarHeight)
-        observer.observe(el)
+      const el = getControlsEl()
+
+      if (el) {
+        resizeObserver = new ResizeObserver(syncBarHeight)
+        resizeObserver.observe(el)
       }
+
       syncBarHeight()
     })
   })
+
   onBeforeUnmount(() => {
     window.removeEventListener('scroll', onScroll)
-    observer?.disconnect()
+    resizeObserver?.disconnect()
   })
 
-  return { mobileBarVisible, showBar, syncBarHeight, getBarHeight, cssContentGap, resetScrollAnchor, reset }
+  return {
+    mobileBarVisible,
+
+    showBar,
+    syncBarHeight,
+    getBarHeight,
+    cssContentGap,
+    resetScrollAnchor,
+    reset,
+  }
 }

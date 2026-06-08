@@ -1,67 +1,114 @@
 <script setup lang="ts">
-import { ref, computed, nextTick, watch, onMounted, onUnmounted } from 'vue'
-import { filterOptions } from '@/data/books'
-import {
-  selectedFilterOptions,
-  toggleFilterOption,
-  clearFilters,
-  markedFilter,
-  toggleMarkedFilter,
-} from '@/composables/useSharedState'
+import { ref, nextTick, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useBookFilters } from '@/composables/useBookFilters'
+
+const SCROLL_EDGE = 3
+const DRAG_THRESHOLD = 5
 
 const props = withDefaults(defineProps<{ showOwnerFilters?: boolean }>(), {
   showOwnerFilters: true,
 })
+
+const {
+  selectedOwnerIds,
+  bookmarkedOnly,
+  toggleOwner,
+  clearFilters,
+  toggleBookmarkedOnly,
+  ownerOptions,
+  hasActiveFilters,
+} = useBookFilters()
+
+// Scroll state
 const scrollerRef = ref<HTMLElement | null>(null)
 const canScrollLeft = ref(false)
 const canScrollRight = ref(false)
-const hasAnyFilterSet = computed(() => selectedFilterOptions.value.length > 0 || markedFilter.value)
+
+let resizeObserver: ResizeObserver | null = null
+
+// Helpers
+const ownerLabel = (owner: { displayName: string | null; username: string }) =>
+  owner.displayName || owner.username
 
 const updateOverflow = () => {
   const el = scrollerRef.value
-  const max = el ? Math.max(0, el.scrollWidth - el.clientWidth) : 0
-  canScrollLeft.value = !!el && el.scrollLeft > 3
-  canScrollRight.value = !!el && max > 3 && el.scrollLeft < max - 3
+
+  if (!el) {
+    canScrollLeft.value = false
+    canScrollRight.value = false
+    return
+  }
+
+  const maxScrollLeft = el.scrollWidth - el.clientWidth
+
+  canScrollLeft.value = el.scrollLeft > SCROLL_EDGE
+  canScrollRight.value = el.scrollLeft < maxScrollLeft - SCROLL_EDGE
 }
 
+const updateOverflowLater = () => {
+  nextTick(updateOverflow)
+}
+
+// Drag scrolling
 const onMouseDown = (e: MouseEvent) => {
-  const el = scrollerRef.value!
-  let x = e.clientX,
-    s = el.scrollLeft,
-    dragged = false
+  if (e.button !== 0) return
+
+  const el = e.currentTarget as HTMLElement
+  const startX = e.clientX
+  const startScrollLeft = el.scrollLeft
+
+  let dragged = false
 
   const onMove = (e: MouseEvent) => {
-    if (!dragged && Math.abs(e.clientX - x) < 5) return
+    const distance = e.clientX - startX
+
+    if (!dragged && Math.abs(distance) < DRAG_THRESHOLD) return
+
     dragged = true
-    el.scrollLeft = s - (e.clientX - x)
+    el.scrollLeft = startScrollLeft - distance
   }
 
   const onUp = () => {
     window.removeEventListener('mousemove', onMove)
     window.removeEventListener('mouseup', onUp)
-    if (dragged)
-      el.addEventListener('click', (e) => e.stopPropagation(), { capture: true, once: true })
+
+    // Prevent a button click after dragging the filter row.
+    if (dragged) {
+      el.addEventListener('click', (e) => e.stopPropagation(), {
+        capture: true,
+        once: true,
+      })
+    }
   }
 
   window.addEventListener('mousemove', onMove)
   window.addEventListener('mouseup', onUp)
 }
 
+// Watchers
 watch(
   () => props.showOwnerFilters,
   () => {
     canScrollLeft.value = false
     canScrollRight.value = false
+    updateOverflowLater()
   },
 )
 
-watch(selectedFilterOptions, () => nextTick(updateOverflow), { deep: true })
+watch([ownerOptions, selectedOwnerIds], updateOverflowLater, { deep: true })
 
+// Lifecycle
 onMounted(() => {
-  nextTick(updateOverflow)
-  const ro = new ResizeObserver(updateOverflow)
-  if (scrollerRef.value) ro.observe(scrollerRef.value)
-  onUnmounted(() => ro.disconnect())
+  updateOverflowLater()
+
+  if (scrollerRef.value) {
+    resizeObserver = new ResizeObserver(updateOverflow)
+    resizeObserver.observe(scrollerRef.value)
+  }
+})
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
 })
 </script>
 
@@ -71,37 +118,32 @@ onMounted(() => {
     :class="{ 'can-scroll-left': canScrollLeft, 'can-scroll-right': canScrollRight }"
   >
     <div
-      class="filters-scroller"
       ref="scrollerRef"
+      class="filters-scroller"
       @scroll.passive="updateOverflow"
       @mousedown="onMouseDown"
     >
-      <!-- "Gemerkt" — always visible -->
       <div class="filter-group">
-        <button :class="{ active: markedFilter }" @click="toggleMarkedFilter()">Gemerkt</button>
+        <button type="button" :class="{ active: bookmarkedOnly }" @click="toggleBookmarkedOnly()">
+          Gemerkt
+        </button>
       </div>
 
-      <!-- Owner filters — hidden on /mine -->
       <div v-if="showOwnerFilters" class="filter-group">
         <button
-          v-for="f in filterOptions"
-          :key="f"
-          :class="{ active: selectedFilterOptions.includes(f) }"
-          @click="toggleFilterOption(f)"
+          v-for="owner in ownerOptions"
+          :key="owner.id"
+          type="button"
+          :class="{ active: selectedOwnerIds.includes(owner.id) }"
+          @click="toggleOwner(owner.id)"
         >
-          {{ f }}
+          {{ ownerLabel(owner) }}
         </button>
       </div>
     </div>
   </div>
 
-  <button
-    v-if="hasAnyFilterSet"
-    class="reset-filters"
-    type="button"
-    aria-label="Alle Filter entfernen"
-    @click="clearFilters"
-  >
+  <button v-if="hasActiveFilters" class="reset-filters" type="button" @click="clearFilters">
     <span class="reset-x" aria-hidden="true">×</span>
     <span>Alle Filter entfernen</span>
   </button>

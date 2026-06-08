@@ -1,38 +1,58 @@
 import { ref, onMounted, onBeforeUnmount, type Ref } from 'vue'
-import { categories } from '@/data/books'
-import { selectedFilterOptions } from './useSharedState'
+
+const MOBILE_PROBE_OFFSET = 90
+const DESKTOP_PROBE_RATIO = 0.34
 
 export function useScrollTracker(
   isMobile: Ref<boolean>,
-  layoutOpen: Ref<boolean>,
+  bookListOpen: Ref<boolean>,
   getBarHeight: () => number,
 ) {
-  const activeCategory = ref(categories[0].id)
+  // State
+  const activeCategory = ref<number | null>(null)
 
-  const setActive = (): void => {
-    if (isMobile.value && !layoutOpen.value) return
-    const sections = [...document.querySelectorAll<HTMLElement>('.section')]
+  // Helpers
+  const getSections = () => [...document.querySelectorAll<HTMLElement>('.section[id]')]
+
+  const getProbeY = () =>
+    window.scrollY + (isMobile.value ? getBarHeight() + MOBILE_PROBE_OFFSET : window.innerHeight * DESKTOP_PROBE_RATIO)
+
+  // Active category tracking
+  const setActive = () => {
+    if (isMobile.value && !bookListOpen.value) return
+
+    const sections = getSections()
+
     if (!sections.length) {
-      if (selectedFilterOptions.value.length) activeCategory.value = ''
+      activeCategory.value = null
       return
     }
-    const probeY =
-      window.scrollY + (isMobile.value ? getBarHeight() + 90 : window.innerHeight * 0.34)
-    let current = sections[0].id
-    sections.forEach((s) => {
-      if (s.offsetTop <= probeY) current = s.id
-    })
+
+    const probeY = getProbeY()
+    let current = Number(sections[0].id)
+
+    for (const section of sections) {
+      if (section.offsetTop <= probeY) {
+        current = Number(section.id)
+      }
+    }
+
     activeCategory.value = current
   }
 
+  // Lifecycle
   onMounted(() => {
     window.addEventListener('scroll', setActive, { passive: true })
     window.addEventListener('resize', setActive)
   })
+
   onBeforeUnmount(() => {
     window.removeEventListener('scroll', setActive)
     window.removeEventListener('resize', setActive)
   })
 
-  return { activeCategory, setActive }
+  return {
+    activeCategory,
+    setActive,
+  }
 }
