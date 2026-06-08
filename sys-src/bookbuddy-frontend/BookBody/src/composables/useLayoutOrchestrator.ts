@@ -31,6 +31,10 @@ export function useLayoutOrchestrator() {
 
   let mediaQuery: MediaQueryList | null = null
 
+  const onMediaChange = (e: MediaQueryListEvent) => {
+    isMobile.value = e.matches
+  }
+
   // Helpers
   const pushHash = (hash: string) => {
     router.push({
@@ -135,7 +139,7 @@ export function useLayoutOrchestrator() {
   // Route/hash handling
   const handleRoute = () => {
     if (!isMobile.value) {
-      setActive()
+      nextTick(setActive)
       return
     }
 
@@ -180,9 +184,7 @@ export function useLayoutOrchestrator() {
     mediaQuery = window.matchMedia(`(max-width:${getMobileBreakpoint()})`)
     isMobile.value = mediaQuery.matches
 
-    mediaQuery.addEventListener('change', (e) => {
-      isMobile.value = e.matches
-    })
+    mediaQuery.addEventListener('change', onMediaChange)
 
     bar.resetScrollAnchor()
     handleRoute()
@@ -200,9 +202,7 @@ export function useLayoutOrchestrator() {
   })
 
   onBeforeUnmount(() => {
-    mediaQuery?.removeEventListener('change', (e) => {
-      isMobile.value = e.matches
-    })
+    mediaQuery?.removeEventListener('change', onMediaChange)
   })
 
   return {

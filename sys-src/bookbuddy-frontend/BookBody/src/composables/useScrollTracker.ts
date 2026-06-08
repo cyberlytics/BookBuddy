@@ -13,9 +13,13 @@ export function useScrollTracker(
 
   // Helpers
   const getSections = () => [...document.querySelectorAll<HTMLElement>('.section[id]')]
-
   const getProbeY = () =>
-    window.scrollY + (isMobile.value ? getBarHeight() + MOBILE_PROBE_OFFSET : window.innerHeight * DESKTOP_PROBE_RATIO)
+    window.scrollY +
+    (isMobile.value
+      ? getBarHeight() + MOBILE_PROBE_OFFSET
+      : window.innerHeight * DESKTOP_PROBE_RATIO)
+  const getSectionTop = (section: HTMLElement) =>
+    section.getBoundingClientRect().top + window.scrollY
 
   // Active category tracking
   const setActive = () => {
@@ -32,7 +36,7 @@ export function useScrollTracker(
     let current = Number(sections[0].id)
 
     for (const section of sections) {
-      if (section.offsetTop <= probeY) {
+      if (getSectionTop(section) <= probeY) {
         current = Number(section.id)
       }
     }
