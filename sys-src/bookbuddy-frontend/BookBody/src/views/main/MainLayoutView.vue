@@ -15,7 +15,7 @@ const route = useRoute()
 const router = useRouter()
 
 const { navGenres } = useBooks()
-const { toFilterQuery } = useUrlSync()
+const { toFilterQuery, showOwnerFilters } = useUrlSync()
 
 const {
   activeCategory,
@@ -27,9 +27,7 @@ const {
   onCategoryClick,
 } = useLayoutOrchestrator()
 
-// Filters
-const showOwnerFilters = computed(() => route.path === '/')
-
+// Navigation
 const goTo = (path: string) => {
   router.push({
     path,

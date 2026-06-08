@@ -1,30 +1,25 @@
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { activeOverlay } from './useOverlay'
+import { activeOverlay, type OverlayName } from './useOverlay'
 import { useBookFilters, type BookFilterQuery } from './useBookFilters'
-import type { OverlayName } from './useOverlay'
 
 type UrlQuery = BookFilterQuery & {
   overlay?: OverlayName
 }
 
-const VALID_OVERLAYS: OverlayName[] = ['search', 'add', 'profil']
+const VALID_OVERLAYS = ['search', 'add', 'profil'] as const
+
+export const ownerFiltersAllowed = (path: string) => path === '/' || path === '/borrowed'
 
 // Helpers
-const sameQuery = (current: Record<string, unknown>, next: UrlQuery) => {
+const isValidOverlay = (value: unknown): value is OverlayName =>
+  typeof value === 'string' && VALID_OVERLAYS.includes(value as OverlayName)
+
+const queriesEqual = (current: Record<string, unknown>, next: UrlQuery) => {
   const keys = new Set([...Object.keys(current), ...Object.keys(next)])
 
-  for (const key of keys) {
-    if (current[key] !== next[key as keyof UrlQuery]) {
-      return false
-    }
-  }
-
-  return true
+  return [...keys].every((key) => current[key] === next[key as keyof UrlQuery])
 }
-const isValidOverlay = (value: unknown): value is OverlayName =>
-  VALID_OVERLAYS.includes(value as OverlayName)
-const ownerFiltersAllowed = (path: string) => path === '/'
 
 // Main URL sync composable
 export function useUrlSync() {
@@ -33,11 +28,13 @@ export function useUrlSync() {
 
   const { selectedOwnerIds, bookmarkedOnly, toFilterQuery, readFilterQuery } = useBookFilters()
 
+  const showOwnerFilters = computed(() => ownerFiltersAllowed(route.path))
+
   // Query building
   const buildQuery = (): UrlQuery => {
     const query: UrlQuery = toFilterQuery()
 
-    if (!ownerFiltersAllowed(route.path)) {
+    if (!showOwnerFilters.value) {
       delete query.owners
     }
 
@@ -49,31 +46,22 @@ export function useUrlSync() {
   }
 
   // Query reading
-  const readOverlayQuery = () => {
-    const overlay = route.query.overlay
-
-    activeOverlay.value = isValidOverlay(overlay) ? overlay : null
-  }
-
-  const readFilterQueryForRoute = () => {
-    const query = route.query as BookFilterQuery
+  const readQuery = () => {
+    const query = route.query as UrlQuery
 
     readFilterQuery({
-      ...query,
-      owners: ownerFiltersAllowed(route.path) ? query.owners : undefined,
+      owners: showOwnerFilters.value ? query.owners : undefined,
+      marked: query.marked,
     })
-  }
 
-  const readQuery = () => {
-    readFilterQueryForRoute()
-    readOverlayQuery()
+    activeOverlay.value = isValidOverlay(query.overlay) ? query.overlay : null
   }
 
   // Query writing
   const writeQuery = () => {
     const query = buildQuery()
 
-    if (sameQuery(route.query, query)) return
+    if (queriesEqual(route.query, query)) return
 
     router.replace({
       query,
@@ -99,5 +87,6 @@ export function useUrlSync() {
 
   return {
     toFilterQuery,
+    showOwnerFilters,
   }
 }
