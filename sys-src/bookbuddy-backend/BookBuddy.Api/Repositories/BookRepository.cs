@@ -45,6 +45,93 @@ public class BookRepository : IBookRepository
         return await reader.ReadAsync() ? MapBook(reader) : null;
     }
 
+    public async Task<int> CreateAsync(CreateBookRequest request)
+    {
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        using var cmd = new SqlCommand("""
+            INSERT INTO Books (OwnerID, Title, Author, ISBN, Description)
+            OUTPUT INSERTED.BookID
+            VALUES (@owner, @title, @author, @isbn, @desc)
+            """, conn);
+        cmd.Parameters.AddWithValue("@owner", request.OwnerId);
+        cmd.Parameters.AddWithValue("@title", request.Title);
+        cmd.Parameters.AddWithValue("@author", (object?)request.Author ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@isbn", (object?)request.Isbn ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@desc", (object?)request.Description ?? DBNull.Value);
+
+        return (int)(await cmd.ExecuteScalarAsync())!;
+    }
+
+    public async Task<bool> UpdateAsync(int bookId, UpdateBookRequest request)
+    {
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        // COALESCE: only fields provided (non-null) in the payload are changed.
+        using var cmd = new SqlCommand("""
+            UPDATE Books
+            SET Title       = COALESCE(@title, Title),
+                Author      = COALESCE(@author, Author),
+                ISBN        = COALESCE(@isbn, ISBN),
+                Description = COALESCE(@desc, Description)
+            WHERE BookID = @id AND DeletedAt IS NULL
+            """, conn);
+        cmd.Parameters.AddWithValue("@title", (object?)request.Title ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@author", (object?)request.Author ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@isbn", (object?)request.Isbn ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@desc", (object?)request.Description ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@id", bookId);
+
+        return await cmd.ExecuteNonQueryAsync() > 0;
+    }
+
+    public async Task<LoanResult> LoanAsync(int bookId, int? borrowerId)
+    {
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        // Book must exist; grab its owner for the loan row.
+        using var ownerCmd = new SqlCommand(
+            "SELECT OwnerID FROM Books WHERE BookID = @id AND DeletedAt IS NULL",
+            conn);
+        ownerCmd.Parameters.AddWithValue("@id", bookId);
+        var ownerObj = await ownerCmd.ExecuteScalarAsync();
+        if (ownerObj is null) return LoanResult.NotFound;
+
+        // Reject if there is already an open loan.
+        using var openCmd = new SqlCommand(
+            "SELECT COUNT(*) FROM Loans WHERE BookID = @id AND LoanEnd IS NULL",
+            conn);
+        openCmd.Parameters.AddWithValue("@id", bookId);
+        if ((int)(await openCmd.ExecuteScalarAsync())! > 0) return LoanResult.AlreadyLoaned;
+
+        using var insertCmd = new SqlCommand("""
+            INSERT INTO Loans (BookID, OwnerID, BorrowerID)
+            VALUES (@id, @owner, @borrower)
+            """, conn);
+        insertCmd.Parameters.AddWithValue("@id", bookId);
+        insertCmd.Parameters.AddWithValue("@owner", (int)ownerObj);
+        insertCmd.Parameters.AddWithValue("@borrower", (object?)borrowerId ?? DBNull.Value);
+        await insertCmd.ExecuteNonQueryAsync();
+
+        return LoanResult.Success;
+    }
+
+    public async Task<bool> ReturnLoanAsync(int bookId)
+    {
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        using var cmd = new SqlCommand(
+            "UPDATE Loans SET LoanEnd = SYSUTCDATETIME() WHERE BookID = @id AND LoanEnd IS NULL",
+            conn);
+        cmd.Parameters.AddWithValue("@id", bookId);
+
+        return await cmd.ExecuteNonQueryAsync() > 0;
+    }
+
     private static Book MapBook(SqlDataReader r) => new()
     {
         BookID      = r.GetInt32(0),
