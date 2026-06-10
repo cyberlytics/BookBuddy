@@ -858,5 +858,6 @@ $RECYCLE.BIN/
 sys-src/.env
 
 # Local notes / AI context (not part of the repo)
+.claude/
 /CLAUDE.md
 /local-notes/
