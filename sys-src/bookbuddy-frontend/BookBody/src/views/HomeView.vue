@@ -1,23 +1,14 @@
 <script setup lang="ts">
-import { BookApi, type BooksBookidLoanDeleteRequest } from '@/generated-api'
-import { onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
+import { useBookStore } from '@/stores/books.ts'
 
-const data = ref()
-async function example() {
-  console.log('🚀 Testing  SDK...')
-  const api = new BookApi()
+const bookStore = useBookStore()
 
-  try {
-    data.value = await api.booksGet()
-    console.log(data)
-  } catch (error) {
-    console.error(error)
-  }
-}
-
-onMounted(example)
+onMounted(() => {
+  bookStore.loadBooks()
+})
 </script>
 
-<template>{{ data }}</template>
+<template>{{ bookStore.books }}</template>
 
 <style scoped></style>
