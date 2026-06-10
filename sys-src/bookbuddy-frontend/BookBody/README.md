@@ -52,3 +52,11 @@ npm run test:unit
 ```sh
 npm run lint
 ```
+### Generate API
+
+1 Download api documentation from http://localhost:5000/scalar/v1 and safe it as v1.json
+
+2 Run
+```sh
+openapi-generator-cli generate -i v1.json  -o ./src/generated-api -g typescript-fetch
+```
