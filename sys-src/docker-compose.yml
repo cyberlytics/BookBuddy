@@ -27,7 +27,7 @@ services:
       dockerfile: Dockerfile
     environment:
       ConnectionStrings__Default: "Server=db,1433;Database=BookBuddy;User Id=SA;Password=${SA_PASSWORD};TrustServerCertificate=True;"
-      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_ENVIRONMENT: Development
     ports:
       - "5000:8080"
     depends_on:
