@@ -27,6 +27,7 @@ var app = builder.Build();
 
 var connectionString = app.Configuration.GetConnectionString("Default")!;
 await DatabaseInitializer.InitializeAsync(connectionString);
+await DataSeeder.SeedAsync(connectionString);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
