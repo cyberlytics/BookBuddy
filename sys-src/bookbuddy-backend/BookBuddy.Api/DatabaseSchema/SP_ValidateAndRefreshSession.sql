@@ -1,3 +1,6 @@
+DROP PROCEDURE IF EXISTS ValidateAndRefreshSession;
+GO
+
 CREATE PROCEDURE ValidateAndRefreshSession
     @SessionID UNIQUEIDENTIFIER
 AS

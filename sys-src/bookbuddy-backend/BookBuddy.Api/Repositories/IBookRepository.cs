@@ -19,6 +19,8 @@ public interface IBookRepository
     /// <summary>Returns false if no active book with that id exists.</summary>
     Task<bool> UpdateAsync(int bookId, UpdateBookRequest request);
 
+    Task<IEnumerable<LibraryBookDto>> GetLibraryAsync(int userId);
+
     Task<LoanResult> LoanAsync(int bookId, int? borrowerId);
 
     /// <summary>Returns false if the book has no active loan (nothing to return).</summary>

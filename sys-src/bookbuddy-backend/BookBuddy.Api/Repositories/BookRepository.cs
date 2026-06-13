@@ -87,6 +87,35 @@ public class BookRepository : IBookRepository
         return await cmd.ExecuteNonQueryAsync() > 0;
     }
 
+    public async Task<IEnumerable<LibraryBookDto>> GetLibraryAsync(int userId)
+    {
+        var result = new List<LibraryBookDto>();
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        using var cmd = new SqlCommand("EXEC GetUserAndFriendsBooks @USERID", conn);
+        cmd.Parameters.AddWithValue("@USERID", userId);
+        using var r = await cmd.ExecuteReaderAsync();
+
+        while (await r.ReadAsync())
+        {
+            result.Add(new LibraryBookDto(
+              r.GetInt32(r.GetOrdinal("BookID")),
+              r.GetString(r.GetOrdinal("BookTitle")),
+              r.IsDBNull(r.GetOrdinal("BookAuthor"))   ? null : r.GetString(r.GetOrdinal("BookAuthor")),
+              r.IsDBNull(r.GetOrdinal("BookISBN"))     ? null : r.GetString(r.GetOrdinal("BookISBN")),
+              r.IsDBNull(r.GetOrdinal("BookDescription")) ? null : r.GetString(r.GetOrdinal("BookDescription")),
+              r.GetInt32(r.GetOrdinal("BookOwnerID")),
+              r.GetString(r.GetOrdinal("BookOwnerUsername")),
+              r.IsDBNull(r.GetOrdinal("LoanStart"))    ? null : r.GetDateTime(r.GetOrdinal("LoanStart")),
+              r.IsDBNull(r.GetOrdinal("LoanBorrowerID")) ? null : r.GetInt32(r.GetOrdinal("LoanBorrowerID")),
+              r.IsDBNull(r.GetOrdinal("LoanBorrowerUsername")) ? null : r.GetString(r.GetOrdinal("LoanBorrowerUsername"))
+          ));
+        }
+
+        return result;
+    }
+
     public async Task<LoanResult> LoanAsync(int bookId, int? borrowerId)
     {
         using var conn = new SqlConnection(_connectionString);
