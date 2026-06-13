@@ -1,5 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace BookBuddy.Api.Models;
 
+[ExcludeFromCodeCoverage]
 public record LibraryBookDto(
       int BookId,
       string Title,
