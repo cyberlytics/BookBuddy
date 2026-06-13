@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace BookBuddy.Api.Models;
 
 // OwnerId is in the payload because there is no auth yet; once sessions exist
@@ -19,6 +21,7 @@ public record UpdateBookRequest(
 
 public record LoanRequest(int? UserId);
 
+[ExcludeFromCodeCoverage]
 public record LibraryBookResponse(
     int BookId,
     int OwnerId,

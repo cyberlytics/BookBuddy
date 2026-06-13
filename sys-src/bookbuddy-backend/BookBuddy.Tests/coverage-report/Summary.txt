@@ -1,0 +1,43 @@
+Summary
+  Generated on: 6/13/2026 - 2:19:10 PM
+  Coverage date: 6/13/2026 - 2:19:05 PM
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 21
+  Files: 14
+  Line coverage: 100%
+  Covered lines: 446
+  Uncovered lines: 0
+  Coverable lines: 446
+  Total lines: 768
+  Branch coverage: 92.2% (107 of 116)
+  Covered branches: 107
+  Total branches: 116
+  Method coverage: 100% (73 of 73)
+  Full method coverage: 100% (73 of 73)
+  Covered methods: 73
+  Fully covered methods: 73
+  Total methods: 73
+
+BookBuddy.Api                                         100%
+  BookBuddy.Api.Controllers.BookController            100%
+  BookBuddy.Api.Controllers.FriendsController         100%
+  BookBuddy.Api.Controllers.IsbnController            100%
+  BookBuddy.Api.Controllers.UsersController           100%
+  BookBuddy.Api.Infrastructure.DatabaseInitializer    100%
+  BookBuddy.Api.Infrastructure.PasswordHasher         100%
+  BookBuddy.Api.Models.AddFriendRequest               100%
+  BookBuddy.Api.Models.Book                           100%
+  BookBuddy.Api.Models.CreateBookRequest              100%
+  BookBuddy.Api.Models.CreateBookResponse             100%
+  BookBuddy.Api.Models.CreateUserRequest              100%
+  BookBuddy.Api.Models.CreateUserResponse             100%
+  BookBuddy.Api.Models.FriendResponse                 100%
+  BookBuddy.Api.Models.IsbnLookupResponse             100%
+  BookBuddy.Api.Models.LoanRequest                    100%
+  BookBuddy.Api.Models.UpdateBookRequest              100%
+  BookBuddy.Api.Models.UpdateUserRequest              100%
+  BookBuddy.Api.Models.UserResponse                   100%
+  BookBuddy.Api.Repositories.BookRepository           100%
+  BookBuddy.Api.Repositories.FriendRepository         100%
+  BookBuddy.Api.Repositories.UserRepository           100%
