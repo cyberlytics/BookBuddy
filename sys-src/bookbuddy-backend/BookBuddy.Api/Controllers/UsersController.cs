@@ -13,10 +13,12 @@ public class UsersController : ControllerBase
     //       sessions exist, and ownership/visibility (403) checks come with it.
 
     private readonly IUserRepository _users;
+    private readonly IBookRepository _books;
 
-    public UsersController(IUserRepository users)
+    public UsersController(IUserRepository users, IBookRepository books)
     {
         _users = users;
+        _books = books;
     }
 
     [HttpPost]
@@ -60,9 +62,8 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet("{userid:int}/library")]
-    public async Task<ActionResult<IEnumerable<LibraryBookResponse>>> GetLibrary(int userid)
+    public async Task<IEnumerable<LibraryBookDto>> GetLibrary(int userid)
     {
-        var books = await _users.GetLibraryAsync(userid);
-        return Ok(books);
+        return await _books.GetLibraryAsync(userid);
     }
 }
