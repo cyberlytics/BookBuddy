@@ -21,14 +21,14 @@ const mode = computed<'login' | 'register'>(() =>
         </h1>
 
         <p class="auth-lead">
-          Deine digitale Bibliothek, geteilt mit deinen Freunden. Ein gemeinsamer Katalog für alle
-          deine Bücher und die deiner Freunde, durchsuchbar und immer aktuell.
+          Deine digitale Bibliothek, geteilt mit deinen Freunden. Erfasse deine Sammlung,
+          durchstöbere die Regale deiner Freunde und finde verfügbare Titel auf einen Blick.
         </p>
       </div>
 
       <div class="auth-rule"></div>
 
-      <div class="auth-auth">
+      <div class="auth-wrapper">
         <div class="auth-toggle">
           <RouterLink to="/login" :class="{ active: mode === 'login' }"> Anmelden </RouterLink>
 
@@ -67,10 +67,11 @@ const mode = computed<'login' | 'register'>(() =>
   justify-content: center;
 }
 
-.auth-auth {
+.auth-wrapper {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 20px 0;
 }
 
 /* ─── Intro column ───────────────────────────────────────────────────────── */
@@ -117,7 +118,7 @@ const mode = computed<'login' | 'register'>(() =>
 .auth-toggle {
   display: flex;
   gap: 26px;
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
 
 .auth-toggle a {
@@ -138,12 +139,12 @@ const mode = computed<'login' | 'register'>(() =>
 
 .auth-form {
   display: grid;
-  gap: 22px;
+  gap: 20px;
 }
 
 .field {
   display: grid;
-  gap: 7px;
+  gap: 6px;
 }
 
 .field label {
@@ -171,7 +172,7 @@ const mode = computed<'login' | 'register'>(() =>
 }
 
 .auth-submit {
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 15px;
   border-radius: 999px;
   background: var(--color);
@@ -196,18 +197,14 @@ const mode = computed<'login' | 'register'>(() =>
     display: none;
   }
 
-  .auth-auth {
+  .auth-wrapper {
     margin-top: 30px;
     border-top: 1.2px solid var(--color);
-    padding-top: 30px;
+    padding: 30px 0 0;
   }
 
   .auth-form {
     gap: 15px;
-  }
-
-  .auth-toggle {
-    margin-bottom: 24px;
   }
 
   .auth-toggle a {
