@@ -131,7 +131,7 @@ public class UsersControllerTests
     {
         var books = new List<LibraryBookDto>
         {
-            new(1, "Dune", "Herbert", null, null, 1, "alice", null, null, null)
+            new(1, "Dune", "Herbert", null, null, 0, 1, "alice", null, null, null)
         };
         _books.GetLibraryAsync(1).Returns(books);
 

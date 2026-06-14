@@ -12,7 +12,7 @@ public record CreateBookRequest(
     string? Author,
     string? Isbn,
     string? Description,
-    int? GenreId);
+    int? GenreId = null);
 
 public record CreateBookResponse(int BookId);
 
@@ -21,7 +21,7 @@ public record UpdateBookRequest(
     string? Author,
     string? Isbn,
     string? Description,
-    int? GenreId);
+    int? GenreId = null);
 
 public record LoanRequest(int? UserId);
 
