@@ -8,6 +8,7 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IFriendRepository, FriendRepository>();
+builder.Services.AddScoped<IGenreRepository, GenreRepository>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -27,6 +28,7 @@ var app = builder.Build();
 
 var connectionString = app.Configuration.GetConnectionString("Default")!;
 await DatabaseInitializer.InitializeAsync(connectionString);
+
 if (app.Configuration.GetValue<bool>("SeedData"))
     await DataSeeder.SeedAsync(connectionString);
 

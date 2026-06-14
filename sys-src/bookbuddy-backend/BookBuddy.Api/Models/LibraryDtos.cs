@@ -9,6 +9,7 @@ public record LibraryBookDto(
       string? Author,
       string? Isbn,
       string? Description,
+      int GenreId,
       int OwnerId,
       string OwnerUsername,
       DateTime? LoanStart,
