@@ -12,7 +12,7 @@
     <EmbeddedResource Include="DatabaseSchema/Views.sql" />
     <EmbeddedResource Include="DatabaseSchema/SP_GetUserLibrary.sql" />
     <EmbeddedResource Include="DatabaseSchema/SP_GetUserAndFriendsBooks.sql" />
-    <EmbeddedResource Include="DatabaseSchema/SP_ValidateAndRefreshSession.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_Session-Management.sql" />
   </ItemGroup>
 
   <ItemGroup>

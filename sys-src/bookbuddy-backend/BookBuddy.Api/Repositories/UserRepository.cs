@@ -67,6 +67,27 @@ public class UserRepository : IUserRepository
         return await cmd.ExecuteNonQueryAsync() > 0;
     }
 
+    public async Task<(int UserId, byte[] PasswordHash)?> GetForLoginAsync(string username)
+    {
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        using var cmd = new SqlCommand(
+            "SELECT UserID, PasswordHash FROM Users WHERE Username = @u AND DeletedAt IS NULL",
+            conn);
+        cmd.Parameters.AddWithValue("@u", username);
+
+        using var reader = await cmd.ExecuteReaderAsync();
+
+        if (!await reader.ReadAsync())
+            return null;
+
+        var userId = reader.GetInt32(0);
+        var hash = (byte[])reader[1];
+
+        return (userId, hash);
+    }
+
     public async Task<bool> SoftDeleteAsync(int userId)
     {
         using var conn = new SqlConnection(_connectionString);

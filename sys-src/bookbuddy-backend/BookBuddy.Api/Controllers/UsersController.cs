@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
 using BookBuddy.Api.Infrastructure;
 using BookBuddy.Api.Models;
 using BookBuddy.Api.Repositories;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BookBuddy.Api.Controllers;
 
@@ -19,6 +19,14 @@ public class UsersController : ControllerBase
     {
         _users = users;
         _books = books;
+    }
+
+    // NOTE: Test method shows how to get the logged-in UserID
+    [HttpGet]
+    public ActionResult<int> GetUserId()
+    {
+        var userId = User.GetUserId();
+        return userId;
     }
 
     [HttpPost]
