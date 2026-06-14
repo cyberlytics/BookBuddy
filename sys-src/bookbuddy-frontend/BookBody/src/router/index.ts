@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import MainLayoutView from '@/views/main/MainLayoutView.vue'
-import AuthLayoutView from '@/views/entry/EntryLayoutView.vue'
+import AuthLayoutView from '@/views/auth/AuthLayoutView.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -37,13 +37,20 @@ const router = createRouter({
       ],
     },
     {
-      path: '/entry',
+      path: '/',
       component: AuthLayoutView,
       children: [
         {
-          path: '',
-          name: 'entry',
-          component: () => import('@/views/entry/EntryView.vue'),
+          path: 'login',
+          name: 'login',
+          component: () => import('@/views/auth/LoginView.vue'),
+          meta: { title: 'Anmelden' },
+        },
+        {
+          path: 'register',
+          name: 'register',
+          component: () => import('@/views/auth/RegisterView.vue'),
+          meta: { title: 'Registrieren' },
         },
       ],
     },
