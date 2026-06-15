@@ -6,8 +6,6 @@ CREATE PROCEDURE AddFriend
     @FriendId INT
 AS
 BEGIN
-    SET NOCOUNT ON;
-
     DECLARE @UserA INT;
     DECLARE @UserB INT;
 
@@ -36,8 +34,6 @@ CREATE PROCEDURE RemoveFriend
     @FriendId INT
 AS
 BEGIN
-    SET NOCOUNT ON;
-
     -- 1. normalize order (DB invariant)
     DECLARE @UserA INT;
     DECLARE @UserB INT;
