@@ -40,7 +40,8 @@ public class BookController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Title)) return BadRequest();
 
-        var bookId = await _bookRepository.CreateAsync(request);
+        var userId = User.GetUserId();
+        var bookId = await _bookRepository.CreateAsync(request, userId);
         var response = new CreateBookResponse(bookId);
         return Created($"/books/{bookId}", response);
     }

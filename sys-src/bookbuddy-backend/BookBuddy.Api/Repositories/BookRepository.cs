@@ -45,7 +45,7 @@ public class BookRepository : IBookRepository
         return await reader.ReadAsync() ? MapBook(reader) : null;
     }
 
-    public async Task<int> CreateAsync(CreateBookRequest request)
+    public async Task<int> CreateAsync(CreateBookRequest request, int OwnerId)
     {
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
@@ -56,7 +56,7 @@ public class BookRepository : IBookRepository
             OUTPUT INSERTED.BookID
             VALUES (@owner, @title, @author, @isbn, @desc, @genre)
             """, conn);
-        cmd.Parameters.AddWithValue("@owner", request.OwnerId);
+        cmd.Parameters.AddWithValue("@owner", OwnerId);
         cmd.Parameters.AddWithValue("@title", request.Title);
         cmd.Parameters.AddWithValue("@author", (object?)request.Author ?? DBNull.Value);
         cmd.Parameters.AddWithValue("@isbn", (object?)request.Isbn ?? DBNull.Value);

@@ -122,7 +122,7 @@ public class UserRepository : IUserRepository
             books.Add(new LibraryBookResponse(
                 BookId: reader.GetInt32(reader.GetOrdinal("BookID")),
                 OwnerId: reader.GetInt32(reader.GetOrdinal("OwnerID")),
-                Username: reader.GetString(reader.GetOrdinal("OwnerUsername")),
+                OwnerUsername: reader.GetString(reader.GetOrdinal("OwnerUsername")),
                 Title: reader.GetString(reader.GetOrdinal("Title")),
                 Author: GetNullableString(reader, "Author"),
                 Isbn: GetNullableString(reader, "ISBN"),
