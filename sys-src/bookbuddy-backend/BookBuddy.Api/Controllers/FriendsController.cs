@@ -13,16 +13,18 @@ public class FriendsController : ControllerBase
     //       friendship for now (request/accept flow needs a schema change).
 
     private readonly IFriendRepository _friends;
+    private readonly IUserContext _userContext;
 
-    public FriendsController(IFriendRepository friends)
+    public FriendsController(IFriendRepository friends, IUserContext userContext)
     {
         _friends = friends;
+        _userContext = userContext;
     }
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<FriendResponse>>> GetFriends()
     {
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
         var friends = await _friends.GetFriendsAsync(userId);
         return Ok(friends);
     }
@@ -30,7 +32,7 @@ public class FriendsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> AddFriend([FromBody] AddFriendRequest request)
     {
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
         var result = await _friends.AddFriendAsync(userId, request.UserId);
         return result switch
         {
@@ -44,7 +46,7 @@ public class FriendsController : ControllerBase
     [HttpDelete("{friendid:int}")]
     public async Task<IActionResult> RemoveFriend(int friendid)
     {
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
         var removed = await _friends.RemoveFriendAsync(userId, friendid);
         return removed ? NoContent() : NotFound();
     }

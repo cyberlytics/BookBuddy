@@ -14,15 +14,17 @@ public class UsersController : ControllerBase
     //       sessions exist, and ownership/visibility (403) checks come with it.
 
     private readonly IUserRepository _users;
+    private readonly IUserContext _userContext;
 
-    public UsersController(IUserRepository users)
+    public UsersController(IUserRepository users, IUserContext userContext)
     {
         _users = users;
+        _userContext = userContext;
     }
 
     // NOTE: Test method shows how to get the logged-in UserID
     [HttpGet]
-    public int GetUserId() => User.GetUserId();
+    public int GetUserId() => _userContext.UserId;
 
     [AllowAnonymous]
     [HttpPost]
@@ -52,7 +54,7 @@ public class UsersController : ControllerBase
     [HttpPatch]
     public async Task<IActionResult> Update([FromBody] UpdateUserRequest request)
     {
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
 
         // Only password is updatable for now (no DisplayName column in schema).
         if (string.IsNullOrWhiteSpace(request.Password)) return Ok();
@@ -65,7 +67,7 @@ public class UsersController : ControllerBase
     [HttpDelete]
     public async Task<IActionResult> Delete()
     {
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
         var deleted = await _users.SoftDeleteAsync(userId);
         return deleted ? NoContent() : NotFound();
     }

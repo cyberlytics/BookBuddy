@@ -10,17 +10,19 @@ namespace BookBuddy.Api.Controllers;
 public class BookController : ControllerBase
 {
     private readonly IBookRepository _bookRepository;
+    private readonly IUserContext _userContext;
 
-    public BookController(IBookRepository bookRepository)
+    public BookController(IBookRepository bookRepository, IUserContext userContext)
     {
         _bookRepository = bookRepository;
+        _userContext = userContext;
     }
 
     // Soll nur die eigenen Bücher und die der Freunde liefern!
     [HttpGet]
     public async Task<IEnumerable<LibraryBookDto>> GetAll()  // hier ggf. noch falsches DTO
     {
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
         return await _bookRepository.GetLibraryAsync(userId);
     }
 
@@ -40,7 +42,7 @@ public class BookController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Title)) return BadRequest();
 
-        var userId = User.GetUserId();
+        var userId = _userContext.UserId;
         var bookId = await _bookRepository.CreateAsync(request, userId);
         var response = new CreateBookResponse(bookId);
         return Created($"/books/{bookId}", response);

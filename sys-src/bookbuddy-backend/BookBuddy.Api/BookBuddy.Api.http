@@ -37,17 +37,17 @@ Authorization: Bearer {{login.response.body.$.token}}
 
 
 ### Add Friend
-POST {{BookBuddyAPI}}/users/3/friends
+POST {{BookBuddyAPI}}/friends
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer {{login.response.body.$.token}}
 
 {
-  "userId": 2
+  "userId": 1
 }
 
 
 ### Remove Friend
-DELETE  {{BookBuddyAPI}}/users/2/friends/1
+DELETE  {{BookBuddyAPI}}/friends/1
 Accept: application/json
 Authorization: Bearer {{login.response.body.$.token}}
