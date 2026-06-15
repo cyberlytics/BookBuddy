@@ -7,7 +7,6 @@ namespace BookBuddy.Api.Models;
 public record Genre(int GenreId, string Name);
 
 public record CreateBookRequest(
-    int OwnerId,
     string Title,
     string? Author,
     string? Isbn,
@@ -29,7 +28,7 @@ public record LoanRequest(int? UserId);
 public record LibraryBookResponse(
     int BookId,
     int OwnerId,
-    string Username,
+    string OwnerUsername,
     string Title,
     string? Author,
     string? Isbn,

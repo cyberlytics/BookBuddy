@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using BookBuddy.Api.Models;
 using BookBuddy.Api.Repositories;
+using BookBuddy.Api.Infrastructure;
 
 namespace BookBuddy.Api.Controllers;
 
@@ -15,12 +16,15 @@ public class BookController : ControllerBase
         _bookRepository = bookRepository;
     }
 
+    // Soll nur die eigenen Bücher und die der Freunde liefern!
     [HttpGet]
-    public async Task<IEnumerable<Book>> GetAll()
+    public async Task<IEnumerable<LibraryBookDto>> GetAll()  // hier ggf. noch falsches DTO
     {
-        return await _bookRepository.GetAllAsync();
+        var userId = User.GetUserId();
+        return await _bookRepository.GetLibraryAsync(userId);
     }
 
+    // Brauchen wird das überhaupt? Wenn ja eher für BookDetails
     [HttpGet("{id}")]
     public async Task<ActionResult<Book>> GetById(int id)
     {
@@ -36,7 +40,8 @@ public class BookController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Title)) return BadRequest();
 
-        var bookId = await _bookRepository.CreateAsync(request);
+        var userId = User.GetUserId();
+        var bookId = await _bookRepository.CreateAsync(request, userId);
         var response = new CreateBookResponse(bookId);
         return Created($"/books/{bookId}", response);
     }
@@ -67,4 +72,6 @@ public class BookController : ControllerBase
         var returned = await _bookRepository.ReturnLoanAsync(bookid);
         return returned ? NoContent() : Conflict(); // 409: nothing currently loaned
     }
+
+    // Delete Book fehlt
 }
