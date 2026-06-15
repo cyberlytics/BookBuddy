@@ -5,7 +5,7 @@ using BookBuddy.Api.Repositories;
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("genres")]
+[Route("api/genres")]
 public class GenreController : ControllerBase
 {
     private readonly IGenreRepository _genreRepository;

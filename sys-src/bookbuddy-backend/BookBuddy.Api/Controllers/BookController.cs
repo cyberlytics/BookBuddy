@@ -5,7 +5,7 @@ using BookBuddy.Api.Repositories;
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("books")]
+[Route("api/books")]
 public class BookController : ControllerBase
 {
     private readonly IBookRepository _bookRepository;

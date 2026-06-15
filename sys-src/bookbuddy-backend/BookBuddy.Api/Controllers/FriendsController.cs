@@ -5,7 +5,7 @@ using BookBuddy.Api.Repositories;
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("users/{userid:int}/friends")]
+[Route("api/users/{userid:int}/friends")]
 public class FriendsController : ControllerBase
 {
     // NOTE: schema has no accept/pending state, so add-friend is an instant
@@ -31,7 +31,7 @@ public class FriendsController : ControllerBase
         var result = await _friends.AddFriendAsync(userid, request.UserId);
         return result switch
         {
-            AddFriendResult.Success       => Created($"/users/{userid}/friends/{request.UserId}", null),
+            AddFriendResult.Success       => Created($"/api/users/{userid}/friends/{request.UserId}", null),
             AddFriendResult.Conflict      => Conflict(),
             AddFriendResult.InvalidTarget => BadRequest(),
             _                             => StatusCode(StatusCodes.Status500InternalServerError)

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("users")]
+[Route("api/users")]
 public class UsersController : ControllerBase
 {
     // NOTE: no auth yet — {userid} routes will become "current user" once
@@ -40,7 +40,7 @@ public class UsersController : ControllerBase
         if (userId is null) return Conflict(); // username taken
 
         var response = new CreateUserResponse(userId.Value);
-        return Created($"/users/{userId.Value}", response);
+        return Created($"/api/users/{userId.Value}", response);
     }
 
     [HttpGet("{userid:int}")]
