@@ -119,7 +119,7 @@ public class UserRepositoryTests
     {
         var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
         var bookRepo = new BookRepository(_fixture.Configuration);
-        await bookRepo.CreateAsync(new CreateBookRequest(id, "LibraryBook", null, null, null));
+        await bookRepo.CreateAsync(new CreateBookRequest("LibraryBook", null, null, null), id);
 
         var books = await Repo().GetLibraryAsync(id);
 

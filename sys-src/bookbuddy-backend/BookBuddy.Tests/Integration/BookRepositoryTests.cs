@@ -21,7 +21,7 @@ public class BookRepositoryTests
         (await UserRepo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
 
     private async Task<int> CreateBookAsync(int ownerId, string title = "Test Book") =>
-        await BookRepo().CreateAsync(new CreateBookRequest(ownerId, title, "Author", null, null));
+        await BookRepo().CreateAsync(new CreateBookRequest(title, "Author", null, null), ownerId);
 
     // --- GetAll ---
 

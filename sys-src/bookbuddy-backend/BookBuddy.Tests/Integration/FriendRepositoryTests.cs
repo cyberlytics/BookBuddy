@@ -186,7 +186,7 @@ public class FriendRepositoryTests
         var alice = await CreateUserAsync();
         var bob = await CreateUserAsync();
         await FriendRepo().AddFriendAsync(alice, bob);
-        var bobBookId = await BookRepo().CreateAsync(new CreateBookRequest(bob, "Bob's Book", null, null, null));
+        var bobBookId = await BookRepo().CreateAsync(new CreateBookRequest("Bob's Book", null, null, null), bob);
 
         var library = await BookRepo().GetLibraryAsync(alice);
 
@@ -198,7 +198,7 @@ public class FriendRepositoryTests
     {
         var alice = await CreateUserAsync();
         var stranger = await CreateUserAsync();
-        await BookRepo().CreateAsync(new CreateBookRequest(stranger, "Stranger Book", null, null, null));
+        await BookRepo().CreateAsync(new CreateBookRequest("Stranger Book", null, null, null), stranger);
 
         var library = await BookRepo().GetLibraryAsync(alice);
 
