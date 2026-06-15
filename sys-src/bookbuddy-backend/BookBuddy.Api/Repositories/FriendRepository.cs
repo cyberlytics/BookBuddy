@@ -1,5 +1,6 @@
 using Microsoft.Data.SqlClient;
 using BookBuddy.Api.Models;
+using System.Data;
 
 namespace BookBuddy.Api.Repositories;
 
@@ -43,19 +44,15 @@ public class FriendRepository : IFriendRepository
     {
         if (userId == friendId) return AddFriendResult.InvalidTarget;
 
-        // Schema enforces UserA < UserB.
-        var userA = Math.Min(userId, friendId);
-        var userB = Math.Max(userId, friendId);
-
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
 
-        using var cmd = new SqlCommand(
-            "INSERT INTO Friendships (UserA, UserB, CreatedBy) VALUES (@a, @b, @createdBy)",
-            conn);
-        cmd.Parameters.AddWithValue("@a", userA);
-        cmd.Parameters.AddWithValue("@b", userB);
-        cmd.Parameters.AddWithValue("@createdBy", userId);
+        using var cmd = new SqlCommand("AddFriend", conn)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+        cmd.Parameters.AddWithValue("@UserId", userId);
+        cmd.Parameters.AddWithValue("@FriendId", friendId);
 
         try
         {
@@ -74,20 +71,16 @@ public class FriendRepository : IFriendRepository
 
     public async Task<bool> RemoveFriendAsync(int userId, int friendId)
     {
-        var userA = Math.Min(userId, friendId);
-        var userB = Math.Max(userId, friendId);
-
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
 
-        using var cmd = new SqlCommand("""
-            UPDATE Friendships
-            SET DeletedAt = SYSUTCDATETIME(), DeletedBy = @userId
-            WHERE UserA = @a AND UserB = @b AND DeletedAt IS NULL
-            """, conn);
-        cmd.Parameters.AddWithValue("@a", userA);
-        cmd.Parameters.AddWithValue("@b", userB);
-        cmd.Parameters.AddWithValue("@userId", userId);
+        using var cmd = new SqlCommand("RemoveFriend", conn)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+
+        cmd.Parameters.AddWithValue("@UserId", userId);
+        cmd.Parameters.AddWithValue("@FriendId", friendId);
 
         return await cmd.ExecuteNonQueryAsync() > 0;
     }

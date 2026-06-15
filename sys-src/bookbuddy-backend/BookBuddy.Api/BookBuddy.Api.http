@@ -34,3 +34,20 @@ Authorization: Bearer {{login.response.body.$.token}}
 GET {{BookBuddyAPI}}/users
 Accept: application/json
 Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Add Friend
+POST {{BookBuddyAPI}}/users/3/friends
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "userId": 2
+}
+
+
+### Remove Friend
+DELETE  {{BookBuddyAPI}}/users/2/friends/1
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
