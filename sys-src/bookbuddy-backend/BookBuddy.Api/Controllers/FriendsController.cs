@@ -6,7 +6,7 @@ using BookBuddy.Api.Infrastructure;
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("friends")]
+[Route("api/friends")]
 public class FriendsController : ControllerBase
 {
     // NOTE: schema has no accept/pending state, so add-friend is an instant
