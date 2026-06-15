@@ -29,10 +29,24 @@ services:
       ConnectionStrings__Default: "Server=db,1433;Database=BookBuddy;User Id=SA;Password=${SA_PASSWORD};TrustServerCertificate=True;"
       ASPNETCORE_ENVIRONMENT: Development
     ports:
-      - "5000:8080"
+      - "8088:8088"
     depends_on:
       db:
         condition: service_healthy
+
+  # frontend:
+  #   ports:
+  #   - "8086:8086"
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      # - frontend
 
 volumes:
   mssql_data:

@@ -8,5 +8,5 @@ RUN dotnet publish BookBuddy.Api/BookBuddy.Api.csproj -c Release -o /app/publish
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app/publish .
-EXPOSE 8080
+EXPOSE 8088
 ENTRYPOINT ["dotnet", "BookBuddy.Api.dll"]
