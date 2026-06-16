@@ -24,6 +24,12 @@ Accept: application/json
 Authorization: Bearer {{login.response.body.$.token}}
 
 
+### Get library
+GET {{BookBuddyAPI}}/books
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+
 ### Get one book
 GET {{BookBuddyAPI}}/books/1
 Accept: application/json
