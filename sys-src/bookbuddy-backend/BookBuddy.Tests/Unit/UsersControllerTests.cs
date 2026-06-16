@@ -130,30 +130,4 @@ public class UsersControllerTests
 
         Assert.IsType<NotFoundResult>(result);
     }
-
-    // // --- GetLibrary ---
-
-    // [Fact]
-    // public async Task GetLibrary_ReturnsBooks()
-    // {
-    //     var books = new List<LibraryBookDto>
-    //     {
-    //         new(1, "Dune", "Herbert", null, null, 0, 1, "alice", null, null, null)
-    //     };
-    //     _books.GetLibraryAsync(1).Returns(books);
-
-    //     var result = await Controller().GetLibrary(1);
-
-    //     Assert.Equal(books, result);
-    // }
-
-    // [Fact]
-    // public async Task GetLibrary_EmptyLibrary_ReturnsEmptyList()
-    // {
-    //     _books.GetLibraryAsync(1).Returns(new List<LibraryBookDto>());
-
-    //     var result = await Controller().GetLibrary(1);
-
-    //     Assert.Empty(result);
-    // }
 }

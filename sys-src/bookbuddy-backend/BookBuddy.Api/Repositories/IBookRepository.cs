@@ -11,7 +11,6 @@ public enum LoanResult
 
 public interface IBookRepository
 {
-    Task<IEnumerable<Book>> GetAllAsync();
     Task<Book?> GetByIdAsync(int id);
 
     Task<int> CreateAsync(CreateBookRequest request, int OwnerId);

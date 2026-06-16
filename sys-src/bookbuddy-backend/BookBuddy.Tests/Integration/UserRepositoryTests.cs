@@ -103,27 +103,4 @@ public class UserRepositoryTests
 
         Assert.Null(user);
     }
-
-    [Fact]
-    public async Task GetLibraryAsync_EmptyLibrary_ReturnsEmptyList()
-    {
-        var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
-
-        var books = await Repo().GetLibraryAsync(id);
-
-        Assert.Empty(books);
-    }
-
-    [Fact]
-    public async Task GetLibraryAsync_WithBooks_ReturnsBooks()
-    {
-        var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
-        var bookRepo = new BookRepository(_fixture.Configuration);
-        await bookRepo.CreateAsync(new CreateBookRequest("LibraryBook", null, null, null), id);
-
-        var books = await Repo().GetLibraryAsync(id);
-
-        Assert.NotEmpty(books);
-        Assert.Contains(books, b => b.OwnerId == id);
-    }
 }

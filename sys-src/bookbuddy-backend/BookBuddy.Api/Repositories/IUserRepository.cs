@@ -17,6 +17,4 @@ public interface IUserRepository
 
     /// <summary>Soft-delete. Returns false if no active user with that id exists.</summary>
     Task<bool> SoftDeleteAsync(int userId);
-
-    Task<IEnumerable<LibraryBookResponse>> GetLibraryAsync(int userId);
 }

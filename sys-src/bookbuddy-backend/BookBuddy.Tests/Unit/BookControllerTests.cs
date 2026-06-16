@@ -13,18 +13,33 @@ public class BookControllerTests
     private readonly IUserContext _userContext = Substitute.For<IUserContext>();
     private BookController Controller() => new(_repo, _userContext);
 
-    // // --- GetAll ---
+    // --- GetAll / Library ---
 
-    // [Fact]
-    // public async Task GetAll_ReturnsAllBooks()
-    // {
-    //     var books = new List<Book> { new() { BookID = 1, OwnerID = 1, Title = "T" } };  // LibraryBookDto
-    //     _repo.GetAllAsync().Returns(books);
+    [Fact]
+    public async Task GetLibrary_ReturnsBooks()
+    {
+        _userContext.UserId.Returns(1);
+        var books = new List<LibraryBookDto>
+        {
+            new(1, "Dune", "Herbert", null, null, 0, 1, "alice", null, null, null)
+        };
+        _repo.GetLibraryAsync(1).Returns(books);
 
-    //     var result = await Controller().GetAll();
+        var result = await Controller().GetAll();
 
-    //     Assert.Equal(books, result);
-    // }
+        Assert.Equal(books, result);
+    }
+
+    [Fact]
+    public async Task GetLibrary_EmptyLibrary_ReturnsEmptyList()
+    {
+        _userContext.UserId.Returns(1);
+        _repo.GetLibraryAsync(1).Returns(new List<LibraryBookDto>());
+
+        var result = await Controller().GetAll();
+
+        Assert.Empty(result);
+    }
 
     // --- GetById ---
 

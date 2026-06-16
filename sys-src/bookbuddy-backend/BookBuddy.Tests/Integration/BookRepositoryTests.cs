@@ -23,18 +23,29 @@ public class BookRepositoryTests
     private async Task<int> CreateBookAsync(int ownerId, string title = "Test Book") =>
         await BookRepo().CreateAsync(new CreateBookRequest(title, "Author", null, null), ownerId);
 
-    // --- GetAll ---
+    // --- GetAll / Library ---
 
     [Fact]
-    public async Task GetAllAsync_ReturnsActiveBooks()
+    public async Task GetLibraryAsync_EmptyLibrary_ReturnsEmptyList()
     {
-        var ownerId = await CreateUserAsync();
-        await CreateBookAsync(ownerId);
+        var id = (await UserRepo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
 
-        var books = await BookRepo().GetAllAsync();
+        var books = await BookRepo().GetLibraryAsync(id);
+
+        Assert.Empty(books);
+    }
+
+    [Fact]
+    public async Task GetLibraryAsync_WithBooks_ReturnsBooks()
+    {
+        var id = (await UserRepo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
+        var bookRepo = new BookRepository(_fixture.Configuration);
+        await bookRepo.CreateAsync(new CreateBookRequest("LibraryBook", null, null, null), id);
+
+        var books = await BookRepo().GetLibraryAsync(id);
 
         Assert.NotEmpty(books);
-        Assert.All(books, b => Assert.NotNull(b.Title));
+        Assert.Contains(books, b => b.OwnerId == id);
     }
 
     // --- GetById ---
@@ -69,16 +80,16 @@ public class BookRepositoryTests
         Assert.True(bookId > 0);
     }
 
-    [Fact]
-    public async Task CreateAsync_BookAppearsInGetAll()
-    {
-        var ownerId = await CreateUserAsync();
-        var bookId = await CreateBookAsync(ownerId, "FindMe");
+    // [Fact]
+    // public async Task CreateAsync_BookAppearsInGetAll()
+    // {
+    //     var ownerId = await CreateUserAsync();
+    //     var bookId = await CreateBookAsync(ownerId, "FindMe");
 
-        var books = await BookRepo().GetAllAsync();
+    //     var books = await BookRepo().GetAllAsync();
 
-        Assert.Contains(books, b => b.BookID == bookId && b.Title == "FindMe");
-    }
+    //     Assert.Contains(books, b => b.BookID == bookId && b.Title == "FindMe");
+    // }
 
     // --- Update ---
 

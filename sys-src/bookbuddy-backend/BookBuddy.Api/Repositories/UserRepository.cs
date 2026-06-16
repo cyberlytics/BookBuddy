@@ -100,48 +100,4 @@ public class UserRepository : IUserRepository
 
         return await cmd.ExecuteNonQueryAsync() > 0;
     }
-
-    // Calls the GetUserLibrary stored procedure (test case for the SP pattern;
-    // the other repository methods still use inline SQL for now).
-    public async Task<IEnumerable<LibraryBookResponse>> GetLibraryAsync(int userId)
-    {
-        var books = new List<LibraryBookResponse>();
-
-        using var conn = new SqlConnection(_connectionString);
-        await conn.OpenAsync();
-
-        using var cmd = new SqlCommand("GetUserLibrary", conn)
-        {
-            CommandType = CommandType.StoredProcedure
-        };
-        cmd.Parameters.AddWithValue("@UserID", userId);
-
-        using var reader = await cmd.ExecuteReaderAsync();
-        while (await reader.ReadAsync())
-        {
-            books.Add(new LibraryBookResponse(
-                BookId: reader.GetInt32(reader.GetOrdinal("BookID")),
-                OwnerId: reader.GetInt32(reader.GetOrdinal("OwnerID")),
-                OwnerUsername: reader.GetString(reader.GetOrdinal("OwnerUsername")),
-                Title: reader.GetString(reader.GetOrdinal("Title")),
-                Author: GetNullableString(reader, "Author"),
-                Isbn: GetNullableString(reader, "ISBN"),
-                LoanedToId: GetNullableInt(reader, "LoanedToId"),
-                LoanedToUsername: GetNullableString(reader, "LoanedToUsername")));
-        }
-
-        return books;
-    }
-
-    private static string? GetNullableString(SqlDataReader r, string column)
-    {
-        var i = r.GetOrdinal(column);
-        return r.IsDBNull(i) ? null : r.GetString(i);
-    }
-
-    private static int? GetNullableInt(SqlDataReader r, string column)
-    {
-        var i = r.GetOrdinal(column);
-        return r.IsDBNull(i) ? null : r.GetInt32(i);
-    }
 }

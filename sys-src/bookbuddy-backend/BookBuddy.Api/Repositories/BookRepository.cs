@@ -1,5 +1,6 @@
 using Microsoft.Data.SqlClient;
 using BookBuddy.Api.Models;
+using System.Data;
 
 namespace BookBuddy.Api.Repositories;
 
@@ -10,24 +11,6 @@ public class BookRepository : IBookRepository
     public BookRepository(IConfiguration configuration)
     {
         _connectionString = configuration.GetConnectionString("Default")!;
-    }
-
-    public async Task<IEnumerable<Book>> GetAllAsync()
-    {
-        var books = new List<Book>();
-
-        using var conn = new SqlConnection(_connectionString);
-        await conn.OpenAsync();
-
-        using var cmd = new SqlCommand(
-            "SELECT BookID, OwnerID, Title, Author, ISBN, Description, GenreID, CreatedAt FROM Books WHERE DeletedAt IS NULL",
-            conn);
-        using var reader = await cmd.ExecuteReaderAsync();
-
-        while (await reader.ReadAsync())
-            books.Add(MapBook(reader));
-
-        return books;
     }
 
     public async Task<Book?> GetByIdAsync(int id)
@@ -101,8 +84,11 @@ public class BookRepository : IBookRepository
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
 
-        using var cmd = new SqlCommand("EXEC GetUserAndFriendsBooks @USERID", conn);
-        cmd.Parameters.AddWithValue("@USERID", userId);
+        using var cmd = new SqlCommand("GetUserAndFriendsBooks", conn)
+        {
+            CommandType = CommandType.StoredProcedure
+        };
+        cmd.Parameters.AddWithValue("@UserID", userId);
         using var r = await cmd.ExecuteReaderAsync();
 
         while (await r.ReadAsync())

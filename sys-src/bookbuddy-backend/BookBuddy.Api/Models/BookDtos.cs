@@ -23,14 +23,3 @@ public record UpdateBookRequest(
     int? GenreId = null);
 
 public record LoanRequest(int? UserId);
-
-[ExcludeFromCodeCoverage]
-public record LibraryBookResponse(
-    int BookId,
-    int OwnerId,
-    string OwnerUsername,
-    string Title,
-    string? Author,
-    string? Isbn,
-    int? LoanedToId,
-    string? LoanedToUsername);
