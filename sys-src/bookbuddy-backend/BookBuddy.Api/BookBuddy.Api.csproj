@@ -10,8 +10,9 @@
   <ItemGroup>
     <EmbeddedResource Include="DatabaseSchema/DatabaseSchema.Init.sql" />
     <EmbeddedResource Include="DatabaseSchema/Views.sql" />
-    <EmbeddedResource Include="DatabaseSchema/SP_GetUserLibrary.sql" />
     <EmbeddedResource Include="DatabaseSchema/SP_GetUserAndFriendsBooks.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_Session-Management.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_Friend-Management.sql" />
   </ItemGroup>
 
   <ItemGroup>

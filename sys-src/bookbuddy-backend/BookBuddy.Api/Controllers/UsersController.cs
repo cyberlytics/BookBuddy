@@ -1,24 +1,32 @@
-using Microsoft.AspNetCore.Mvc;
 using BookBuddy.Api.Infrastructure;
 using BookBuddy.Api.Models;
 using BookBuddy.Api.Repositories;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("users")]
+[Route("api/users")]
 public class UsersController : ControllerBase
 {
     // NOTE: no auth yet — {userid} routes will become "current user" once
     //       sessions exist, and ownership/visibility (403) checks come with it.
 
     private readonly IUserRepository _users;
+    private readonly IUserContext _userContext;
 
-    public UsersController(IUserRepository users)
+    public UsersController(IUserRepository users, IUserContext userContext)
     {
         _users = users;
+        _userContext = userContext;
     }
 
+    // NOTE: Test method shows how to get the logged-in UserID
+    [HttpGet]
+    public int GetUserId() => _userContext.UserId;
+
+    [AllowAnonymous]
     [HttpPost]
     public async Task<ActionResult<CreateUserResponse>> Create([FromBody] CreateUserRequest request)
     {
@@ -30,9 +38,11 @@ public class UsersController : ControllerBase
         if (userId is null) return Conflict(); // username taken
 
         var response = new CreateUserResponse(userId.Value);
-        return Created($"/users/{userId.Value}", response);
+        return Created($"/api/users/{userId.Value}", response);
     }
 
+    // Liefert Benutzerdaten anderer User, z.B. für künftige Freunde oder von Freunden
+    // Brauchen wir evtl. nicht, wenn die benötigten Details von den andren Endpunkten übertragen werden
     [HttpGet("{userid:int}")]
     public async Task<ActionResult<UserResponse>> GetById(int userid)
     {
@@ -41,28 +51,24 @@ public class UsersController : ControllerBase
         return user;
     }
 
-    [HttpPatch("{userid:int}")]
-    public async Task<IActionResult> Update(int userid, [FromBody] UpdateUserRequest request)
+    [HttpPatch]
+    public async Task<IActionResult> Update([FromBody] UpdateUserRequest request)
     {
+        var userId = _userContext.UserId;
+
         // Only password is updatable for now (no DisplayName column in schema).
         if (string.IsNullOrWhiteSpace(request.Password)) return Ok();
 
         var hash = PasswordHasher.Hash(request.Password);
-        var updated = await _users.UpdatePasswordAsync(userid, hash);
+        var updated = await _users.UpdatePasswordAsync(userId, hash);
         return updated ? Ok() : NotFound();
     }
 
-    [HttpDelete("{userid:int}")]
-    public async Task<IActionResult> Delete(int userid)
+    [HttpDelete]
+    public async Task<IActionResult> Delete()
     {
-        var deleted = await _users.SoftDeleteAsync(userid);
+        var userId = _userContext.UserId;
+        var deleted = await _users.SoftDeleteAsync(userId);
         return deleted ? NoContent() : NotFound();
-    }
-
-    [HttpGet("{userid:int}/library")]
-    public async Task<ActionResult<IEnumerable<LibraryBookResponse>>> GetLibrary(int userid)
-    {
-        var books = await _users.GetLibraryAsync(userid);
-        return Ok(books);
     }
 }

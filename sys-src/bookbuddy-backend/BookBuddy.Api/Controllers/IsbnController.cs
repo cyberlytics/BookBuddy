@@ -4,7 +4,7 @@ using BookBuddy.Api.Models;
 namespace BookBuddy.Api.Controllers;
 
 [ApiController]
-[Route("isbn")]
+[Route("api/isbn")]
 public class IsbnController : ControllerBase
 {
     // NOTE: stub — no external lookup yet (no DB involved).

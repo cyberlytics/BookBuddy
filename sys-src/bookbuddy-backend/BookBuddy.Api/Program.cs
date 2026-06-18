@@ -1,13 +1,19 @@
 using BookBuddy.Api.Infrastructure;
 using BookBuddy.Api.Repositories;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IFriendRepository, FriendRepository>();
+builder.Services.AddScoped<IGenreRepository, GenreRepository>();
+builder.Services.AddScoped<ISessionService, SessionService>();
+builder.Services.AddScoped<IUserContext, UserContext>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -23,10 +29,28 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+builder.Services.AddAuthentication("Session")
+    .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(
+        "Session", options => { });
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddControllers(options =>
+{
+    var policy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+
+    options.Filters.Add(new AuthorizeFilter(policy));
+});
+
 var app = builder.Build();
 
 var connectionString = app.Configuration.GetConnectionString("Default")!;
 await DatabaseInitializer.InitializeAsync(connectionString);
+
+if (app.Configuration.GetValue<bool>("SeedData"))
+    await DataSeeder.SeedAsync(connectionString);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -41,6 +65,7 @@ else
 
 app.UseCors(FrontendCors); // must run before authorization / endpoints
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

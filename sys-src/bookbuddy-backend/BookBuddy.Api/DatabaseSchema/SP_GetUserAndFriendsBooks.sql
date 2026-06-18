@@ -15,6 +15,7 @@ BEGIN
 	  b.Author AS [BookAuthor],
 	  b.ISBN AS [BookISBN],
 	  b.Description AS [BookDescription],
+	  b.GenreID AS [BookGenreID],
 	  b.OwnerID AS [BookOwnerID],
 	  ou.Username AS [BookOwnerUsername],
 	  l.LoanStart,

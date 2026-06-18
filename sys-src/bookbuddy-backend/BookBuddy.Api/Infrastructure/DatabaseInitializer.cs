@@ -11,7 +11,8 @@ public static class DatabaseInitializer
     [
         "BookBuddy.Api.DatabaseSchema.DatabaseSchema.Init.sql",
         "BookBuddy.Api.DatabaseSchema.Views.sql",
-        "BookBuddy.Api.DatabaseSchema.SP_GetUserLibrary.sql",
+        "BookBuddy.Api.DatabaseSchema.SP_Session-Management.sql",
+        "BookBuddy.Api.DatabaseSchema.SP_Friend-Management.sql",
         "BookBuddy.Api.DatabaseSchema.SP_GetUserAndFriendsBooks.sql",
     ];
 
