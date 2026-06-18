@@ -1,14 +1,23 @@
 <script setup lang="ts">
 import BookSection from '@/components/BookSection.vue'
-import { useBooks } from '@/composables/useBooks'
 import { useFilteredGenres } from '@/composables/useBookFilters'
-import { currentUser } from '@/composables/useCurrentUser'
+import { useBookStore } from '@/stores/books.ts'
+import { onMounted } from 'vue'
+import { useUserStore } from '@/stores/user.ts'
 
-const { genresWithBooks } = useBooks()
+const bookStore = useBookStore()
+const userStore = useUserStore()
+
 const { visibleGenres, hasVisibleBooks } = useFilteredGenres(
-  genresWithBooks,
-  (book) => book.owner.id === currentUser.value.id,
+  bookStore.genresWithBooks,
+  userStore.users,
+  (book) => book.owner.id === userStore.currentUser?.id,
 )
+
+onMounted(() => {
+  bookStore.loadBooks()
+  userStore.loadUsers()
+})
 </script>
 
 <template>

@@ -1,3 +1,4 @@
+/*
 import type { User } from '@/types'
 
 export const Users = {
@@ -10,3 +11,4 @@ export const Users = {
 export const users: User[] = Object.values(Users)
 
 export const ME: User = Users.lea
+*/

@@ -1,13 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import BookSection from '@/components/BookSection.vue'
-import { useBooks } from '@/composables/useBooks'
 import { useFilteredGenres } from '@/composables/useBookFilters'
+import { useBookStore } from '@/stores/books.ts'
+import { useUserStore } from '@/stores/user.ts'
 
-const { genresWithBooks } = useBooks()
-const { visibleGenres, hasVisibleBooks } = useFilteredGenres(genresWithBooks)
+const bookStore = useBookStore()
+const userStore = useUserStore()
 
-const isEmptyCatalog = computed(() => genresWithBooks.value.every((g) => g.books.length === 0))
+const { visibleGenres, hasVisibleBooks } = useFilteredGenres(
+  bookStore.genresWithBooks,
+  userStore.users,
+)
+
+const isEmptyCatalog = computed(() => bookStore.genresWithBooks.every((g) => g.books.length === 0))
+
+onMounted(() => {
+  bookStore.loadBooks()
+  userStore.loadUsers()
+})
 </script>
 
 <template>

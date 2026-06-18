@@ -1,5 +1,6 @@
+/*
 import type { Book, Genre } from '@/types'
-import { Users } from '@/data/users'
+import { Users } from '@/junk/users'
 
 export const genres: Genre[] = [
   { id: 1, name: 'Unterhaltung' },
@@ -337,3 +338,4 @@ export const books: Book[] = [
     isBookmarked: false,
   },
 ]
+*/

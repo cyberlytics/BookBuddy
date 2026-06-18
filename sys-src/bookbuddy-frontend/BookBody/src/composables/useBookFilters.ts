@@ -1,6 +1,5 @@
 import { computed, ref, type Ref } from 'vue'
 import type { Book, GroupedBooks, User } from '@/types'
-import { users } from '@/data/users'
 
 export type BookFilterQuery = {
   owners?: string
@@ -23,7 +22,7 @@ const parseOwnerIds = (owners?: string) =>
   owners ? sortIds(owners.split(',').map(Number).filter(Number.isFinite)) : []
 
 // Main filter composable
-export function useBookFilters() {
+export function useBookFilters(users: User[]) {
   // Filter options/state
   const ownerOptions = computed(() =>
     [...users].sort((a, b) => userLabel(a).localeCompare(userLabel(b))),
@@ -104,13 +103,14 @@ export function useBookFilters() {
 
 // Convenience composable for views
 export function useFilteredGenres(
-  source: Ref<GroupedBooks[]>,
+  source: GroupedBooks[],
+  users: User[],
   predicate?: (book: Book) => boolean,
 ) {
-  const { matchesBook } = useBookFilters()
+  const { matchesBook } = useBookFilters(users)
 
   const visibleGenres = computed(() =>
-    source.value
+    source
       .map((genre) => ({
         ...genre,
         books: genre.books.filter(

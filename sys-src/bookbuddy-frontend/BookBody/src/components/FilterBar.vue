@@ -1,11 +1,17 @@
+
 <script setup lang="ts">
 import { ref, nextTick, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useBookFilters } from '@/composables/useBookFilters'
+import type { User } from '@/types'
 
 const SCROLL_EDGE = 3
 const DRAG_THRESHOLD = 5
 
-const props = withDefaults(defineProps<{ showOwnerFilters?: boolean }>(), {
+const props = withDefaults(
+  defineProps<{
+    user: User[],
+    showOwnerFilters?: boolean
+  }>(), {
   showOwnerFilters: true,
 })
 
@@ -17,7 +23,7 @@ const {
   toggleBookmarkedOnly,
   ownerOptions,
   hasActiveFilters,
-} = useBookFilters()
+} = useBookFilters(props.user ?? [])
 
 // Scroll state
 const scrollerRef = ref<HTMLElement | null>(null)
@@ -148,3 +154,4 @@ onBeforeUnmount(() => {
     <span>Alle Filter entfernen</span>
   </button>
 </template>
+

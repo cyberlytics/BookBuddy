@@ -33,7 +33,7 @@ export function useScrollTracker(
     }
 
     const probeY = getProbeY()
-    let current = Number(sections[0].id)
+    let current = Number(sections[0]?.id ?? 1)
 
     for (const section of sections) {
       if (getSectionTop(section) <= probeY) {

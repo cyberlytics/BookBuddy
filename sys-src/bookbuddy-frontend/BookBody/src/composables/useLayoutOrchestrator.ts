@@ -1,9 +1,9 @@
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBookFilters } from './useBookFilters'
-import { useBooks } from './useBooks'
 import { useMobileBar } from './useMobileBar'
 import { useScrollTracker } from './useScrollTracker'
+import type { Genre, User } from '@/types'
 
 const BAR_HOLD_LONG = 900
 const BAR_HOLD_SHORT = 350
@@ -14,7 +14,7 @@ const REOPEN_DELAY = 30
 const SMOOTH_SCROLL_DONE = 520
 const AUTO_SCROLL_DONE = 50
 
-export function useLayoutOrchestrator() {
+export function useLayoutOrchestrator(user: User[], navGenres:Genre[]) {
   const route = useRoute()
   const router = useRouter()
 
@@ -26,8 +26,7 @@ export function useLayoutOrchestrator() {
   // Other composables
   const bar = useMobileBar(isMobile, bookListOpen)
   const { activeCategory, setActive } = useScrollTracker(isMobile, bookListOpen, bar.getBarHeight)
-  const { navGenres } = useBooks()
-  const { selectedOwnerIds, bookmarkedOnly } = useBookFilters()
+  const { selectedOwnerIds, bookmarkedOnly } = useBookFilters(user)
 
   let mediaQuery: MediaQueryList | null = null
 
@@ -52,7 +51,7 @@ export function useLayoutOrchestrator() {
     if (!value) return null
 
     const id = Number(value)
-    const exists = navGenres.value.some((genre) => genre.id === id)
+    const exists = navGenres.some((genre: Genre) => genre.id === id)
 
     return exists ? id : null
   }
