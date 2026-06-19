@@ -22,10 +22,12 @@ const parseOwnerIds = (owners?: string) =>
   owners ? sortIds(owners.split(',').map(Number).filter(Number.isFinite)) : []
 
 // Main filter composable
-export function useBookFilters(users: User[]) {
+export function useBookFilters(users: Ref<User[]>) {
   // Filter options/state
   const ownerOptions = computed(() =>
-    [...users].sort((a, b) => userLabel(a).localeCompare(userLabel(b))),
+      users.value?
+    [...users.value].sort((a, b) => userLabel(a).localeCompare(userLabel(b)))
+      :[],
   )
 
   const hasActiveFilters = computed(() => selectedOwnerIds.value.length > 0 || bookmarkedOnly.value)
@@ -103,14 +105,14 @@ export function useBookFilters(users: User[]) {
 
 // Convenience composable for views
 export function useFilteredGenres(
-  source: GroupedBooks[],
-  users: User[],
+  source: Ref<GroupedBooks[]>,
+  users: Ref<User[]>,
   predicate?: (book: Book) => boolean,
 ) {
   const { matchesBook } = useBookFilters(users)
 
   const visibleGenres = computed(() =>
-    source
+    source.value
       .map((genre) => ({
         ...genre,
         books: genre.books.filter(

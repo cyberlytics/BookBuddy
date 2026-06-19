@@ -10,16 +10,23 @@ import { useUrlSync } from '@/composables/useUrlSync'
 import { useLayoutOrchestrator } from '@/composables/useLayoutOrchestrator'
 import { useUserStore } from '@/stores/user.ts'
 import { useBookStore } from '@/stores/books.ts'
+import { storeToRefs } from 'pinia'
 
 const route = useRoute()
 const router = useRouter()
 
-//TODO: ggf an Children weitergeben?
+//TODO: überlegen ob Refs an Unter-Views und Filter weitergegeben werden können
 const userStore = useUserStore()
 const bookStore = useBookStore()
+const { users } = storeToRefs(userStore)
+const { navGenres } = storeToRefs(bookStore)
 
-const { toFilterQuery, showOwnerFilters } = useUrlSync(userStore.users)
+//const { users, currentUser } = storeToRefs(userStore)
+//const { navGenres, genresWithBooks } = storeToRefs(bookStore)
 
+//TODO: schauen dass reactiv auf Änderungne von users und navGenres reagiert
+const { toFilterQuery, showOwnerFilters } = useUrlSync(users)
+//TODO: schauen dass reactiv auf Änderungne von users und navGenres reagiert
 const {
   activeCategory,
   bookListOpen,
@@ -28,7 +35,7 @@ const {
   ready,
   closeBookList,
   onCategoryClick,
-} = useLayoutOrchestrator(userStore.users, bookStore.navGenres)
+} = useLayoutOrchestrator(navGenres, users)
 
 // Navigation
 const goTo = (path: string) => {
@@ -69,7 +76,7 @@ onMounted(() => {
     </nav>
 
     <div class="filters-wrap desktop-filters">
-      <FilterBar :user="userStore.users" :show-owner-filters="showOwnerFilters" />
+      <FilterBar :show-owner-filters="showOwnerFilters" />
     </div>
 
     <div class="mobile-controls" :class="{ visible: mobileBarVisible }">
@@ -83,7 +90,7 @@ onMounted(() => {
       </button>
 
       <div class="filters-wrap mobile-filters">
-        <FilterBar :user="userStore.users" :show-owner-filters="showOwnerFilters" />
+        <FilterBar :show-owner-filters="showOwnerFilters" />
       </div>
     </div>
 
@@ -137,7 +144,8 @@ onMounted(() => {
       </aside>
 
       <div class="content">
-        <RouterView />
+        <RouterView
+        />
       </div>
     </div>
 

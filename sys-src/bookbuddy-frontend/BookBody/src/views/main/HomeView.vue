@@ -1,24 +1,20 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, watchEffect } from 'vue'
 import BookSection from '@/components/BookSection.vue'
 import { useFilteredGenres } from '@/composables/useBookFilters'
-import { useBookStore } from '@/stores/books.ts'
 import { useUserStore } from '@/stores/user.ts'
+import { useBookStore } from '@/stores/books.ts'
+import { storeToRefs } from 'pinia'
 
-const bookStore = useBookStore()
 const userStore = useUserStore()
+const bookStore = useBookStore()
+const { users } = storeToRefs(userStore)
+const { genresWithBooks } = storeToRefs(bookStore)
 
-const { visibleGenres, hasVisibleBooks } = useFilteredGenres(
-  bookStore.genresWithBooks,
-  userStore.users,
-)
+//TOOD: schauen, dass reaktiv auf ändernung reagiert
+const { visibleGenres, hasVisibleBooks } = useFilteredGenres(genresWithBooks, users)
 
-const isEmptyCatalog = computed(() => bookStore.genresWithBooks.every((g) => g.books.length === 0))
-
-onMounted(() => {
-  bookStore.loadBooks()
-  userStore.loadUsers()
-})
+const isEmptyCatalog = computed(() => genresWithBooks.value.every((g) => g.books.length === 0))
 </script>
 
 <template>

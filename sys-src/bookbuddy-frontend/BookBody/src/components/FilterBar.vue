@@ -2,18 +2,21 @@
 <script setup lang="ts">
 import { ref, nextTick, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useBookFilters } from '@/composables/useBookFilters'
-import type { User } from '@/types'
+import { useUserStore } from '@/stores/user.ts'
+import { storeToRefs } from 'pinia'
 
 const SCROLL_EDGE = 3
 const DRAG_THRESHOLD = 5
 
 const props = withDefaults(
   defineProps<{
-    user: User[],
     showOwnerFilters?: boolean
   }>(), {
   showOwnerFilters: true,
 })
+
+const userStore = useUserStore()
+const { users } = storeToRefs(userStore)
 
 const {
   selectedOwnerIds,
@@ -23,7 +26,7 @@ const {
   toggleBookmarkedOnly,
   ownerOptions,
   hasActiveFilters,
-} = useBookFilters(props.user ?? [])
+} = useBookFilters(users)
 
 // Scroll state
 const scrollerRef = ref<HTMLElement | null>(null)

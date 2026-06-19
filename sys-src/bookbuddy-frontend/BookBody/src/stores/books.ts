@@ -36,11 +36,10 @@ export const useBookStore = defineStore('book', () => {
     name: genre.name,
   })))
 
-  //TODO: Funktion für neu Laden (reloadBooks) und bei loadBooks nur laden, wnen books undefinied
-  async function loadBooks() {
+  async function reloadBooks() {
     const api = new BookApi()
 
-    //TODO: Genres laden
+    //TODO: Genres laden, wenn Api umgesetzt
     genres.value = [
       { id: 1, name: 'Unterhaltung' },
       { id: 2, name: 'Wissen' },
@@ -52,9 +51,10 @@ export const useBookStore = defineStore('book', () => {
     ]
 
     try {
-      const sourceBooks = await api.booksGet()
-      //TODO: Prüfen ob richtig gemappt wird
-      books.value = sourceBooks as BookGenerated as Book[]
+      //TODO: Load books, wenn Api angepasst an Buchformat
+      //const sourceBooks = await api.booksGet()
+      //TODO: Prüfen ob richtig gemappt wird -> was anderes aus dem Backend bekommen!
+      //books.value = sourceBooks as BookGenerated as Book[]
       books.value = bookTest
       console.log(books.value)
     } catch (error) {
@@ -62,7 +62,13 @@ export const useBookStore = defineStore('book', () => {
     }
   }
 
-  return { books, genres, genresWithBooks, navGenres, loadBooks }
+  async function loadBooks() {
+    if (books.value.length < 1 || genres.value.length < 1) {
+      await reloadBooks()
+    }
+  }
+
+  return { books, genres, genresWithBooks, navGenres, loadBooks, reloadBooks }
 })
 
 
