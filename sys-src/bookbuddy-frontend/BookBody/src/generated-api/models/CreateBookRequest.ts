@@ -48,7 +48,7 @@ export interface CreateBookRequest {
      * @type {number}
      * @memberof CreateBookRequest
      */
-    genreId: number;
+    genreId?: number | null;
     /**
      * Optional URL of the book cover image.
      * @type {string}
@@ -69,7 +69,6 @@ export interface CreateBookRequest {
 export function instanceOfCreateBookRequest(value: object): value is CreateBookRequest {
     if (!('title' in value) || value['title'] === undefined) return false;
     if (!('author' in value) || value['author'] === undefined) return false;
-    if (!('genreId' in value) || value['genreId'] === undefined) return false;
     return true;
 }
 
@@ -87,7 +86,7 @@ export function CreateBookRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'author': json['author'],
         'isbn': json['isbn'] == null ? undefined : json['isbn'],
         'description': json['description'] == null ? undefined : json['description'],
-        'genreId': json['genreId'],
+        'genreId': json['genreId'] == null ? undefined : json['genreId'],
         'cover': json['cover'] == null ? undefined : json['cover'],
         'isMarked': json['isMarked'] == null ? undefined : json['isMarked'],
     };

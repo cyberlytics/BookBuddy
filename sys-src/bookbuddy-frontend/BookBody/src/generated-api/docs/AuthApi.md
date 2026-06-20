@@ -85,7 +85,7 @@ No authorization required
 
 Log out
 
-Logs out the current user. Clients should discard the bearer token after a successful logout. If token invalidation is supported server-side, the current token is also invalidated.
+Logs out the current user. Clients should discard the bearer token after a successful logout.
 
 ### Example
 

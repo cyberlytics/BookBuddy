@@ -68,7 +68,7 @@ export interface Book {
      * @type {number}
      * @memberof Book
      */
-    genreId: number;
+    genreId?: number | null;
     /**
      * URL of the book cover image, or null if no cover is set.
      * @type {string}
@@ -82,7 +82,7 @@ export interface Book {
      */
     loanTo?: UserResponse | null;
     /**
-     * Whether the book has been marked/flagged by the owner (e.g. as a favorite or for follow-up).
+     * Whether the book has been marked/flagged by the owner.
      * @type {boolean}
      * @memberof Book
      */
@@ -97,7 +97,6 @@ export function instanceOfBook(value: object): value is Book {
     if (!('ownerId' in value) || value['ownerId'] === undefined) return false;
     if (!('title' in value) || value['title'] === undefined) return false;
     if (!('author' in value) || value['author'] === undefined) return false;
-    if (!('genreId' in value) || value['genreId'] === undefined) return false;
     if (!('isMarked' in value) || value['isMarked'] === undefined) return false;
     return true;
 }
@@ -118,7 +117,7 @@ export function BookFromJSONTyped(json: any, ignoreDiscriminator: boolean): Book
         'author': json['author'],
         'isbn': json['isbn'] == null ? undefined : json['isbn'],
         'description': json['description'] == null ? undefined : json['description'],
-        'genreId': json['genreId'],
+        'genreId': json['genreId'] == null ? undefined : json['genreId'],
         'cover': json['cover'] == null ? undefined : json['cover'],
         'loanTo': json['loanTo'] == null ? undefined : UserResponseFromJSON(json['loanTo']),
         'isMarked': json['isMarked'],

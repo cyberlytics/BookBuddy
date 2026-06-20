@@ -119,7 +119,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Logs out the current user. Clients should discard the bearer token after a successful logout. If token invalidation is supported server-side, the current token is also invalidated.
+     * Logs out the current user. Clients should discard the bearer token after a successful logout.
      * Log out
      */
     async apiAuthLogoutPostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -130,7 +130,7 @@ export class AuthApi extends runtime.BaseAPI {
     }
 
     /**
-     * Logs out the current user. Clients should discard the bearer token after a successful logout. If token invalidation is supported server-side, the current token is also invalidated.
+     * Logs out the current user. Clients should discard the bearer token after a successful logout.
      * Log out
      */
     async apiAuthLogoutPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {

@@ -403,7 +403,7 @@ async function example() {
     // number | The unique ID of the book.
     id: 56,
     // UpdateBookRequest | Fields to update for the book.
-    updateBookRequest: {"title":"The Hobbit","author":"J.R.R. Tolkien","isbn":"978-3-608-93271-8","description":"Fantasy classic","genreId":7,"cover":"https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg","isMarked":true},
+    updateBookRequest: {"title":"The Hobbit","author":"J.R.R. Tolkien","isbn":"978-3-608-93271-8","description":"Fantasy classic","genreId":null,"cover":"https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg","isMarked":true},
   } satisfies ApiBooksIdPatchRequest;
 
   try {
@@ -478,7 +478,7 @@ async function example() {
 
   const body = {
     // CreateBookRequest | Data for the book to create.
-    createBookRequest: {"title":"Der Hobbit","author":"J.R.R. Tolkien","isbn":"978-3-608-93271-8","description":null,"genreId":7,"cover":"https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg"},
+    createBookRequest: {"title":"Der Hobbit","author":"J.R.R. Tolkien","isbn":"978-3-608-93271-8","description":null,"genreId":null,"cover":"https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg"},
   } satisfies ApiBooksPostRequest;
 
   try {

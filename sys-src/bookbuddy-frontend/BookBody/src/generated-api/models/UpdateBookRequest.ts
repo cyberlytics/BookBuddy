@@ -48,7 +48,7 @@ export interface UpdateBookRequest {
      * @type {number}
      * @memberof UpdateBookRequest
      */
-    genreId?: number;
+    genreId?: number | null;
     /**
      * New cover image URL for the book.
      * @type {string}
