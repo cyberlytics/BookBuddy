@@ -1,17 +1,15 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './AddFriendRequest';
+export * from './AuthTokenResponse';
 export * from './Book';
-export * from './BooksIdGetIdParameter';
 export * from './CreateBookRequest';
 export * from './CreateBookResponse';
-export * from './CreateUserRequest';
-export * from './CreateUserResponse';
-export * from './FriendResponse';
+export * from './Genre';
 export * from './IsbnLookupResponse';
-export * from './LibraryBookResponse';
-export * from './LibraryBookResponseLoanedToId';
 export * from './LoanRequest';
+export * from './LoginRequest';
+export * from './RegisterRequest';
 export * from './UpdateBookRequest';
-export * from './UpdateUserRequest';
+export * from './UpdateMeRequest';
 export * from './UserResponse';

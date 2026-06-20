@@ -1,22 +1,25 @@
 
-# CreateUserResponse
+# UpdateMeRequest
 
+Request payload for updating the current user\'s profile.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`userId` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
+`password` | string
+`displayName` | string
 
 ## Example
 
 ```typescript
-import type { CreateUserResponse } from ''
+import type { UpdateMeRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "userId": null,
-} satisfies CreateUserResponse
+  "password": null,
+  "displayName": null,
+} satisfies UpdateMeRequest
 
 console.log(example)
 
@@ -25,7 +28,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as CreateUserResponse
+const exampleParsed = JSON.parse(exampleJSON) as UpdateMeRequest
 console.log(exampleParsed)
 ```
 

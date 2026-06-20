@@ -1,20 +1,22 @@
 # FriendsApi
 
-All URIs are relative to *http://localhost:5000*
+All URIs are relative to *http://localhost:5186*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**usersUseridFriendsFriendidDelete**](FriendsApi.md#usersuseridfriendsfriendiddelete) | **DELETE** /users/{userid}/friends/{friendid} |  |
-| [**usersUseridFriendsGet**](FriendsApi.md#usersuseridfriendsget) | **GET** /users/{userid}/friends |  |
-| [**usersUseridFriendsPost**](FriendsApi.md#usersuseridfriendspost) | **POST** /users/{userid}/friends |  |
+| [**apiFriendsGet**](FriendsApi.md#apifriendsget) | **GET** /api/friends | List friends |
+| [**apiFriendsIdDelete**](FriendsApi.md#apifriendsiddelete) | **DELETE** /api/friends/{id} | Remove a friend |
+| [**apiFriendsPost**](FriendsApi.md#apifriendspost) | **POST** /api/friends | Add a friend |
 
 
 
-## usersUseridFriendsFriendidDelete
+## apiFriendsGet
 
-> usersUseridFriendsFriendidDelete(userid, friendid)
+> Array&lt;UserResponse&gt; apiFriendsGet()
 
+List friends
 
+Returns the authenticated user\&#39;s friends.
 
 ### Example
 
@@ -23,21 +25,87 @@ import {
   Configuration,
   FriendsApi,
 } from '';
-import type { UsersUseridFriendsFriendidDeleteRequest } from '';
+import type { ApiFriendsGetRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
-  const api = new FriendsApi();
-
-  const body = {
-    // number
-    userid: 56,
-    // number
-    friendid: 56,
-  } satisfies UsersUseridFriendsFriendidDeleteRequest;
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new FriendsApi(config);
 
   try {
-    const data = await api.usersUseridFriendsFriendidDelete(body);
+    const data = await api.apiFriendsGet();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Array&lt;UserResponse&gt;**](UserResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A list of friends. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## apiFriendsIdDelete
+
+> apiFriendsIdDelete(id)
+
+Remove a friend
+
+Removes a user from the authenticated user\&#39;s friend list.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  FriendsApi,
+} from '';
+import type { ApiFriendsIdDeleteRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new FriendsApi(config);
+
+  const body = {
+    // number | The ID of the friend to remove.
+    id: 56,
+  } satisfies ApiFriendsIdDeleteRequest;
+
+  try {
+    const data = await api.apiFriendsIdDelete(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -53,8 +121,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userid** | `number` |  | [Defaults to `undefined`] |
-| **friendid** | `number` |  | [Defaults to `undefined`] |
+| **id** | `number` | The ID of the friend to remove. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -62,7 +129,7 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -73,16 +140,20 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **204** | Friend removed successfully. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## usersUseridFriendsGet
+## apiFriendsPost
 
-> Array&lt;FriendResponse&gt; usersUseridFriendsGet(userid)
+> apiFriendsPost(addFriendRequest)
 
+Add a friend
 
+Adds another user to the authenticated user\&#39;s friend list.
 
 ### Example
 
@@ -91,19 +162,23 @@ import {
   Configuration,
   FriendsApi,
 } from '';
-import type { UsersUseridFriendsGetRequest } from '';
+import type { ApiFriendsPostRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
-  const api = new FriendsApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new FriendsApi(config);
 
   const body = {
-    // number
-    userid: 56,
-  } satisfies UsersUseridFriendsGetRequest;
+    // AddFriendRequest | The user to add as a friend.
+    addFriendRequest: {"userId":2},
+  } satisfies ApiFriendsPostRequest;
 
   try {
-    const data = await api.usersUseridFriendsGet(body);
+    const data = await api.apiFriendsPost(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -119,75 +194,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userid** | `number` |  | [Defaults to `undefined`] |
-
-### Return type
-
-[**Array&lt;FriendResponse&gt;**](FriendResponse.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## usersUseridFriendsPost
-
-> usersUseridFriendsPost(userid, addFriendRequest)
-
-
-
-### Example
-
-```ts
-import {
-  Configuration,
-  FriendsApi,
-} from '';
-import type { UsersUseridFriendsPostRequest } from '';
-
-async function example() {
-  console.log("🚀 Testing  SDK...");
-  const api = new FriendsApi();
-
-  const body = {
-    // number
-    userid: 56,
-    // AddFriendRequest
-    addFriendRequest: ...,
-  } satisfies UsersUseridFriendsPostRequest;
-
-  try {
-    const data = await api.usersUseridFriendsPost(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **userid** | `number` |  | [Defaults to `undefined`] |
-| **addFriendRequest** | [AddFriendRequest](AddFriendRequest.md) |  | |
+| **addFriendRequest** | [AddFriendRequest](AddFriendRequest.md) | The user to add as a friend. | |
 
 ### Return type
 
@@ -195,18 +202,21 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json`, `text/json`, `application/*+json`
+- **Content-Type**: `application/json`
 - **Accept**: Not defined
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | Friend added successfully. |  -  |
+| **400** | Bad Request — the request contains invalid, malformed, or missing fields. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

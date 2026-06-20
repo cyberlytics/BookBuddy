@@ -1,20 +1,27 @@
 
-# BooksIdGetIdParameter
+# RegisterRequest
 
+Request payload for creating a new user account.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`username` | string
+`password` | string
+`displayName` | string
 
 ## Example
 
 ```typescript
-import type { BooksIdGetIdParameter } from ''
+import type { RegisterRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-} satisfies BooksIdGetIdParameter
+  "username": null,
+  "password": null,
+  "displayName": null,
+} satisfies RegisterRequest
 
 console.log(example)
 
@@ -23,7 +30,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as BooksIdGetIdParameter
+const exampleParsed = JSON.parse(exampleJSON) as RegisterRequest
 console.log(exampleParsed)
 ```
 

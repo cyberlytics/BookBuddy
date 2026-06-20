@@ -1,12 +1,13 @@
 
 # AddFriendRequest
 
+Request payload for adding a user as a friend.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`userId` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
+`userId` | number
 
 ## Example
 

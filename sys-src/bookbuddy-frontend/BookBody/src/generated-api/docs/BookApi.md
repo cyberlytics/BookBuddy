@@ -1,88 +1,26 @@
 # BookApi
 
-All URIs are relative to *http://localhost:5000*
+All URIs are relative to *http://localhost:5186*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**booksBookidLoanDelete**](BookApi.md#booksbookidloandelete) | **DELETE** /books/{bookid}/loan |  |
-| [**booksBookidLoanPost**](BookApi.md#booksbookidloanpost) | **POST** /books/{bookid}/loan |  |
-| [**booksBookidPatch**](BookApi.md#booksbookidpatch) | **PATCH** /books/{bookid} |  |
-| [**booksGet**](BookApi.md#booksget) | **GET** /books |  |
-| [**booksIdGet**](BookApi.md#booksidget) | **GET** /books/{id} |  |
-| [**booksPost**](BookApi.md#bookspost) | **POST** /books |  |
+| [**apiBooksGet**](BookApi.md#apibooksget) | **GET** /api/books | List books |
+| [**apiBooksIdDelete**](BookApi.md#apibooksiddelete) | **DELETE** /api/books/{id} | Delete a book |
+| [**apiBooksIdGet**](BookApi.md#apibooksidget) | **GET** /api/books/{id} | Get a book by ID |
+| [**apiBooksIdLoanDelete**](BookApi.md#apibooksidloandelete) | **DELETE** /api/books/{id}/loan | Return a loaned book |
+| [**apiBooksIdLoanPost**](BookApi.md#apibooksidloanpost) | **POST** /api/books/{id}/loan | Loan a book |
+| [**apiBooksIdPatch**](BookApi.md#apibooksidpatch) | **PATCH** /api/books/{id} | Update a book |
+| [**apiBooksPost**](BookApi.md#apibookspost) | **POST** /api/books | Create a book |
 
 
 
-## booksBookidLoanDelete
+## apiBooksGet
 
-> booksBookidLoanDelete(bookid)
+> Array&lt;Book&gt; apiBooksGet()
 
+List books
 
-
-### Example
-
-```ts
-import {
-  Configuration,
-  BookApi,
-} from '';
-import type { BooksBookidLoanDeleteRequest } from '';
-
-async function example() {
-  console.log("🚀 Testing  SDK...");
-  const api = new BookApi();
-
-  const body = {
-    // number
-    bookid: 56,
-  } satisfies BooksBookidLoanDeleteRequest;
-
-  try {
-    const data = await api.booksBookidLoanDelete(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **bookid** | `number` |  | [Defaults to `undefined`] |
-
-### Return type
-
-`void` (Empty response body)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## booksBookidLoanPost
-
-> booksBookidLoanPost(bookid, loanRequest)
-
-
+Returns all books visible to the authenticated user.
 
 ### Example
 
@@ -91,150 +29,18 @@ import {
   Configuration,
   BookApi,
 } from '';
-import type { BooksBookidLoanPostRequest } from '';
+import type { ApiBooksGetRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
-  const api = new BookApi();
-
-  const body = {
-    // number
-    bookid: 56,
-    // LoanRequest
-    loanRequest: ...,
-  } satisfies BooksBookidLoanPostRequest;
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
 
   try {
-    const data = await api.booksBookidLoanPost(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **bookid** | `number` |  | [Defaults to `undefined`] |
-| **loanRequest** | [LoanRequest](LoanRequest.md) |  | |
-
-### Return type
-
-`void` (Empty response body)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`, `text/json`, `application/*+json`
-- **Accept**: Not defined
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## booksBookidPatch
-
-> booksBookidPatch(bookid, updateBookRequest)
-
-
-
-### Example
-
-```ts
-import {
-  Configuration,
-  BookApi,
-} from '';
-import type { BooksBookidPatchRequest } from '';
-
-async function example() {
-  console.log("🚀 Testing  SDK...");
-  const api = new BookApi();
-
-  const body = {
-    // number
-    bookid: 56,
-    // UpdateBookRequest
-    updateBookRequest: ...,
-  } satisfies BooksBookidPatchRequest;
-
-  try {
-    const data = await api.booksBookidPatch(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **bookid** | `number` |  | [Defaults to `undefined`] |
-| **updateBookRequest** | [UpdateBookRequest](UpdateBookRequest.md) |  | |
-
-### Return type
-
-`void` (Empty response body)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
-- **Content-Type**: `application/json`, `text/json`, `application/*+json`
-- **Accept**: Not defined
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## booksGet
-
-> Array&lt;Book&gt; booksGet()
-
-
-
-### Example
-
-```ts
-import {
-  Configuration,
-  BookApi,
-} from '';
-import type { BooksGetRequest } from '';
-
-async function example() {
-  console.log("🚀 Testing  SDK...");
-  const api = new BookApi();
-
-  try {
-    const data = await api.booksGet();
+    const data = await api.apiBooksGet();
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -255,27 +61,30 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | A list of books. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## booksIdGet
+## apiBooksIdDelete
 
-> Book booksIdGet(id)
+> apiBooksIdDelete(id)
 
+Delete a book
 
+Removes a book from the authenticated user\&#39;s collection.
 
 ### Example
 
@@ -284,19 +93,23 @@ import {
   Configuration,
   BookApi,
 } from '';
-import type { BooksIdGetRequest } from '';
+import type { ApiBooksIdDeleteRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
-  const api = new BookApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
 
   const body = {
-    // BooksIdGetIdParameter
+    // number | The unique ID of the book.
     id: 56,
-  } satisfies BooksIdGetRequest;
+  } satisfies ApiBooksIdDeleteRequest;
 
   try {
-    const data = await api.booksIdGet(body);
+    const data = await api.apiBooksIdDelete(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -312,7 +125,80 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | [](.md) |  | [Defaults to `undefined`] |
+| **id** | `number` | The unique ID of the book. | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Book deleted successfully. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## apiBooksIdGet
+
+> Book apiBooksIdGet(id)
+
+Get a book by ID
+
+Returns details for a specific book.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  BookApi,
+} from '';
+import type { ApiBooksIdGetRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
+
+  const body = {
+    // number | The unique ID of the book.
+    id: 56,
+  } satisfies ApiBooksIdGetRequest;
+
+  try {
+    const data = await api.apiBooksIdGet(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `number` | The unique ID of the book. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -320,27 +206,31 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | Book details returned successfully. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## booksPost
+## apiBooksIdLoanDelete
 
-> CreateBookResponse booksPost(createBookRequest)
+> apiBooksIdLoanDelete(id)
 
+Return a loaned book
 
+Removes the current loan information from a book.
 
 ### Example
 
@@ -349,19 +239,23 @@ import {
   Configuration,
   BookApi,
 } from '';
-import type { BooksPostRequest } from '';
+import type { ApiBooksIdLoanDeleteRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
-  const api = new BookApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
 
   const body = {
-    // CreateBookRequest
-    createBookRequest: ...,
-  } satisfies BooksPostRequest;
+    // number | The unique ID of the book.
+    id: 56,
+  } satisfies ApiBooksIdLoanDeleteRequest;
 
   try {
-    const data = await api.booksPost(body);
+    const data = await api.apiBooksIdLoanDelete(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -377,7 +271,234 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **createBookRequest** | [CreateBookRequest](CreateBookRequest.md) |  | |
+| **id** | `number` | The unique ID of the book. | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Loan removed successfully. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## apiBooksIdLoanPost
+
+> apiBooksIdLoanPost(id, loanRequest)
+
+Loan a book
+
+Marks a book as loaned to another user.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  BookApi,
+} from '';
+import type { ApiBooksIdLoanPostRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
+
+  const body = {
+    // number | The unique ID of the book.
+    id: 56,
+    // LoanRequest | The user who will receive the loaned book.
+    loanRequest: {"userId":2},
+  } satisfies ApiBooksIdLoanPostRequest;
+
+  try {
+    const data = await api.apiBooksIdLoanPost(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `number` | The unique ID of the book. | [Defaults to `undefined`] |
+| **loanRequest** | [LoanRequest](LoanRequest.md) | The user who will receive the loaned book. | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Book loan registered successfully. |  -  |
+| **400** | Bad Request — the request contains invalid, malformed, or missing fields. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## apiBooksIdPatch
+
+> apiBooksIdPatch(id, updateBookRequest)
+
+Update a book
+
+Updates one or more properties of an existing book.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  BookApi,
+} from '';
+import type { ApiBooksIdPatchRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
+
+  const body = {
+    // number | The unique ID of the book.
+    id: 56,
+    // UpdateBookRequest | Fields to update for the book.
+    updateBookRequest: {"title":"The Hobbit","author":"J.R.R. Tolkien","isbn":"978-3-608-93271-8","description":"Fantasy classic","genreId":7,"cover":"https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg","isMarked":true},
+  } satisfies ApiBooksIdPatchRequest;
+
+  try {
+    const data = await api.apiBooksIdPatch(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `number` | The unique ID of the book. | [Defaults to `undefined`] |
+| **updateBookRequest** | [UpdateBookRequest](UpdateBookRequest.md) | Fields to update for the book. | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Book updated successfully. |  -  |
+| **400** | Bad Request — the request contains invalid, malformed, or missing fields. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## apiBooksPost
+
+> CreateBookResponse apiBooksPost(createBookRequest)
+
+Create a book
+
+Adds a new book to the authenticated user\&#39;s collection.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  BookApi,
+} from '';
+import type { ApiBooksPostRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new BookApi(config);
+
+  const body = {
+    // CreateBookRequest | Data for the book to create.
+    createBookRequest: {"title":"Der Hobbit","author":"J.R.R. Tolkien","isbn":"978-3-608-93271-8","description":null,"genreId":7,"cover":"https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg"},
+  } satisfies ApiBooksPostRequest;
+
+  try {
+    const data = await api.apiBooksPost(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createBookRequest** | [CreateBookRequest](CreateBookRequest.md) | Data for the book to create. | |
 
 ### Return type
 
@@ -385,18 +506,20 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
-- **Content-Type**: `application/json`, `text/json`, `application/*+json`
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | Book created successfully. |  -  |
+| **400** | Bad Request — the request contains invalid, malformed, or missing fields. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

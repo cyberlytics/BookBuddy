@@ -1,6 +1,7 @@
 
 # UpdateBookRequest
 
+Request payload for updating an existing book.
 
 ## Properties
 
@@ -10,6 +11,9 @@ Name | Type
 `author` | string
 `isbn` | string
 `description` | string
+`genreId` | number
+`cover` | string
+`isMarked` | boolean
 
 ## Example
 
@@ -22,6 +26,9 @@ const example = {
   "author": null,
   "isbn": null,
   "description": null,
+  "genreId": null,
+  "cover": null,
+  "isMarked": null,
 } satisfies UpdateBookRequest
 
 console.log(example)

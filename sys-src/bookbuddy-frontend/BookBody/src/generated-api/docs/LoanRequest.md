@@ -1,12 +1,13 @@
 
 # LoanRequest
 
+Request payload for loaning a book to a user.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`userId` | [LibraryBookResponseLoanedToId](LibraryBookResponseLoanedToId.md)
+`userId` | number
 
 ## Example
 

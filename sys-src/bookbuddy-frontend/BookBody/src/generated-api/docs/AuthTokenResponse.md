@@ -1,20 +1,23 @@
 
-# LibraryBookResponseLoanedToId
+# AuthTokenResponse
 
+Response returned after a successful authentication request.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`token` | string
 
 ## Example
 
 ```typescript
-import type { LibraryBookResponseLoanedToId } from ''
+import type { AuthTokenResponse } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-} satisfies LibraryBookResponseLoanedToId
+  "token": null,
+} satisfies AuthTokenResponse
 
 console.log(example)
 
@@ -23,7 +26,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as LibraryBookResponseLoanedToId
+const exampleParsed = JSON.parse(exampleJSON) as AuthTokenResponse
 console.log(exampleParsed)
 ```
 

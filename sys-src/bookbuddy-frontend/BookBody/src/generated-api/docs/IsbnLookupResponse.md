@@ -1,6 +1,7 @@
 
 # IsbnLookupResponse
 
+Book metadata returned from an ISBN lookup.
 
 ## Properties
 
@@ -9,6 +10,7 @@ Name | Type
 `title` | string
 `author` | string
 `isbn` | string
+`description` | string
 `cover` | string
 
 ## Example
@@ -21,6 +23,7 @@ const example = {
   "title": null,
   "author": null,
   "isbn": null,
+  "description": null,
   "cover": null,
 } satisfies IsbnLookupResponse
 

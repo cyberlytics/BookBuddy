@@ -1,6 +1,7 @@
 
-# CreateUserRequest
+# LoginRequest
 
+Request payload for authenticating a user.
 
 ## Properties
 
@@ -12,13 +13,13 @@ Name | Type
 ## Example
 
 ```typescript
-import type { CreateUserRequest } from ''
+import type { LoginRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
   "username": null,
   "password": null,
-} satisfies CreateUserRequest
+} satisfies LoginRequest
 
 console.log(example)
 
@@ -27,7 +28,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as CreateUserRequest
+const exampleParsed = JSON.parse(exampleJSON) as LoginRequest
 console.log(exampleParsed)
 ```
 

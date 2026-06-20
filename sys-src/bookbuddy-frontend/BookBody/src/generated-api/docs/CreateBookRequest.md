@@ -1,16 +1,19 @@
 
 # CreateBookRequest
 
+Request payload for creating a new book.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`ownerId` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
 `title` | string
 `author` | string
 `isbn` | string
 `description` | string
+`genreId` | number
+`cover` | string
+`isMarked` | boolean
 
 ## Example
 
@@ -19,11 +22,13 @@ import type { CreateBookRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "ownerId": null,
   "title": null,
   "author": null,
   "isbn": null,
   "description": null,
+  "genreId": null,
+  "cover": null,
+  "isMarked": null,
 } satisfies CreateBookRequest
 
 console.log(example)

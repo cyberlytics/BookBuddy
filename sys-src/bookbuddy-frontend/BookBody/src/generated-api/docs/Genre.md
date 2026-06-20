@@ -1,22 +1,25 @@
 
-# UpdateUserRequest
+# Genre
 
+A category used to classify books.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`password` | string
+`genreId` | number
+`name` | string
 
 ## Example
 
 ```typescript
-import type { UpdateUserRequest } from ''
+import type { Genre } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "password": null,
-} satisfies UpdateUserRequest
+  "genreId": null,
+  "name": null,
+} satisfies Genre
 
 console.log(example)
 
@@ -25,7 +28,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as UpdateUserRequest
+const exampleParsed = JSON.parse(exampleJSON) as Genre
 console.log(exampleParsed)
 ```
 

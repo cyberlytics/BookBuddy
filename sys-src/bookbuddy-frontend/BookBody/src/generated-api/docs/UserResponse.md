@@ -1,13 +1,15 @@
 
 # UserResponse
 
+Public profile information for a user.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`userId` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
+`userId` | number
 `username` | string
+`displayName` | string
 
 ## Example
 
@@ -18,6 +20,7 @@ import type { UserResponse } from ''
 const example = {
   "userId": null,
   "username": null,
+  "displayName": null,
 } satisfies UserResponse
 
 console.log(example)

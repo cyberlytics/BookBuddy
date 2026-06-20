@@ -13,7 +13,9 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "mock": "prism mock openapi.yaml -p 5186 -h 0.0.0.0",
+    "generate-api": "openapi-generator-cli generate -i openapi.yaml -g typescript-fetch -o src/generated-api"
   },
   "dependencies": {
     "pinia": "^3.0.4",
@@ -21,6 +23,8 @@
     "vue-router": "^5.0.4"
   },
   "devDependencies": {
+    "@openapitools/openapi-generator-cli": "^2.38.0",
+    "@stoplight/prism-cli": "^5.15.11",
     "@tsconfig/node24": "^24.0.4",
     "@types/jsdom": "^28.0.1",
     "@types/node": "^24.12.2",

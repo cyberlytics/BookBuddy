@@ -1,12 +1,13 @@
 
 # CreateBookResponse
 
+Response returned after successfully creating a book.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`bookId` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
+`bookId` | number
 
 ## Example
 

@@ -1,18 +1,22 @@
 
 # Book
 
+A book owned by a user, optionally loaned to another user.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`bookID` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
-`ownerID` | [BooksIdGetIdParameter](BooksIdGetIdParameter.md)
+`bookId` | number
+`ownerId` | number
 `title` | string
 `author` | string
 `isbn` | string
 `description` | string
-`createdAt` | Date
+`genreId` | number
+`cover` | string
+`loanTo` | [UserResponse](UserResponse.md)
+`isMarked` | boolean
 
 ## Example
 
@@ -21,13 +25,16 @@ import type { Book } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "bookID": null,
-  "ownerID": null,
+  "bookId": null,
+  "ownerId": null,
   "title": null,
   "author": null,
   "isbn": null,
   "description": null,
-  "createdAt": null,
+  "genreId": null,
+  "cover": null,
+  "loanTo": null,
+  "isMarked": null,
 } satisfies Book
 
 console.log(example)

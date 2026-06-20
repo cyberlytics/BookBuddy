@@ -1,18 +1,20 @@
 # IsbnApi
 
-All URIs are relative to *http://localhost:5000*
+All URIs are relative to *http://localhost:5186*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**isbnIsbnGet**](IsbnApi.md#isbnisbnget) | **GET** /isbn/{isbn} |  |
+| [**apiIsbnIsbnGet**](IsbnApi.md#apiisbnisbnget) | **GET** /api/isbn/{isbn} | Look up a book by ISBN |
 
 
 
-## isbnIsbnGet
+## apiIsbnIsbnGet
 
-> IsbnLookupResponse isbnIsbnGet(isbn)
+> IsbnLookupResponse apiIsbnIsbnGet(isbn)
 
+Look up a book by ISBN
 
+Retrieves book metadata from an ISBN lookup service.
 
 ### Example
 
@@ -21,19 +23,23 @@ import {
   Configuration,
   IsbnApi,
 } from '';
-import type { IsbnIsbnGetRequest } from '';
+import type { ApiIsbnIsbnGetRequest } from '';
 
 async function example() {
   console.log("🚀 Testing  SDK...");
-  const api = new IsbnApi();
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new IsbnApi(config);
 
   const body = {
-    // string
+    // string | The ISBN of the book to look up.
     isbn: isbn_example,
-  } satisfies IsbnIsbnGetRequest;
+  } satisfies ApiIsbnIsbnGetRequest;
 
   try {
-    const data = await api.isbnIsbnGet(body);
+    const data = await api.apiIsbnIsbnGet(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -49,7 +55,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **isbn** | `string` |  | [Defaults to `undefined`] |
+| **isbn** | `string` | The ISBN of the book to look up. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -57,18 +63,20 @@ example().catch(console.error);
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `text/plain`, `application/json`, `text/json`
+- **Accept**: `application/json`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **200** | Book metadata found for the given ISBN. |  -  |
+| **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
+| **404** | Not Found — the requested resource does not exist. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
