@@ -1,44 +1,40 @@
 import { defineStore } from 'pinia'
-import type { Genre, User } from '@/types'
+import type { User } from '@/types'
 import { computed, ref } from 'vue'
-import {
-  type FriendResponse as UserGenereated,
-  FriendsApi,
-} from '@/generated-api'
+import { fetchFriends, fetchMe } from '@/services/api'
 
-export const useUserStore = defineStore('user', ()=> {
+export const useUserStore = defineStore('user', () => {
   const currentUser = ref<User>()
   const friends = ref<User[]>([])
-  const users = computed<User[]>((): User[] => {
-    return currentUser.value && friends.value ? [...friends.value, currentUser.value] : []
-  })
+  const users = computed<User[]>(() =>
+    currentUser.value ? [...friends.value, currentUser.value] : [],
+  )
+
+  const loaded = ref(false)
+  let inFlight: Promise<void> | null = null
 
   async function reloadUsers() {
-    const api = new FriendsApi()
-    //TODO: vorher currentUser laden!
-    currentUser.value = { id: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' }
-
     try {
-      //TODO: Friends laden wenn Testdaten durch Api
-      //const sourceFriends = await api.usersUseridFriendsGet({ userid: currentUser.value!.id })
-      //TODO: Prüfen ob richtig gemappt wird
-      //friends.value = sourceFriends as unknown as User[]
-      friends.value = usertests
-      console.log(users.value)
+      const [me, friendList] = await Promise.all([fetchMe(), fetchFriends()])
+      currentUser.value = me
+      friends.value = friendList
+      loaded.value = true
     } catch (error) {
       console.error(error)
     }
   }
-  async function loadUsers() {
-    if (friends.value.length < 1 || !currentUser.value) {
-      await reloadUsers()
+
+  function loadUsers() {
+    if (loaded.value) return Promise.resolve()
+
+    if (!inFlight) {
+      inFlight = reloadUsers().finally(() => {
+        inFlight = null
+      })
     }
+
+    return inFlight
   }
+
   return { currentUser, friends, users, loadUsers, reloadUsers }
 })
-
-const usertests = [
-{ id: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
- { id: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
- { id: 4, username: 'tom_fsdf', displayName: 'Tom' },
-]
