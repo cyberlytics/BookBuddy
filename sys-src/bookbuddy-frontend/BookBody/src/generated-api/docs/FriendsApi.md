@@ -153,7 +153,7 @@ example().catch(console.error);
 
 Add a friend
 
-Adds another user to the authenticated user\&#39;s friend list.
+Adds another user to the authenticated user\&#39;s friend list by username.
 
 ### Example
 
@@ -173,8 +173,8 @@ async function example() {
   const api = new FriendsApi(config);
 
   const body = {
-    // AddFriendRequest | The user to add as a friend.
-    addFriendRequest: {"userId":2},
+    // AddFriendRequest | The username of the user to add as a friend.
+    addFriendRequest: {"username":"tim_fdsfsdf"},
   } satisfies ApiFriendsPostRequest;
 
   try {
@@ -194,7 +194,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **addFriendRequest** | [AddFriendRequest](AddFriendRequest.md) | The user to add as a friend. | |
+| **addFriendRequest** | [AddFriendRequest](AddFriendRequest.md) | The username of the user to add as a friend. | |
 
 ### Return type
 

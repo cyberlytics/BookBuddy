@@ -14,24 +14,24 @@
 
 import { mapValues } from '../runtime';
 /**
- * Request payload for adding a user as a friend.
+ * Request payload for adding a user as a friend by username.
  * @export
  * @interface AddFriendRequest
  */
 export interface AddFriendRequest {
     /**
-     * ID of the user to add as a friend.
-     * @type {number}
+     * Username of the user to add as a friend.
+     * @type {string}
      * @memberof AddFriendRequest
      */
-    userId: number;
+    username: string;
 }
 
 /**
  * Check if a given object implements the AddFriendRequest interface.
  */
 export function instanceOfAddFriendRequest(value: object): value is AddFriendRequest {
-    if (!('userId' in value) || value['userId'] === undefined) return false;
+    if (!('username' in value) || value['username'] === undefined) return false;
     return true;
 }
 
@@ -45,7 +45,7 @@ export function AddFriendRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'userId': json['userId'],
+        'username': json['username'],
     };
 }
 
@@ -60,7 +60,7 @@ export function AddFriendRequestToJSONTyped(value?: AddFriendRequest | null, ign
 
     return {
         
-        'userId': value['userId'],
+        'username': value['username'],
     };
 }
 

@@ -1,13 +1,13 @@
 
 # AddFriendRequest
 
-Request payload for adding a user as a friend.
+Request payload for adding a user as a friend by username.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`userId` | number
+`username` | string
 
 ## Example
 
@@ -16,7 +16,7 @@ import type { AddFriendRequest } from ''
 
 // TODO: Update the object below with actual values
 const example = {
-  "userId": null,
+  "username": null,
 } satisfies AddFriendRequest
 
 console.log(example)

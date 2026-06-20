@@ -176,7 +176,7 @@ export class FriendsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adds another user to the authenticated user\'s friend list.
+     * Adds another user to the authenticated user\'s friend list by username.
      * Add a friend
      */
     async apiFriendsPostRaw(requestParameters: ApiFriendsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -187,7 +187,7 @@ export class FriendsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Adds another user to the authenticated user\'s friend list.
+     * Adds another user to the authenticated user\'s friend list by username.
      * Add a friend
      */
     async apiFriendsPost(requestParameters: ApiFriendsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {

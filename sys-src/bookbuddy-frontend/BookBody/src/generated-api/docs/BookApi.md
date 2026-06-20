@@ -517,7 +517,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Book created successfully. |  -  |
+| **201** | Book created successfully. |  -  |
 | **400** | Bad Request — the request contains invalid, malformed, or missing fields. |  -  |
 | **401** | Unauthorized — authentication is required or the bearer token is missing, expired, or invalid. |  -  |
 
