@@ -61,6 +61,8 @@ npm run generate-api
 
 ### Start the Mock API
 
+Copy `.env.example` as `.env`, and make sure the `VITE_API_BASE` matches the port of the mock API in `package.json` under `mock`. Then execute:
+
 ```sh
 npm run mock
 ```
