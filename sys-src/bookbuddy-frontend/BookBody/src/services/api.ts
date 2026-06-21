@@ -25,9 +25,9 @@ const toUser = (u: UserResponse): User => ({
   displayName: u.displayName ?? null,
 })
 
-const toBook = (b: ApiBook, usersById: Map<number, User>): Book => ({
+const toBook = (b: ApiBook): Book => ({
   id: b.bookId,
-  owner: usersById.get(b.ownerId) ?? { id: b.ownerId, username: '', displayName: null },
+  owner: toUser(b.owner),
   title: b.title,
   author: b.author,
   isbn: b.isbn ?? null,
@@ -46,5 +46,5 @@ export const fetchFriends = (): Promise<User[]> =>
 export const fetchGenres = (): Promise<Genre[]> =>
   genreApi.apiGenresGet().then((genres) => genres.map((g) => ({ id: g.genreId, name: g.name })))
 
-export const fetchBooks = (usersById: Map<number, User>): Promise<Book[]> =>
-  bookApi.apiBooksGet().then((books) => books.map((b) => toBook(b, usersById)))
+export const fetchBooks = (): Promise<Book[]> =>
+  bookApi.apiBooksGet().then((books) => books.map(toBook))

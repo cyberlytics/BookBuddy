@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import type { Genre, Book, GroupedBooks, User } from '@/types'
+import type { Genre, Book, GroupedBooks } from '@/types'
 import { fetchBooks, fetchGenres } from '@/services/api'
-import { useUserStore } from '@/stores/user'
 
 // Fallback genre for books without a valid genre
 const UNCATEGORIZED: Genre = { id: 0, name: 'Sonstige' }
@@ -41,14 +40,8 @@ export const useBookStore = defineStore('book', () => {
   })))
 
   async function reloadBooks() {
-    const userStore = useUserStore()
-
     try {
-      // Resolved owners against the known users (current user + friends)
-      await userStore.loadUsers()
-      const usersById = new Map<number, User>(userStore.users.map((user) => [user.id, user]))
-
-      const [genreList, bookList] = await Promise.all([fetchGenres(), fetchBooks(usersById)])
+      const [genreList, bookList] = await Promise.all([fetchGenres(), fetchBooks()])
       genres.value = genreList
       books.value = bookList
       loaded.value = true

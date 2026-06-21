@@ -161,7 +161,7 @@ paths:
               example:
                 - {
                     bookId: 1,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: "Harry Potter and the Philosopher's Stone",
                     author: 'J.K. Rowling',
                     isbn: '978-0-439-70818-0',
@@ -173,7 +173,7 @@ paths:
                   }
                 - {
                     bookId: 2,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'The Girl with the Dragon Tattoo',
                     author: 'Stieg Larsson',
                     isbn: '978-1-84724-545-8',
@@ -185,7 +185,7 @@ paths:
                   }
                 - {
                     bookId: 3,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: "The Hitchhiker's Guide to the Galaxy",
                     author: 'Douglas Adams',
                     isbn: '978-0-345-39180-3',
@@ -197,7 +197,7 @@ paths:
                   }
                 - {
                     bookId: 4,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Gone Girl',
                     author: 'Gillian Flynn',
                     isbn: '978-0-307-58836-4',
@@ -209,7 +209,7 @@ paths:
                   }
                 - {
                     bookId: 5,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'The Name of the Wind',
                     author: 'Patrick Rothfuss',
                     isbn: '978-0-7564-0474-1',
@@ -221,7 +221,7 @@ paths:
                   }
                 - {
                     bookId: 6,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'The Hunger Games',
                     author: 'Suzanne Collins',
                     isbn: '978-0-439-02348-1',
@@ -233,7 +233,7 @@ paths:
                   }
                 - {
                     bookId: 7,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Sapiens',
                     author: 'Yuval Noah Harari',
                     isbn: '978-0-06-231609-7',
@@ -245,7 +245,7 @@ paths:
                   }
                 - {
                     bookId: 8,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Atomic Habits',
                     author: 'James Clear',
                     isbn: '978-0-7352-1129-2',
@@ -257,7 +257,7 @@ paths:
                   }
                 - {
                     bookId: 9,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Thinking, Fast and Slow',
                     author: 'Daniel Kahneman',
                     isbn: '978-0-374-53355-7',
@@ -269,7 +269,7 @@ paths:
                   }
                 - {
                     bookId: 10,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'Becoming',
                     author: 'Michelle Obama',
                     isbn: '978-1-5247-6313-8',
@@ -281,7 +281,7 @@ paths:
                   }
                 - {
                     bookId: 11,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Educated',
                     author: 'Tara Westover',
                     isbn: '978-0-399-59050-4',
@@ -293,7 +293,7 @@ paths:
                   }
                 - {
                     bookId: 12,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'The Body Keeps the Score',
                     author: 'Bessel van der Kolk',
                     isbn: '978-0-14-312774-1',
@@ -305,7 +305,7 @@ paths:
                   }
                 - {
                     bookId: 13,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Clean Code',
                     author: 'Robert C. Martin',
                     isbn: '978-0-13-235088-4',
@@ -317,7 +317,7 @@ paths:
                   }
                 - {
                     bookId: 14,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'The Pragmatic Programmer',
                     author: 'Andrew Hunt',
                     isbn: '978-0-13-595705-9',
@@ -329,7 +329,7 @@ paths:
                   }
                 - {
                     bookId: 15,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Deep Work',
                     author: 'Cal Newport',
                     isbn: '978-1-4555-8669-1',
@@ -341,7 +341,7 @@ paths:
                   }
                 - {
                     bookId: 16,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Make It Stick',
                     author: 'Peter C. Brown',
                     isbn: '978-0-674-72901-8',
@@ -353,7 +353,7 @@ paths:
                   }
                 - {
                     bookId: 17,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'A Mind for Numbers',
                     author: 'Barbara Oakley',
                     isbn: '978-0-399-16524-5',
@@ -365,7 +365,7 @@ paths:
                   }
                 - {
                     bookId: 18,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'The Little Prince',
                     author: 'Antoine de Saint-Exupéry',
                     isbn: '978-0-15-601219-5',
@@ -377,7 +377,7 @@ paths:
                   }
                 - {
                     bookId: 19,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: "Charlotte's Web",
                     author: 'E.B. White',
                     isbn: '978-0-06-112495-2',
@@ -389,7 +389,7 @@ paths:
                   }
                 - {
                     bookId: 20,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Matilda',
                     author: 'Roald Dahl',
                     isbn: '978-0-14-241037-0',
@@ -401,7 +401,7 @@ paths:
                   }
                 - {
                     bookId: 21,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'Where the Wild Things Are',
                     author: 'Maurice Sendak',
                     isbn: '978-0-06-443178-1',
@@ -413,7 +413,7 @@ paths:
                   }
                 - {
                     bookId: 22,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Persepolis',
                     author: 'Marjane Satrapi',
                     isbn: '978-0-375-42230-0',
@@ -425,7 +425,7 @@ paths:
                   }
                 - {
                     bookId: 23,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Maus',
                     author: 'Art Spiegelman',
                     isbn: '978-0-679-74840-3',
@@ -437,7 +437,7 @@ paths:
                   }
                 - {
                     bookId: 24,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'Watchmen',
                     author: 'Alan Moore',
                     isbn: '978-0-930289-23-2',
@@ -449,7 +449,7 @@ paths:
                   }
                 - {
                     bookId: 25,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'One Piece, Vol. 1',
                     author: 'Eiichiro Oda',
                     isbn: '978-1-56931-901-7',
@@ -461,7 +461,7 @@ paths:
                   }
                 - {
                     bookId: 26,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Salt, Fat, Acid, Heat',
                     author: 'Samin Nosrat',
                     isbn: '978-1-4767-5383-6',
@@ -473,7 +473,7 @@ paths:
                   }
                 - {
                     bookId: 27,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'The Joy of Cooking',
                     author: 'Irma S. Rombauer',
                     isbn: '978-0-7432-4626-2',
@@ -485,7 +485,7 @@ paths:
                   }
                 - {
                     bookId: 28,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Ikigai',
                     author: 'Héctor García',
                     isbn: '978-0-14-313072-7',
@@ -497,7 +497,7 @@ paths:
                   }
                 - {
                     bookId: 29,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'The Life-Changing Magic of Tidying Up',
                     author: 'Marie Kondo',
                     isbn: '978-1-60774-730-7',
@@ -509,7 +509,7 @@ paths:
                   }
                 - {
                     bookId: 30,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'Into the Wild',
                     author: 'Jon Krakauer',
                     isbn: '978-0-385-48680-4',
@@ -521,7 +521,7 @@ paths:
                   }
                 - {
                     bookId: 31,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'A Year in Provence',
                     author: 'Peter Mayle',
                     isbn: '978-0-679-73114-6',
@@ -533,7 +533,7 @@ paths:
                   }
                 - {
                     bookId: 32,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: 'Eat Pray Love',
                     author: 'Elizabeth Gilbert',
                     isbn: '978-0-14-303841-2',
@@ -545,7 +545,7 @@ paths:
                   }
                 - {
                     bookId: 33,
-                    ownerId: 2,
+                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
                     title: 'The Art of War',
                     author: 'Sun Tzu',
                     isbn: '978-1-59986-977-3',
@@ -557,7 +557,7 @@ paths:
                   }
                 - {
                     bookId: 34,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Meditations',
                     author: 'Marcus Aurelius',
                     isbn: '978-0-14-044933-4',
@@ -569,7 +569,7 @@ paths:
                   }
                 - {
                     bookId: 35,
-                    ownerId: 1,
+                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     title: "Man's Search for Meaning",
                     author: 'Viktor Frankl',
                     isbn: '978-0-8070-1427-1',
@@ -581,7 +581,7 @@ paths:
                   }
                 - {
                     bookId: 36,
-                    ownerId: 3,
+                    owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Sapiens',
                     author: 'Yuval Noah Harari',
                     isbn: '978-0-06-231609-7',
@@ -644,7 +644,7 @@ paths:
                 $ref: '#/components/schemas/Book'
               example:
                 bookId: 1
-                ownerId: 1
+                owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' }
                 title: Harry Potter and the Philosopher's Stone
                 author: J.K. Rowling
                 isbn: '978-0-439-70818-0'
@@ -999,7 +999,7 @@ components:
       description: A book owned by a user, optionally loaned to another user.
       required:
         - bookId
-        - ownerId
+        - owner
         - title
         - author
         - isMarked
@@ -1008,10 +1008,9 @@ components:
           type: integer
           format: int32
           description: Unique ID of the book.
-        ownerId:
-          type: integer
-          format: int32
-          description: ID of the user who owns the book.
+        owner:
+          description: The user who owns the book.
+          $ref: '#/components/schemas/UserResponse'
         title:
           type: string
           description: Title of the book.
