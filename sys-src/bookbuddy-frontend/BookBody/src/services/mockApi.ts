@@ -7,9 +7,9 @@ export interface Book {
   id?: number
   isbn: string | undefined
   title: string
-  owner: User
-  borrower:  User | undefined
-  favorite: boolean
+  owner?: User
+  borrower?:  User | undefined
+  favorite?: boolean
 }
 // Mock data
 const currentUser: User = {
@@ -76,7 +76,7 @@ export async function getBooksApi(): Promise<Book[]> {
 /**
  * Update a book
  */
-export async function updateBookApi(title:string, isbn:string): Promise<{ success: boolean; book: Book, message:string }> {
+export async function updateBookApi(bookid: number, title:string, isbn:string): Promise<{ success: boolean; book: Book, message:string }> {
   await delay(300)
   const book: Book = {
     title: title,
@@ -85,7 +85,7 @@ export async function updateBookApi(title:string, isbn:string): Promise<{ succes
     favorite: true,
     owner: {name: "bla", displayname: "bla"},
   }
-  return {success:true, book: book, message: "Buch hinzugefügt"}
+  return {success:true, book: book, message: "Buch geändert"}
 }
 
 /**
@@ -105,31 +105,46 @@ export async function getBookApi(id:number): Promise<Book> {
 /**
  * create a new book
  */
-export async function createBookApi(book: Book): Promise<{ bookId: number}> {
+export async function createBookApi(
+  title: string,
+  isbn: string,
+): Promise<{ success: boolean; book: Book; message: string }> {
   await delay(300) // Simulate network delay
-  return {bookId:1}
- }
+  const book: Book = {
+    title: title,
+    isbn: isbn,
+    borrower: undefined,
+    favorite: true,
+    owner: { name: 'bla', displayname: 'bla' },
+  }
+  return { success: true, book: book, message: 'Buch hinzugefügt' }
+}
 
 /**
  * delete a book
  */
-export async function deleteBookApi(bookId: number): Promise<{ success: boolean}> {
+export async function deleteBookApi(bookId: number): Promise<{ success: boolean; message: string }> {
   await delay(300)
-  return {success: true}
+  return { success: true, message: 'Buch gelöscht' }
 }
 
 /**
  * loand a book
  */
-export async function loadBookApi(bookId: number, userId: number): Promise<{ success: boolean }> {
+export async function loanBookApi(bookId: number, username: string): Promise<{ success: boolean; message: string }> {
   await delay(300)
-  return { success: true }
+  return { success: true, message: "Buch ausgeliehen" }
 }
 
 /**
  * return a loaned book
  */
 export async  function returnBookApi(bookId: number): Promise<{ success: boolean }> {
+  await delay(300)
+  return { success: true }
+}
+
+export async function markeBookApi(bookId: number): Promise<{ success: boolean }> {
   await delay(300)
   return { success: true }
 }

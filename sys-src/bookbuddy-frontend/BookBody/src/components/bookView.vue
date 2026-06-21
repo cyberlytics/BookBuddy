@@ -3,22 +3,24 @@ import { coverUrl } from '@/data/books.ts'
 import BookHeader from '@/components/bookHeader.vue'
 import BookActions from '@/components/bookActions.vue'
 import BookDetails from '@/components/bookDetails.vue'
-import { type Book } from '@/services/mockApi.ts'
+import { type Book, type User } from '@/services/mockApi.ts'
 
 defineProps<{
-  book?: Book
+  book: Book
+  currentUser?: User
 }>()
 </script>
 
 <template>
-  <book-header :book="book" :owner="true"></book-header>
+  <div v-if="currentUser && book">
+    <book-header :book="book" :currentUser="currentUser"></book-header>
+      <img v-if="book.isbn" :src="coverUrl(book.isbn)" :alt="book.title" loading="lazy" />
 
-  <img v-if="book && book.isbn" :src="coverUrl(book.isbn)" :alt="book.title" loading="lazy" />
-  <div v-else class="book-no-cover" />
+      <BookDetails v-if="book && book.isbn" :isbn="book.isbn"></BookDetails>
 
-  <BookDetails v-if="book && book.isbn" :isbn="book.isbn"></BookDetails>
-
-  <BookActions v-if="book"></BookActions>
+      <BookActions v-if="book" :book="book" :currentUser="currentUser"></BookActions>
+  </div>
+  <div v-else>Daten laden ...</div>
 </template>
 
 <style scoped></style>
