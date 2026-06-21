@@ -1,6 +1,7 @@
+/*
 import { computed, ref } from 'vue'
 import type { Book, Genre, GroupedBooks } from '@/types'
-import { books as seedBooks, genres } from '@/data/books'
+import { books as seedBooks, genres } from '@/junk/books.ts'
 
 // Fallback genre for books without a valid genre
 const UNCATEGORIZED: Genre = { id: 0, name: 'Sonstige' }
@@ -57,3 +58,4 @@ export function useBooks() {
     toggleBookmark,
   }
 }
+*/

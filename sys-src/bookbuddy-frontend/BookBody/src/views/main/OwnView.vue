@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import BookSection from '@/components/BookSection.vue'
-import { useBooks } from '@/composables/useBooks'
 import { useFilteredGenres } from '@/composables/useBookFilters'
-import { currentUser } from '@/composables/useCurrentUser'
+import { watchEffect } from 'vue'
+import { useUserStore } from '@/stores/user.ts'
+import { useBookStore } from '@/stores/books.ts'
+import { storeToRefs } from 'pinia'
 
-const { genresWithBooks } = useBooks()
+const userStore = useUserStore()
+const bookStore = useBookStore()
+const { users, currentUser } = storeToRefs(userStore)
+const { genresWithBooks } = storeToRefs(bookStore)
+
 const { visibleGenres, hasVisibleBooks } = useFilteredGenres(
   genresWithBooks,
-  (book) => book.owner.id === currentUser.value.id,
+  users,
+  (book) => book.owner.id === currentUser.value?.id,
 )
 </script>
 

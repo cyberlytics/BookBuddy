@@ -8,5 +8,6 @@ public class Book
     public string? Author { get; set; }
     public string? ISBN { get; set; }
     public string? Description { get; set; }
+    public int GenreId { get; set; }
     public DateTime CreatedAt { get; set; }
 }

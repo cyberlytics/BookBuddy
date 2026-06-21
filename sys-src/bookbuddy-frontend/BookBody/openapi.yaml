@@ -1,0 +1,1212 @@
+openapi: 3.1.1
+
+info:
+  title: BookBuddy.Api | v1
+  version: 1.1.0
+  description: API for managing users, books, loans, friends, genres, and ISBN lookups in the BookBuddy application.
+
+servers:
+  - url: http://localhost:5186/
+    description: Local development server
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/auth/register:
+    post:
+      tags:
+        - Auth
+      summary: Register a new user
+      description: Creates a new user account and returns a bearer token for immediate authenticated use.
+      security: []
+      requestBody:
+        required: true
+        description: Registration data for the new user.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              username: alice
+              password: secret123
+              displayName: Alice
+      responses:
+        '201':
+          description: User account created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+              example:
+                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Log in
+      description: Authenticates a user and returns a bearer token to be sent in the Authorization header.
+      security: []
+      requestBody:
+        required: true
+        description: User credentials.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              username: alice
+              password: secret123
+      responses:
+        '200':
+          description: Login successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+              example:
+                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/auth/logout:
+    post:
+      tags:
+        - Auth
+      summary: Log out
+      description: Logs out the current user. Clients should discard the bearer token after a successful logout.
+      responses:
+        '204':
+          description: Logout successful.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/me:
+    get:
+      tags:
+        - Me
+      summary: Get current user
+      description: Returns the currently authenticated user's profile.
+      responses:
+        '200':
+          description: Current user profile returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+              example:
+                userId: 1
+                username: lea_sdfsdfsdf
+                displayName: Lea
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    patch:
+      tags:
+        - Me
+      summary: Update current user
+      description: Updates the authenticated user's password and/or display name.
+      requestBody:
+        required: true
+        description: Fields to update for the current user.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMeRequest'
+            example:
+              password: newSecret123
+              displayName: Alice Smith
+      responses:
+        '200':
+          description: User profile updated successfully.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    delete:
+      tags:
+        - Me
+      summary: Delete current user
+      description: Deletes the authenticated user's account.
+      responses:
+        '204':
+          description: User account deleted successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/books:
+    get:
+      tags:
+        - Book
+      summary: List books
+      description: Returns all books visible to the authenticated user.
+      responses:
+        '200':
+          description: A list of books.
+          content:
+            application/json:
+              schema:
+                type: array
+                description: Collection of books.
+                items:
+                  $ref: '#/components/schemas/Book'
+              example:
+                - {
+                    bookId: 1,
+                    ownerId: 1,
+                    title: "Harry Potter and the Philosopher's Stone",
+                    author: 'J.K. Rowling',
+                    isbn: '978-0-439-70818-0',
+                    description: null,
+                    genreId: 7,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780439708180-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 2,
+                    ownerId: 2,
+                    title: 'The Girl with the Dragon Tattoo',
+                    author: 'Stieg Larsson',
+                    isbn: '978-1-84724-545-8',
+                    description: null,
+                    genreId: 7,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781847245458-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 3,
+                    ownerId: 3,
+                    title: "The Hitchhiker's Guide to the Galaxy",
+                    author: 'Douglas Adams',
+                    isbn: '978-0-345-39180-3',
+                    description: null,
+                    genreId: 7,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780345391803-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 4,
+                    ownerId: 2,
+                    title: 'Gone Girl',
+                    author: 'Gillian Flynn',
+                    isbn: '978-0-307-58836-4',
+                    description: null,
+                    genreId: 7,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780307588364-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 5,
+                    ownerId: 1,
+                    title: 'The Name of the Wind',
+                    author: 'Patrick Rothfuss',
+                    isbn: '978-0-7564-0474-1',
+                    description: null,
+                    genreId: 7,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 6,
+                    ownerId: 3,
+                    title: 'The Hunger Games',
+                    author: 'Suzanne Collins',
+                    isbn: '978-0-439-02348-1',
+                    description: null,
+                    genreId: 7,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780439023481-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 7,
+                    ownerId: 2,
+                    title: 'Sapiens',
+                    author: 'Yuval Noah Harari',
+                    isbn: '978-0-06-231609-7',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg',
+                    loanTo: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
+                    isMarked: true,
+                  }
+                - {
+                    bookId: 8,
+                    ownerId: 3,
+                    title: 'Atomic Habits',
+                    author: 'James Clear',
+                    isbn: '978-0-7352-1129-2',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 9,
+                    ownerId: 3,
+                    title: 'Thinking, Fast and Slow',
+                    author: 'Daniel Kahneman',
+                    isbn: '978-0-374-53355-7',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg',
+                    loanTo: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 10,
+                    ownerId: 1,
+                    title: 'Becoming',
+                    author: 'Michelle Obama',
+                    isbn: '978-1-5247-6313-8',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781524763138-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 11,
+                    ownerId: 3,
+                    title: 'Educated',
+                    author: 'Tara Westover',
+                    isbn: '978-0-399-59050-4',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 12,
+                    ownerId: 2,
+                    title: 'The Body Keeps the Score',
+                    author: 'Bessel van der Kolk',
+                    isbn: '978-0-14-312774-1',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780143127741-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 13,
+                    ownerId: 2,
+                    title: 'Clean Code',
+                    author: 'Robert C. Martin',
+                    isbn: '978-0-13-235088-4',
+                    description: null,
+                    genreId: 5,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg',
+                    loanTo: null,
+                    isMarked: true,
+                  }
+                - {
+                    bookId: 14,
+                    ownerId: 1,
+                    title: 'The Pragmatic Programmer',
+                    author: 'Andrew Hunt',
+                    isbn: '978-0-13-595705-9',
+                    description: null,
+                    genreId: 5,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 15,
+                    ownerId: 3,
+                    title: 'Deep Work',
+                    author: 'Cal Newport',
+                    isbn: '978-1-4555-8669-1',
+                    description: null,
+                    genreId: 5,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 16,
+                    ownerId: 2,
+                    title: 'Make It Stick',
+                    author: 'Peter C. Brown',
+                    isbn: '978-0-674-72901-8',
+                    description: null,
+                    genreId: 5,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780674729018-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 17,
+                    ownerId: 1,
+                    title: 'A Mind for Numbers',
+                    author: 'Barbara Oakley',
+                    isbn: '978-0-399-16524-5',
+                    description: null,
+                    genreId: 5,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780399165245-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 18,
+                    ownerId: 1,
+                    title: 'The Little Prince',
+                    author: 'Antoine de Saint-Exupéry',
+                    isbn: '978-0-15-601219-5',
+                    description: null,
+                    genreId: 4,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 19,
+                    ownerId: 3,
+                    title: "Charlotte's Web",
+                    author: 'E.B. White',
+                    isbn: '978-0-06-112495-2',
+                    description: null,
+                    genreId: 4,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780061124952-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 20,
+                    ownerId: 2,
+                    title: 'Matilda',
+                    author: 'Roald Dahl',
+                    isbn: '978-0-14-241037-0',
+                    description: null,
+                    genreId: 4,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780142410370-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 21,
+                    ownerId: 1,
+                    title: 'Where the Wild Things Are',
+                    author: 'Maurice Sendak',
+                    isbn: '978-0-06-443178-1',
+                    description: null,
+                    genreId: 4,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780064431781-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 22,
+                    ownerId: 3,
+                    title: 'Persepolis',
+                    author: 'Marjane Satrapi',
+                    isbn: '978-0-375-42230-0',
+                    description: null,
+                    genreId: 3,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780375422300-L.jpg',
+                    loanTo: null,
+                    isMarked: true,
+                  }
+                - {
+                    bookId: 23,
+                    ownerId: 2,
+                    title: 'Maus',
+                    author: 'Art Spiegelman',
+                    isbn: '978-0-679-74840-3',
+                    description: null,
+                    genreId: 3,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780679748403-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 24,
+                    ownerId: 1,
+                    title: 'Watchmen',
+                    author: 'Alan Moore',
+                    isbn: '978-0-930289-23-2',
+                    description: null,
+                    genreId: 3,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780930289232-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 25,
+                    ownerId: 3,
+                    title: 'One Piece, Vol. 1',
+                    author: 'Eiichiro Oda',
+                    isbn: '978-1-56931-901-7',
+                    description: null,
+                    genreId: 3,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781569319017-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 26,
+                    ownerId: 3,
+                    title: 'Salt, Fat, Acid, Heat',
+                    author: 'Samin Nosrat',
+                    isbn: '978-1-4767-5383-6',
+                    description: null,
+                    genreId: 2,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781476753836-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 27,
+                    ownerId: 1,
+                    title: 'The Joy of Cooking',
+                    author: 'Irma S. Rombauer',
+                    isbn: '978-0-7432-4626-2',
+                    description: null,
+                    genreId: 2,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780743246262-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 28,
+                    ownerId: 2,
+                    title: 'Ikigai',
+                    author: 'Héctor García',
+                    isbn: '978-0-14-313072-7',
+                    description: null,
+                    genreId: 2,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 29,
+                    ownerId: 1,
+                    title: 'The Life-Changing Magic of Tidying Up',
+                    author: 'Marie Kondo',
+                    isbn: '978-1-60774-730-7',
+                    description: null,
+                    genreId: 2,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781607747307-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 30,
+                    ownerId: 2,
+                    title: 'Into the Wild',
+                    author: 'Jon Krakauer',
+                    isbn: '978-0-385-48680-4',
+                    description: null,
+                    genreId: 1,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780385486804-L.jpg',
+                    loanTo: null,
+                    isMarked: true,
+                  }
+                - {
+                    bookId: 31,
+                    ownerId: 3,
+                    title: 'A Year in Provence',
+                    author: 'Peter Mayle',
+                    isbn: '978-0-679-73114-6',
+                    description: null,
+                    genreId: 1,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780679731146-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 32,
+                    ownerId: 1,
+                    title: 'Eat Pray Love',
+                    author: 'Elizabeth Gilbert',
+                    isbn: '978-0-14-303841-2',
+                    description: null,
+                    genreId: 1,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780143038412-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 33,
+                    ownerId: 2,
+                    title: 'The Art of War',
+                    author: 'Sun Tzu',
+                    isbn: '978-1-59986-977-3',
+                    description: null,
+                    genreId: null,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9781599869773-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 34,
+                    ownerId: 3,
+                    title: 'Meditations',
+                    author: 'Marcus Aurelius',
+                    isbn: '978-0-14-044933-4',
+                    description: null,
+                    genreId: null,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780140449334-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 35,
+                    ownerId: 1,
+                    title: "Man's Search for Meaning",
+                    author: 'Viktor Frankl',
+                    isbn: '978-0-8070-1427-1',
+                    description: null,
+                    genreId: null,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780807014271-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+                - {
+                    bookId: 36,
+                    ownerId: 3,
+                    title: 'Sapiens',
+                    author: 'Yuval Noah Harari',
+                    isbn: '978-0-06-231609-7',
+                    description: null,
+                    genreId: 6,
+                    cover: 'https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg',
+                    loanTo: null,
+                    isMarked: false,
+                  }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    post:
+      tags:
+        - Book
+      summary: Create a book
+      description: Adds a new book to the authenticated user's collection.
+      requestBody:
+        required: true
+        description: Data for the book to create.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBookRequest'
+            example:
+              title: Der Hobbit
+              author: J.R.R. Tolkien
+              isbn: '978-3-608-93271-8'
+              description: null
+              genreId: null
+              cover: https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg
+      responses:
+        '201':
+          description: Book created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateBookResponse'
+              example:
+                bookId: 37
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/books/{id}:
+    get:
+      tags:
+        - Book
+      summary: Get a book by ID
+      description: Returns details for a specific book.
+      parameters:
+        - $ref: '#/components/parameters/BookId'
+      responses:
+        '200':
+          description: Book details returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+              example:
+                bookId: 1
+                ownerId: 1
+                title: Harry Potter and the Philosopher's Stone
+                author: J.K. Rowling
+                isbn: '978-0-439-70818-0'
+                description: null
+                genreId: 7
+                cover: https://covers.openlibrary.org/b/isbn/9780439708180-L.jpg
+                loanTo: null
+                isMarked: false
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    patch:
+      tags:
+        - Book
+      summary: Update a book
+      description: Updates one or more properties of an existing book.
+      parameters:
+        - $ref: '#/components/parameters/BookId'
+      requestBody:
+        required: true
+        description: Fields to update for the book.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBookRequest'
+            example:
+              title: The Hobbit
+              author: J.R.R. Tolkien
+              isbn: '978-3-608-93271-8'
+              description: Fantasy classic
+              genreId: null
+              cover: https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg
+              isMarked: true
+      responses:
+        '200':
+          description: Book updated successfully.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags:
+        - Book
+      summary: Delete a book
+      description: Removes a book from the authenticated user's collection.
+      parameters:
+        - $ref: '#/components/parameters/BookId'
+      responses:
+        '204':
+          description: Book deleted successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/books/{id}/loan:
+    post:
+      tags:
+        - Book
+      summary: Loan a book
+      description: Marks a book as loaned to another user.
+      parameters:
+        - $ref: '#/components/parameters/BookId'
+      requestBody:
+        required: true
+        description: The user who will receive the loaned book.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+            example:
+              userId: 2
+      responses:
+        '200':
+          description: Book loan registered successfully.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags:
+        - Book
+      summary: Return a loaned book
+      description: Removes the current loan information from a book.
+      parameters:
+        - $ref: '#/components/parameters/BookId'
+      responses:
+        '204':
+          description: Loan removed successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/friends:
+    get:
+      tags:
+        - Friends
+      summary: List friends
+      description: Returns the authenticated user's friends.
+      responses:
+        '200':
+          description: A list of friends.
+          content:
+            application/json:
+              schema:
+                type: array
+                description: Collection of user profiles representing friends.
+                items:
+                  $ref: '#/components/schemas/UserResponse'
+              example:
+                - userId: 2
+                  username: tim_fdsfsdf
+                  displayName: Tim
+                - userId: 3
+                  username: karin_sdfsdf
+                  displayName: Karin
+                - userId: 4
+                  username: tom_fsdf
+                  displayName: Tom
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    post:
+      tags:
+        - Friends
+      summary: Add a friend
+      description: Adds another user to the authenticated user's friend list by username.
+      requestBody:
+        required: true
+        description: The username of the user to add as a friend.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddFriendRequest'
+            example:
+              username: tim_fdsfsdf
+      responses:
+        '200':
+          description: Friend added successfully.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/friends/{id}:
+    delete:
+      tags:
+        - Friends
+      summary: Remove a friend
+      description: Removes a user from the authenticated user's friend list.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the friend to remove.
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '204':
+          description: Friend removed successfully.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/genres:
+    get:
+      tags:
+        - Genre
+      summary: List genres
+      description: Returns all available book genres.
+      responses:
+        '200':
+          description: A list of available genres.
+          content:
+            application/json:
+              schema:
+                type: array
+                description: Collection of genres.
+                items:
+                  $ref: '#/components/schemas/Genre'
+              example:
+                - genreId: 7
+                  name: Unterhaltung
+                - genreId: 6
+                  name: Wissen
+                - genreId: 5
+                  name: Lernen
+                - genreId: 4
+                  name: Kinder
+                - genreId: 3
+                  name: Comics
+                - genreId: 2
+                  name: Freizeit
+                - genreId: 1
+                  name: Reise & Sprache
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/isbn/{isbn}:
+    get:
+      tags:
+        - Isbn
+      summary: Look up a book by ISBN
+      description: Retrieves book metadata from an ISBN lookup service.
+      parameters:
+        - name: isbn
+          in: path
+          required: true
+          description: The ISBN of the book to look up.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Book metadata found for the given ISBN.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IsbnLookupResponse'
+              example:
+                title: Der Hobbit
+                author: J.R.R. Tolkien
+                isbn: '978-3-608-93271-8'
+                description: null
+                cover: https://covers.openlibrary.org/b/isbn/978-3-608-93271-8-L.jpg
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  parameters:
+    BookId:
+      name: id
+      in: path
+      required: true
+      description: The unique ID of the book.
+      schema:
+        type: integer
+        format: int32
+
+  responses:
+    BadRequest:
+      description: Bad Request — the request contains invalid, malformed, or missing fields.
+    Unauthorized:
+      description: Unauthorized — authentication is required or the bearer token is missing, expired, or invalid.
+    NotFound:
+      description: Not Found — the requested resource does not exist.
+    Conflict:
+      description: Conflict — the request could not be completed because of a resource conflict, such as a duplicate username.
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Bearer token passed in the Authorization header as `Bearer <token>`.
+
+  schemas:
+    RegisterRequest:
+      type: object
+      description: Request payload for creating a new user account.
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          description: Unique username for the new account.
+        password:
+          type: string
+          description: Password for the new account.
+        displayName:
+          type:
+            - string
+            - 'null'
+          description: Optional display name shown to other users.
+
+    LoginRequest:
+      type: object
+      description: Request payload for authenticating a user.
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          description: Username of the user logging in.
+        password:
+          type: string
+          description: Password of the user logging in.
+
+    AuthTokenResponse:
+      type: object
+      description: Response returned after a successful authentication request.
+      required:
+        - token
+      properties:
+        token:
+          type: string
+          description: Bearer token to include in the Authorization header.
+
+    UpdateMeRequest:
+      type: object
+      description: Request payload for updating the current user's profile.
+      properties:
+        password:
+          type:
+            - string
+            - 'null'
+          description: New password for the current user. Set to null if not changing.
+        displayName:
+          type:
+            - string
+            - 'null'
+          description: New display name for the current user. Set to null to remove it.
+
+    UserResponse:
+      type: object
+      description: Public profile information for a user.
+      required:
+        - userId
+        - username
+      properties:
+        userId:
+          type: integer
+          format: int32
+          description: Unique ID of the user.
+        username:
+          type: string
+          description: Unique username of the user.
+        displayName:
+          type:
+            - string
+            - 'null'
+          description: Optional display name of the user.
+
+    Book:
+      type: object
+      description: A book owned by a user, optionally loaned to another user.
+      required:
+        - bookId
+        - ownerId
+        - title
+        - author
+        - isMarked
+      properties:
+        bookId:
+          type: integer
+          format: int32
+          description: Unique ID of the book.
+        ownerId:
+          type: integer
+          format: int32
+          description: ID of the user who owns the book.
+        title:
+          type: string
+          description: Title of the book.
+        author:
+          type: string
+          description: Author of the book.
+        isbn:
+          type:
+            - string
+            - 'null'
+          description: ISBN of the book.
+        description:
+          type:
+            - string
+            - 'null'
+          description: Optional description or notes about the book.
+        genreId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: ID of the genre assigned to the book.
+        cover:
+          type:
+            - string
+            - 'null'
+          description: URL of the book cover image, or null if no cover is set.
+        loanTo:
+          description: User the book is currently loaned to, or null if it is not loaned out.
+          anyOf:
+            - $ref: '#/components/schemas/UserResponse'
+            - type: 'null'
+        isMarked:
+          type: boolean
+          description: Whether the book has been marked/flagged by the owner.
+
+    CreateBookRequest:
+      type: object
+      description: Request payload for creating a new book.
+      required:
+        - title
+        - author
+      properties:
+        title:
+          type: string
+          description: Title of the book.
+        author:
+          type: string
+          description: Author of the book.
+        isbn:
+          type:
+            - string
+            - 'null'
+          description: ISBN of the book.
+        description:
+          type:
+            - string
+            - 'null'
+          description: Optional description or notes about the book.
+        genreId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: ID of the genre to assign to the book.
+        cover:
+          type:
+            - string
+            - 'null'
+          description: Optional URL of the book cover image.
+        isMarked:
+          type: boolean
+          description: Whether the book should be marked/flagged. Defaults to false if omitted.
+
+    CreateBookResponse:
+      type: object
+      description: Response returned after successfully creating a book.
+      required:
+        - bookId
+      properties:
+        bookId:
+          type: integer
+          format: int32
+          description: ID of the newly created book.
+
+    UpdateBookRequest:
+      type: object
+      description: Request payload for updating an existing book.
+      properties:
+        title:
+          type: string
+          description: New title of the book.
+        author:
+          type: string
+          description: New author of the book.
+        isbn:
+          type:
+            - string
+            - 'null'
+          description: New ISBN of the book.
+        description:
+          type:
+            - string
+            - 'null'
+          description: New description or notes for the book.
+        genreId:
+          type:
+            - integer
+            - 'null'
+          format: int32
+          description: New genre ID for the book.
+        cover:
+          type:
+            - string
+            - 'null'
+          description: New cover image URL for the book.
+        isMarked:
+          type: boolean
+          description: New marked/flagged state for the book.
+
+    LoanRequest:
+      type: object
+      description: Request payload for loaning a book to a user.
+      required:
+        - userId
+      properties:
+        userId:
+          type: integer
+          format: int32
+          description: ID of the user receiving the loaned book.
+
+    AddFriendRequest:
+      type: object
+      description: Request payload for adding a user as a friend by username.
+      required:
+        - username
+      properties:
+        username:
+          type: string
+          description: Username of the user to add as a friend.
+
+    Genre:
+      type: object
+      description: A category used to classify books.
+      required:
+        - genreId
+        - name
+      properties:
+        genreId:
+          type: integer
+          format: int32
+          description: Unique ID of the genre.
+        name:
+          type: string
+          description: Display name of the genre.
+
+    IsbnLookupResponse:
+      type: object
+      description: Book metadata returned from an ISBN lookup.
+      required:
+        - title
+        - isbn
+      properties:
+        title:
+          type: string
+          description: Title of the matched book.
+        author:
+          type:
+            - string
+            - 'null'
+          description: Author of the matched book.
+        isbn:
+          type: string
+          description: ISBN that was looked up.
+        description:
+          type:
+            - string
+            - 'null'
+          description: Optional description of the matched book.
+        cover:
+          type:
+            - string
+            - 'null'
+          description: URL of the book cover image, if available.
+
+tags:
+  - name: Auth
+    description: Authentication and authorization endpoints.
+  - name: Me
+    description: Endpoints for managing the currently authenticated user.
+  - name: Book
+    description: Endpoints for managing books and book loans.
+  - name: Friends
+    description: Endpoints for managing friendships between users.
+  - name: Genre
+    description: Endpoints for retrieving available book genres.
+  - name: Isbn
+    description: Endpoints for looking up book information by ISBN.

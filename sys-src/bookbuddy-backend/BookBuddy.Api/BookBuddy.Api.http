@@ -1,6 +1,59 @@
-@BookBuddy.Api_HostAddress = http://localhost:5186
+@BookBuddyAPI = http://localhost:8080/api
 
-GET {{BookBuddy.Api_HostAddress}}/weatherforecast/
+
+### Login
+# @name login
+POST {{BookBuddyAPI}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "password": "password123"
+}
+
+
+### Logout
+POST {{BookBuddyAPI}}/auth/logout
 Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
-###
+
+### Get genres
+GET {{BookBuddyAPI}}/genres
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Get library
+GET {{BookBuddyAPI}}/books
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Get one book
+GET {{BookBuddyAPI}}/books/1
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Test: Get UserId
+GET {{BookBuddyAPI}}/users
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Add Friend
+POST {{BookBuddyAPI}}/friends
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "userId": 1
+}
+
+
+### Remove Friend
+DELETE  {{BookBuddyAPI}}/friends/1
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
