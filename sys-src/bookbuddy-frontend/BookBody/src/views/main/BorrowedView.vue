@@ -13,7 +13,7 @@ const { genresWithBooks } = storeToRefs(bookStore)
 const { visibleGenres, hasVisibleBooks } = useFilteredGenres(
   genresWithBooks,
   users,
-  (book) => book.loanedTo?.id === currentUser.value?.id,
+  (book) => book.loanTo?.id === currentUser.value?.id,
 )
 </script>
 

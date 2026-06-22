@@ -55,7 +55,7 @@ export function useBookFilters(users: Ref<User[]>) {
     const matchesOwner =
       selectedOwnerIds.value.length === 0 || selectedOwnerIds.value.includes(book.owner.id)
 
-    const matchesBookmark = !bookmarkedOnly.value || book.isBookmarked
+    const matchesBookmark = !bookmarkedOnly.value || book.isMarked
 
     return matchesOwner && matchesBookmark
   }

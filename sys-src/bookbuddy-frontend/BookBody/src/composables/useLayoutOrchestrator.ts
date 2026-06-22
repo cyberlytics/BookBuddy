@@ -178,6 +178,13 @@ export function useLayoutOrchestrator(navGenres: Ref<Genre[]>, users: Ref<User[]
 
   watch(isMobile, handleRoute)
 
+  watch(
+    () => navGenres.value.length,
+    (count) => {
+      if (count > 0) nextTick(setActive)
+    },
+  )
+
   // Lifecycle
   onMounted(() => {
     mediaQuery = window.matchMedia(`(max-width:${getMobileBreakpoint()})`)

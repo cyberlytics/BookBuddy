@@ -8,7 +8,7 @@ A book owned by a user, optionally loaned to another user.
 Name | Type
 ------------ | -------------
 `bookId` | number
-`ownerId` | number
+`owner` | [UserResponse](UserResponse.md)
 `title` | string
 `author` | string
 `isbn` | string
@@ -26,7 +26,7 @@ import type { Book } from ''
 // TODO: Update the object below with actual values
 const example = {
   "bookId": null,
-  "ownerId": null,
+  "owner": null,
   "title": null,
   "author": null,
   "isbn": null,
