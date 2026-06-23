@@ -165,11 +165,14 @@ main {
 
 /* Pill buttons */
 .filters-scroller button:not(.reset-filters) {
+  max-width: 150px;
+  padding: 6px 18px;
   border: 1.3px solid var(--color);
   border-radius: 999px;
-  padding: 6px 18px;
   font-size: 18px;
   font-variation-settings: 'wght' 520;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .filter-group {
@@ -289,7 +292,7 @@ main {
 }
 
 .avatar text {
-  font-size: 10.5px;
+  font-size: 12px;
   dominant-baseline: central;
   text-anchor: middle;
 }
@@ -297,6 +300,7 @@ main {
 /* ─── Content sections ───────────────────────────────────────────────────── */
 
 .section {
+  margin: 0;
   border-top: 1.2px solid var(--color);
   padding: 38px 0 42px;
   scroll-margin-top: var(--stick);
@@ -313,6 +317,10 @@ main {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 58px 44px;
+}
+
+.book {
+  min-width: 0;
 }
 
 .book img {
@@ -349,10 +357,14 @@ main {
 }
 
 .owner {
+  max-width: 65%;
   margin-top: 5px;
   font:
     italic 16px/1.05 'late-serif-variable',
     sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (min-width: 980px) {
@@ -682,4 +694,3 @@ main {
     font-variation-settings: 'wght' 600;
   }
 }
-

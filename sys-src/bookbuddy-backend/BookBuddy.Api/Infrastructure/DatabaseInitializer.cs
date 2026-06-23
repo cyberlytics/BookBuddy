@@ -1,10 +1,21 @@
-using System.Reflection;
 using Microsoft.Data.SqlClient;
 
 namespace BookBuddy.Api.Infrastructure;
 
 public static class DatabaseInitializer
 {
+    // Executed in order on startup: tables first, then views, then stored
+    // procedures (SPs depend on the views). All scripts are idempotent
+    // (IF OBJECT_ID / DROP ... IF EXISTS), so re-running on each start is safe.
+    private static readonly string[] OrderedScripts =
+    [
+        "BookBuddy.Api.DatabaseSchema.DatabaseSchema.Init.sql",
+        "BookBuddy.Api.DatabaseSchema.Views.sql",
+        "BookBuddy.Api.DatabaseSchema.SP_Session-Management.sql",
+        "BookBuddy.Api.DatabaseSchema.SP_Friend-Management.sql",
+        "BookBuddy.Api.DatabaseSchema.SP_GetUserAndFriendsBooks.sql",
+    ];
+
     public static async Task InitializeAsync(string connectionString)
     {
         await EnsureDatabaseExists(connectionString);
@@ -12,7 +23,8 @@ public static class DatabaseInitializer
         using var conn = new SqlConnection(connectionString);
         await conn.OpenAsync();
 
-        await ExecuteSchemaAsync(conn);
+        foreach (var resource in OrderedScripts)
+            await ExecuteScriptAsync(conn, resource);
     }
 
     private static async Task EnsureDatabaseExists(string connectionString)
@@ -33,10 +45,10 @@ public static class DatabaseInitializer
         await cmd.ExecuteNonQueryAsync();
     }
 
-    private static async Task ExecuteSchemaAsync(SqlConnection conn)
+    private static async Task ExecuteScriptAsync(SqlConnection conn, string resourceName)
     {
-        using var stream = typeof(DatabaseInitializer).Assembly
-            .GetManifestResourceStream("BookBuddy.Api.DatabaseSchema.DatabaseSchema.Init.sql")!;
+        using var stream = typeof(DatabaseInitializer).Assembly.GetManifestResourceStream(resourceName)
+            ?? throw new InvalidOperationException($"Embedded SQL resource not found: {resourceName}");
         using var reader = new StreamReader(stream);
         var sql = await reader.ReadToEndAsync();
 
