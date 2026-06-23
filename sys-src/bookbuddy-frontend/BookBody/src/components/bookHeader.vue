@@ -1,16 +1,9 @@
 <script setup lang="ts">
-import {
-  type Book,
-  createBookApi,
-  deleteBookApi,
-  updateBookApi,
-  type User,
-} from '@/services/mockApi.ts'
+import { type Book, createBookApi, deleteBookApi, updateBookApi } from '@/services/mockApi.ts'
 import { ref } from 'vue'
 
 const props = defineProps<{
   book: Book | null
-  currentUser: User
 }>()
 
 // Form state
@@ -70,25 +63,44 @@ async function deleteBook() {
 </script>
 
 <template>
-  <div v-if="book && book.owner?.name != currentUser.name">
-    <div>Titel</div>
-    <div>{{ book.title }}</div>
-    <div>Isbn</div>
-    <div>{{ book.isbn }}</div>
-  </div>
-  <div v-else>
-    <form @submit.prevent="handleSubmit">
+  <div class="book-header-wrapper">
+    <form @submit.prevent="handleSubmit" class="layout-column">
       <input id="title" type="text" v-model="newTitle" placeholder="Titel eingeben" />
       <input id="isbn" type="text" v-model="newIsbn" placeholder="Isbn eingeben" />
-      <button type="submit" :disabled="loading">
-        {{ loading ? 'Ändere...' : 'Speichern' }}
-      </button>
+      <div class="layout-row space-between">
+        <button type="submit" :disabled="loading" class="action-btn secondary">
+          {{ loading ? 'Ändere...' : 'Speichern' }}
+        </button>
+        <button v-if="book?.id" @click="deleteBook()" class="action-btn danger">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          </svg>
+        </button>
+      </div>
       <p v-if="message" :class="messageType">
         {{ message }}
       </p>
     </form>
-    <button v-if="book?.id" @click="deleteBook()">löschen</button>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.book-header-wrapper{
+  max-width:800px;
+}
+.space-between {
+  justify-content: space-between;
+}
+</style>

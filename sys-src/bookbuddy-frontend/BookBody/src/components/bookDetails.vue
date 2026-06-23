@@ -17,7 +17,7 @@ async function loadBookDetails() {
       return response.json()
     })
     .then((data) => {
-      bookDetails.value = data.records[data.items[0].fromRecord]
+      bookDetails.value = data.records[data.items[0]?.fromRecord]
       console.log(bookDetails.value)
     })
     .catch((error) => {
@@ -36,20 +36,36 @@ onMounted(() => {
 
 <template>
   <div v-if="loadingBookDetails">Lade Buchdetails ...</div>
-  <div>Serie</div>
-  <div>{{ bookDetails?.details?.details?.series[0] }}</div>
-  <div>Klappentext</div>
-  <div>{{ bookDetails?.details?.details?.description }}</div>
-  <div>Datum</div>
-  <div>{{ bookDetails?.publishDates[0] }}</div>
-  <div>Subtitle</div>
-  <div>{{ bookDetails?.data?.subtitle }}</div>
-  <div>Autor</div>
-  <div>{{ bookDetails?.data?.authors[0]?.name }}</div>
-  <div>Seitenanzahl</div>
-  <div>{{ bookDetails?.data?.number_of_pages }}</div>
-  <div>Zitat</div>
-  <div>{{ bookDetails?.data?.excerpts[0]?.text }}</div>
+  <div v-else class="layout-column">
+    <h3 v-if="bookDetails?.data?.subtitle">
+      {{ bookDetails?.data?.subtitle }}
+    </h3>
+    <div v-if="bookDetails?.data?.authors">von {{ bookDetails?.data?.authors[0]?.name }}</div>
+    <div v-if="bookDetails?.details?.details?.description" class="big-text">
+      {{ bookDetails?.details?.details?.description?.value }}
+    </div>
+    <div v-if="bookDetails?.data?.excerpts" class="quote">
+      "{{ bookDetails?.data?.excerpts[0]?.text }}"
+    </div>
+    <div v-if="bookDetails?.publishDates">Erscheinungsjahr: {{ bookDetails?.publishDates[0] }}</div>
+    <div v-if="bookDetails?.data?.number_of_pages">
+      Seitenanzahl: {{ bookDetails?.data?.number_of_pages }}
+    </div>
+    <div v-if="bookDetails?.details?.details?.series">
+      Serie: {{ bookDetails?.details?.details?.series[0] }}
+    </div>
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.quote {
+  align-self: center;
+  font:
+    italic 16px/1.05 'late-serif-variable',
+    sans-serif;
+  margin: 12px 0 12px 0;
+}
+.big-text {
+  max-width: 500px;
+}
+</style>

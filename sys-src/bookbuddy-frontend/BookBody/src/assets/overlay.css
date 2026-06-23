@@ -53,12 +53,13 @@ button svg {
   height: 16px;
 }
 
-.secondary-btn  button:hover:not(:disabled) {
+
+button:hover:not(:disabled) {
   background: var(--color);
   color: var(--bg);
 }
 
-.secondary-btn  button:disabled {
+button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -69,11 +70,13 @@ button svg {
   flex-direction: row;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
 }
 .layout-column{
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .list-group {

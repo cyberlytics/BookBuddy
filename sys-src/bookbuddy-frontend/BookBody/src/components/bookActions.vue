@@ -66,38 +66,47 @@ async function returnBook() {
 </script>
 
 <template>
-  <div v-if="book.owner?.name == currentUser.name">
-    <div>verliehen an: {{ book.borrower?.name ?? 'niemand' }}</div>
-    <button v-if="book.borrower" @click="returnBook()">zurück bekommen</button>
-    <div v-else>
-      <form @submit.prevent="handleLoanBook" class="layout-row">
-        <input
-          id="friend-name"
-          type="text"
-          v-model="friendName"
-          placeholder="Benutzernamen eingeben"
-        />
-        <button class="standard-btn secondary" type="submit" :disabled="loading">
-          {{ loading ? 'Sende...' : 'verleihen' }}
-        </button>
-      </form>
-      <p v-if="addMessage" :class="addMessageType">
-        {{ addMessage }}
-      </p>
+  <div class="layout-column">
+    <div v-if="book.owner?.name == currentUser.name">
+      <div v-if="book.borrower" class="layout-row">
+        <div>verliehen an: {{ book.borrower?.name }}</div>
+        <button @click="returnBook()" class="standard-btn secondary">zurück bekommen</button>
+      </div>
+      <div v-else class="layout-column">
+        <form @submit.prevent="handleLoanBook" class="layout-row">
+          <input
+            id="friend-name"
+            type="text"
+            v-model="friendName"
+            placeholder="Benutzernamen eingeben"
+          />
+          <button class="standard-btn secondary" type="submit" :disabled="loading">
+            {{ loading ? 'Sende...' : 'verleihen' }}
+          </button>
+        </form>
+        <p v-if="addMessage" :class="addMessageType">
+          {{ addMessage }}
+        </p>
+      </div>
     </div>
-  </div>
-  <div v-else-if="book.borrower?.name == currentUser.name">
-    <div>geliehen von: {{ book.owner?.name }}</div>
-    <button @click="returnBook()">zurückgeben</button>
-  </div>
-  <div v-else>
-    <div>gehört: {{ book.owner?.name }}</div>
-    <button v-if="!book.borrower" @click="loanBook(currentUser.name)">ausleihen</button>
-    <div v-else>nicht ausleihbar</div>
-  </div>
+    <div v-else-if="book.borrower?.name == currentUser.name" class="layout-row">
+      <div>geliehen von: {{ book.owner?.name }}</div>
+      <button @click="returnBook()" class="standard-btn secondary">zurückgeben</button>
+    </div>
+    <div v-else class="layout-row">
+      <div>gehört: {{ book.owner?.name }}</div>
+      <button
+        @click="loanBook(currentUser.name)"
+        class="standard-btn secondary"
+        :disabled="book.borrower != undefined"
+      >
+        {{ book.borrower ? 'nicht ausleihbar' : 'ausleihen' }}
+      </button>
+    </div>
 
-  <div v-if="book.favorite">gemerkt</div>
-  <button @click="markFavourite()" v-else>merken</button>
+    <div v-if="book.favorite">gemerkt</div>
+    <button v-else @click="markFavourite()" class="action-btn secondary">merken</button>
+  </div>
 </template>
 
 <style scoped></style>

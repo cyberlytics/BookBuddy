@@ -2,7 +2,6 @@
 import type { Book, User } from '@/services/mockApi.ts'
 import { computed, ref } from 'vue'
 import BookView from '@/components/bookView.vue'
-import BookDetails from '@/components/bookDetails.vue'
 import BookHeader from '@/components/bookHeader.vue'
 
 const currentUser: User = {
@@ -19,7 +18,6 @@ const bookMock = ref<Book>({
   isbn: '9781847245458',
   title: 'The Girl with the Dragon Tattoo',
   owner: currentUser,
-  borrower: otherUser,
   favorite: false,
 })
 
@@ -44,7 +42,7 @@ const addBook = ref<boolean>(false)
   </button>
   <button @click="addBook = !addBook">{{ addBook ? 'Buch hinzufügen' : 'Buch anzeigen' }}</button>
   <BookView v-if="book != null" :book="book" :currentUser="currentUser"></BookView>
-  <BookHeader :book="book" :current-user="currentUser"></BookHeader>
+  <BookHeader v-else :book="book"></BookHeader>
 </template>
 
 <style scoped></style>

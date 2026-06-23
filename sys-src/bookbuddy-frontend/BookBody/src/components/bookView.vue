@@ -12,15 +12,41 @@ defineProps<{
 </script>
 
 <template>
-  <div v-if="currentUser && book">
-    <book-header :book="book" :currentUser="currentUser"></book-header>
-      <img v-if="book.isbn" :src="coverUrl(book.isbn)" :alt="book.title" loading="lazy" />
-
-      <BookDetails v-if="book && book.isbn" :isbn="book.isbn"></BookDetails>
-
-      <BookActions v-if="book" :book="book" :currentUser="currentUser"></BookActions>
+  <div v-if="currentUser && book" class="book-layout-wrapper">
+    <img v-if="book.isbn" :src="coverUrl(book.isbn)" :alt="book.title" loading="lazy" />
+    <div class="layout-column">
+      <h2>{{ book.title }}</h2>
+      <book-header  v-if="book.owner?.name == currentUser.name" :book="book" class="profile-section"></book-header>
+      <BookDetails v-if="book && book.isbn" :isbn="book.isbn" class="profile-section"></BookDetails>
+      <BookActions
+        v-if="book"
+        :book="book"
+        :currentUser="currentUser"
+        class="profile-section"
+      ></BookActions>
+    </div>
   </div>
   <div v-else>Daten laden ...</div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.book-layout-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.profile-section {
+  padding: 24px 0;
+  border-bottom: 1.2px solid var(--color);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-section:last-child {
+  border-bottom: none;
+}
+</style>
