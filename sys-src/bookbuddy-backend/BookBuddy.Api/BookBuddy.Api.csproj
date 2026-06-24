@@ -9,6 +9,10 @@
 
   <ItemGroup>
     <EmbeddedResource Include="DatabaseSchema/DatabaseSchema.Init.sql" />
+    <EmbeddedResource Include="DatabaseSchema/Views.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_GetUserAndFriendsBooks.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_Session-Management.sql" />
+    <EmbeddedResource Include="DatabaseSchema/SP_Friend-Management.sql" />
   </ItemGroup>
 
   <ItemGroup>
@@ -19,6 +23,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" Version="2.14.14" />
   </ItemGroup>
 
 </Project>

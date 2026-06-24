@@ -62,6 +62,18 @@ END
 GO
 
 ------------------------------------------------------------
+-- GENRES
+------------------------------------------------------------
+IF OBJECT_ID('dbo.Genres', 'U') IS NULL
+BEGIN
+    CREATE TABLE Genres (
+        GenreID INT          PRIMARY KEY,
+        Name    NVARCHAR(100) NOT NULL
+    )
+END
+GO
+
+------------------------------------------------------------
 -- BOOKS
 ------------------------------------------------------------
 IF OBJECT_ID('dbo.Books', 'U') IS NULL
@@ -73,13 +85,16 @@ BEGIN
         Author      NVARCHAR(200) NULL,
         ISBN        NVARCHAR(20)  NULL,
         Description NVARCHAR(MAX) NULL,
+        GenreID     INT           NULL,
         CreatedAt   DATETIME2     NOT NULL DEFAULT SYSUTCDATETIME(),
         DeletedAt   DATETIME2     NULL,
 
-        FOREIGN KEY (OwnerID) REFERENCES Users(UserID)
+        FOREIGN KEY (OwnerID) REFERENCES Users(UserID),
+        FOREIGN KEY (GenreID) REFERENCES Genres(GenreID)
     )
 END
 GO
+
 
 ------------------------------------------------------------
 -- LOANS
