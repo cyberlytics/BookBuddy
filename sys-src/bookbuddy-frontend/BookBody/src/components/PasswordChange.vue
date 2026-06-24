@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { updatePasswordApi } from '@/services/mockApi'
+import { fetchMePatch } from '@/services/api.ts'
 
 // Form state
 const oldPassword = ref('')
@@ -29,15 +29,13 @@ async function handleSubmit() {
 
   loading.value = true
   try {
-    const result = await updatePasswordApi(oldPassword.value, newPassword.value)
-    message.value = result.message
-    messageType.value = result.success ? 'success' : 'error'
-
-    if (result.success) {
+    await fetchMePatch(newPassword.value).then(() => {
+      message.value = 'Passwort erfolgreich geändert'
+      messageType.value = 'success'
       oldPassword.value = ''
       newPassword.value = ''
       confirmPassword.value = ''
-    }
+    })
   } catch (error) {
     message.value = 'Ein Fehler ist aufgetreten' + error
     messageType.value = 'error'
@@ -76,5 +74,4 @@ async function handleSubmit() {
   </form>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

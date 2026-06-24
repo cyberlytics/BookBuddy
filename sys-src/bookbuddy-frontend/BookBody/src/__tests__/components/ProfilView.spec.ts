@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import ProfilView from '../../views/ProfilView.vue'
+import ProfilOverlay from '../../components/ProfilOverlay.vue'
 
 vi.mock('@/services/mockApi', () => ({
   getCurrentUserApi: vi.fn().mockResolvedValue({ name: 'testuser', displayname: 'Test User' }),
@@ -12,10 +12,10 @@ vi.mock('@/data/user', () => ({
   deleteKonto: vi.fn()
 }))
 
-describe('ProfilView', () => {
+describe('ProfilOverlay', () => {
   it('renders profile sections', async () => {
-    const wrapper = mount(ProfilView, {
-      global: { stubs: { teleport: true } }
+    const wrapper = mount(ProfilOverlay, {
+      global: { stubs: { teleport: true } },
     })
     await wrapper.vm.$nextTick()
     expect(wrapper.text()).toContain('Profil')
@@ -24,14 +24,14 @@ describe('ProfilView', () => {
   })
 
   it('shows loading state initially', () => {
-    const wrapper = mount(ProfilView, {
-      global: { stubs: { teleport: true } }
+    const wrapper = mount(ProfilOverlay, {
+      global: { stubs: { teleport: true } },
     })
     expect(wrapper.text()).toContain('Lade Profildaten...')
   })
 
   it('toggles password change section', async () => {
-    const wrapper = mount(ProfilView, {
+    const wrapper = mount(ProfilOverlay, {
       global: { stubs: { teleport: true } },
     })
     await wrapper.setData({ showPasswordChange: false })

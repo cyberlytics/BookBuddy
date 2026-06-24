@@ -1,27 +1,19 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { type User } from '@/services/mockApi'
+import { ref } from 'vue'
 import DisplayName from '@/components/DisplayName.vue'
-import { addFriend, deleteFriend, getFriends } from '@/data/friends.ts'
+import { useUserStore } from '@/stores/user.ts'
+import { storeToRefs } from 'pinia'
+import { fetchFriendsAdd, fetchFriendsIdDelete } from '@/services/api.ts'
 
 // Friends state
-const friends = ref<User[]>([])
-const loading = ref(true)
+const userStore = useUserStore()
+const { friends } = storeToRefs(userStore)
 
 // Add friend state
 const newFriendName = ref('')
 const addMessage = ref('')
 const addMessageType = ref<'success' | 'error'>('success')
 const adding = ref(false)
-
-// Load friends list
-async function loadFriends() {
-  loading.value = true
-  await getFriends().then((result) => {
-    friends.value = result
-    loading.value = false
-  })
-}
 
 // Handle add friend
 async function handleAddFriend() {
@@ -34,43 +26,43 @@ async function handleAddFriend() {
   }
 
   adding.value = true
-  await addFriend(newFriendName.value.trim())
-    .then((result) => {
-      addMessage.value = result.message
-      addMessageType.value = result.success ? 'success' : 'error'
-      if (result.success) {
-        newFriendName.value = ''
-      }
+  await fetchFriendsAdd(newFriendName.value.trim())
+    .then(() => {
+      addMessage.value = newFriendName.value + ' hinzugefügt als Freundschaft'
+      addMessageType.value = 'success'
+      newFriendName.value = ''
     })
     .then(() => {
-      loadFriends()
+      userStore.reloadUsers()
     })
   adding.value = false
 }
 
 // Handle remove friend
-async function handleRemoveFriend(friendName: string) {
-  await deleteFriend(friendName).then(() => {
-    loadFriends()
-  })
+async function handleRemoveFriend(friendId: number) {
+  if (!confirm('Möchten Sie wirklich einen Freund entfernen?')) {
+    return
+  }
+  try {
+    await fetchFriendsIdDelete(friendId).then(() => {
+      userStore.reloadUsers()
+    })
+  } catch (error) {
+    console.error('Error removing book:', error)
+  }
 }
-
-// Load data on mount
-onMounted(() => {
-  loadFriends()
-})
 </script>
 
 <template>
   <!-- Add Friend Form -->
   <div>
     <form @submit.prevent="handleAddFriend" class="layout-row">
-        <input
-          id="friend-name"
-          type="text"
-          v-model="newFriendName"
-          placeholder="Benutzernamen eingeben"
-        />
+      <input
+        id="friend-name"
+        type="text"
+        v-model="newFriendName"
+        placeholder="Benutzernamen eingeben"
+      />
       <button class="standard-btn secondary" type="submit" :disabled="adding">
         {{ adding ? 'Sende...' : 'Anfrage senden' }}
       </button>
@@ -81,12 +73,11 @@ onMounted(() => {
   </div>
 
   <!-- Friends List -->
-  <div v-if="loading">Lade Freunde...</div>
-  <div v-else-if="friends.length === 0">Keine Freunde vorhanden</div>
+  <div v-if="friends.length === 0">Keine Freunde vorhanden</div>
   <div v-else class="list-group">
-    <div v-for="(friend, index) in friends" :key="friend.name" class="friend-item">
-      <DisplayName v-model="friends[index]" />
-      <button @click="handleRemoveFriend(friend.name)" class="action-btn danger" title="Löschen">
+    <div v-for="friend in friends" :key="friend.id" class="friend-item">
+      <DisplayName :user="friend" />
+      <button @click="handleRemoveFriend(friend.id)" class="action-btn danger" title="Löschen">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -112,6 +103,6 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px ;
+  padding: 12px;
 }
 </style>

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { updateDisplaynameApi, type User } from '@/services/mockApi'
+import { useUserStore } from '@/stores/user.ts'
+import { fetchMePatch } from '@/services/api.ts'
 
-// Icons as SVG strings
-const user = defineModel<User>({ default: {} })
+const props = defineProps(['user'])
+const userStore = useUserStore()
+
 // Edit state
 const editing = ref(false)
 const newDisplayname = ref('')
@@ -14,7 +16,7 @@ const saving = ref(false)
 // Start editing
 function startEdit() {
   editing.value = true
-  newDisplayname.value = user.value.displayname ?? ''
+  newDisplayname.value = props.user.displayName ?? ''
   message.value = ''
 }
 
@@ -35,20 +37,22 @@ async function saveDisplayname() {
     return
   }
 
-  if (newDisplayname.value === user.value.displayname) {
+  if (newDisplayname.value === props.user.displayName) {
     cancelEdit()
     return
   }
 
   saving.value = true
   try {
-    const result = await updateDisplaynameApi(user.value.name, newDisplayname.value)
-    message.value = result.message
-    messageType.value = result.success ? 'success' : 'error'
-
-    if (result.success) {
-      user.value.displayname = newDisplayname.value
-      cancelEdit()
+    if (props.user.id == userStore.currentUser?.id) {
+      await fetchMePatch(undefined, newDisplayname.value).then(async () => {
+        message.value = 'Neuer Anzeigename gespeichert.'
+        messageType.value = 'success'
+        await userStore.reloadUsers()
+        cancelEdit()
+      })
+    } else {
+      //TODO: FREUNDE ANZEIGENAME ÄNDERN
     }
   } catch (error) {
     message.value = 'Ein Fehler ist aufgetreten' + error
@@ -60,12 +64,12 @@ async function saveDisplayname() {
 </script>
 
 <template>
-  <div >
+  <div>
     <!-- View mode -->
     <div v-if="!editing" class="layout-row">
       <div class="layout-coloumn">
-        <strong class="title">{{ user.displayname }}</strong>
-        <div class="owner">@{{ user.name }}</div>
+        <strong class="title">{{ user.displayName }}</strong>
+        <div class="owner">@{{ user.username }}</div>
       </div>
       <div class="layout-row">
         <button @click="startEdit" class="action-btn" title="Bearbeiten">
