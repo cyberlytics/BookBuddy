@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { type Book, createBookApi, deleteBookApi, updateBookApi } from '@/services/mockApi.ts'
 import { ref } from 'vue'
+import { fetchBookIdDelete, fetchBookIdPatch, fetchBookPost } from '@/services/api.ts'
+import { useBookStore } from '@/stores/books.ts'
+import type { Book } from '@/types'
+import type { CreateBookRequest } from '@/generated-api'
 
 const props = defineProps<{
   book: Book | null
 }>()
 
+const bookStore = useBookStore()
+
 // Form state
 const newTitle = ref(props.book?.title)
+const newAuthor = ref(props.book?.author)
+const newGenreId = ref(props.book?.genreId ?? -1)
 const newIsbn = ref(props.book?.isbn)
+const newDescription = ref(props.book?.description)
 const message = ref('')
 const messageType = ref<'success' | 'error'>('success')
 const loading = ref(false)
@@ -26,18 +34,42 @@ async function handleSubmit() {
 
   loading.value = true
   try {
-    let result
     if (props.book == null) {
-      result = await createBookApi(newTitle.value ?? '', newIsbn.value ?? '')
+      const book: CreateBookRequest = {
+        title: newTitle.value ?? '',
+        author: newAuthor.value ?? '',
+        isbn: newIsbn.value ?? null,
+        description: newDescription.value ?? null,
+        cover: newIsbn.value
+          ? 'https://covers.openlibrary.org/b/isbn/' + newIsbn.value + '-L.jpg'
+          : '',
+        isMarked: false,
+      }
+      book.genreId = newGenreId.value == -1 ? undefined : newGenreId.value
+      if (book.title == null) {
+        book.title = newAuthor.value ?? ''
+      }
+      if (book.author == null) {
+        book.author = newAuthor.value ?? ''
+      }
+      await fetchBookPost(book).then(() => {
+        message.value = 'Buch wurde erstellt'
+        messageType.value = 'success'
+        newTitle.value = props.book?.title
+        newIsbn.value = props.book?.isbn
+        bookStore.reloadBooks()
+      })
     } else {
-      result = await updateBookApi(props.book.id ?? -1, newTitle.value ?? '', newIsbn.value ?? '')
-    }
-    message.value = result.message
-    messageType.value = result.success ? 'success' : 'error'
-    //TODO: reload books, bei neu hinzugefügtem irgendwohin weiterleiten?
-    if (result.success) {
-      newTitle.value = props.book?.title
-      newIsbn.value = props.book?.isbn
+      await fetchBookIdPatch(props.book.id, {
+        title: newTitle.value ?? props.book.title,
+        isbn: newIsbn.value ?? props.book.isbn,
+      }).then(() => {
+        message.value = 'Buch wurde gespeichert'
+        messageType.value = 'success'
+        newTitle.value = props.book?.title
+        newIsbn.value = props.book?.isbn
+        bookStore.reloadBooks()
+      })
     }
   } catch (error) {
     message.value = 'Ein Fehler ist aufgetreten' + error
@@ -51,22 +83,53 @@ async function deleteBook() {
     return
   }
   try {
-    const result = await deleteBookApi(props.book!.id!)
-    if (result.success) {
-      //TODO: Bücher neu Laden
-    }
-    alert(result.message)
+    await fetchBookIdDelete(props.book!.id!).then(() => {
+      bookStore.reloadBooks()
+      alert('Buch wurde gelöscht')
+    })
   } catch (error) {
-    console.error('Error removing book:', error)
+    alert('Fehler beim Löschen:' + error)
   }
 }
 </script>
 
+const newGenreId = ref(props.book?.genreId)
 <template>
   <div class="book-header-wrapper">
     <form @submit.prevent="handleSubmit" class="layout-column">
-      <input id="title" type="text" v-model="newTitle" placeholder="Titel eingeben" />
-      <input id="isbn" type="text" v-model="newIsbn" placeholder="Isbn eingeben" />
+      <h3>Pflicht:</h3>
+      <div class="layout-row">
+        <label for="title">Title</label>
+        <input id="title" type="text" v-model="newTitle" placeholder="Titel eingeben" />
+      </div>
+      <div class="layout-row">
+        <div>oder</div>
+        <label for="isbn">Isbn</label>
+        <input id="isbn" type="text" v-model="newIsbn" placeholder="Isbn eingeben" />
+      </div>
+      <h3>Optional:</h3>
+      <div class="layout-row">
+        <label for="author">Autor*in</label>
+        <input id="author" type="text" v-model="newAuthor" placeholder="Autor*in eingeben" />
+      </div>
+      <div class="layout-row">
+        <label for="description">Beschreibung</label>
+        <textarea
+          id="description"
+          type="text"
+          v-model="newDescription"
+          placeholder="Beschreibung eingeben"
+        />
+      </div>
+      <div class="layout-row">
+        <label for="genre">Genre</label>
+        <select id="genre" v-model="newGenreId">
+          <option disabled value="-1">Wähle ein Genre</option>
+          <option v-for="genre in bookStore.genres" :key="genre.id" :value="genre.id">
+            {{ genre.name }}
+          </option>
+        </select>
+      </div>
       <div class="layout-row space-between">
         <button type="submit" :disabled="loading" class="action-btn secondary">
           {{ loading ? 'Ändere...' : 'Speichern' }}
@@ -97,10 +160,16 @@ async function deleteBook() {
 </template>
 
 <style scoped>
-.book-header-wrapper{
-  max-width:800px;
+.book-header-wrapper {
+  max-width: 800px;
 }
 .space-between {
   justify-content: space-between;
+}
+
+input[type='password'],
+input[type='text'],
+textarea {
+  flex-grow: 1;
 }
 </style>

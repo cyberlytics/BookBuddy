@@ -5,12 +5,13 @@ import FilterBar from '@/components/FilterBar.vue'
 import SearchOverlay from '@/components/SearchOverlay.vue'
 import AddOverlay from '@/components/AddOverlay.vue'
 import ProfilOverlay from '@/components/ProfilOverlay.vue'
-import { activeOverlay, openOverlay } from '@/composables/useOverlay'
+import { activeOverlay, openOverlay, overlayBook } from '@/composables/useOverlay'
 import { useUrlSync } from '@/composables/useUrlSync'
 import { useLayoutOrchestrator } from '@/composables/useLayoutOrchestrator'
 import { useUserStore } from '@/stores/user.ts'
 import { useBookStore } from '@/stores/books.ts'
 import { storeToRefs } from 'pinia'
+import BookOverlay from '@/components/BookOverlay.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -144,8 +145,7 @@ onMounted(() => {
       </aside>
 
       <div class="content">
-        <RouterView
-        />
+        <RouterView />
       </div>
     </div>
 
@@ -168,4 +168,9 @@ onMounted(() => {
   <SearchOverlay v-if="activeOverlay === 'search'" />
   <AddOverlay v-if="activeOverlay === 'add'" />
   <ProfilOverlay v-if="activeOverlay === 'profil'" />
+  <BookOverlay
+    v-if="activeOverlay === 'book'"
+    :currentUser="userStore.currentUser"
+    :book="overlayBook"
+  />
 </template>

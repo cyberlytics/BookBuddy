@@ -9,7 +9,7 @@ type UrlQuery = BookFilterQuery & {
   overlay?: OverlayName
 }
 
-const VALID_OVERLAYS = ['search', 'add', 'profil'] as const
+const VALID_OVERLAYS = ['search', 'add', 'profil', 'book'] as const
 
 export const ownerFiltersAllowed = (path: string) => path === '/' || path === '/borrowed'
 

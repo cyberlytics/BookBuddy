@@ -7,6 +7,8 @@ import {
   MeApi,
   type Book as ApiBook,
   type UserResponse,
+  type UpdateBookRequest,
+  type CreateBookRequest,
 } from '@/generated-api'
 
 const configuration = new Configuration({
@@ -48,3 +50,21 @@ export const fetchGenres = (): Promise<Genre[]> =>
 
 export const fetchBooks = (): Promise<Book[]> =>
   bookApi.apiBooksGet().then((books) => books.map(toBook))
+
+export const fetchBookIdGet = (id:number): Promise<Book> =>
+  bookApi.apiBooksIdGet({id}).then((book) => toBook(book));
+
+export const fetchBookIdDelete = (id: number) : Promise<void> =>
+  bookApi.apiBooksIdDelete({id})
+
+export const fetchBookIdPatch = (id: number, book: UpdateBookRequest): Promise<void> =>
+  bookApi.apiBooksIdPatch({ id: id, updateBookRequest: book })
+
+export const fetchBookPost = (book: CreateBookRequest): Promise<{ bookId: number }> =>
+  bookApi.apiBooksPost({ createBookRequest: book })
+
+export const fetchBookLoanPost = (id:number, userId:number) : Promise<void> =>
+  bookApi.apiBooksIdLoanPost({id:id, loanRequest:{userId: userId}})
+
+export const fetchBookLoanDelete = (id: number): Promise<void> =>
+  bookApi.apiBooksIdLoanDelete({id})

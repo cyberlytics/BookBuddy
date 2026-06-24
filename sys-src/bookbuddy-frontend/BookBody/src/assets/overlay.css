@@ -54,12 +54,12 @@ button svg {
 }
 
 
-button:hover:not(:disabled) {
+.standard-btn:hover:not(:disabled), .active-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
   background: var(--color);
   color: var(--bg);
 }
 
-button:disabled {
+.standard-btn:disabled, .active-btn:disabled, .action-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -86,7 +86,7 @@ button:disabled {
 }
 /* ─── Input ────────────────────────────────────────────────────────── */
 
-input[type='password'], input[type='text'] {
+input[type='password'], input[type='text'], textarea, select {
   padding: 10px 14px;
   border: 1.3px solid var(--color);
   border-radius: 999px;
@@ -95,6 +95,8 @@ input[type='password'], input[type='text'] {
   color: var(--color);
   outline: none;
 }
+
+
 
 input[type='password']:focus, input[type='text']:focus {
   border-color: var(--accent);
