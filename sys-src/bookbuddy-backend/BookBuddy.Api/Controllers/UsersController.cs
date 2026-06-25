@@ -56,12 +56,21 @@ public class UsersController : ControllerBase
     {
         var userId = _userContext.UserId;
 
-        // Only password is updatable for now (no DisplayName column in schema).
-        if (string.IsNullOrWhiteSpace(request.Password)) return Ok();
+        if (!string.IsNullOrWhiteSpace(request.Username))
+        {
+            var result = await _users.UpdateUsernameAsync(userId, request.Username);
+            if (result is null) return Conflict(); // username taken
+            if (result is false) return NotFound();
+        }
 
-        var hash = PasswordHasher.Hash(request.Password);
-        var updated = await _users.UpdatePasswordAsync(userId, hash);
-        return updated ? Ok() : NotFound();
+        if (!string.IsNullOrWhiteSpace(request.Password))
+        {
+            var hash = PasswordHasher.Hash(request.Password);
+            var updated = await _users.UpdatePasswordAsync(userId, hash);
+            if (!updated) return NotFound();
+        }
+
+        return Ok();
     }
 
     [HttpDelete]
