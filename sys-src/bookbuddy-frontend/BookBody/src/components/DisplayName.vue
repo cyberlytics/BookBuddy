@@ -2,8 +2,9 @@
 import { ref } from 'vue'
 import { useUserStore } from '@/stores/user.ts'
 import { fetchMePatch } from '@/services/api.ts'
+import type { User } from '@/types'
 
-const props = defineProps(['user'])
+const props = defineProps<{ user: User }>()
 const userStore = useUserStore()
 
 // Edit state
@@ -44,12 +45,12 @@ async function saveCurrentUserDisplayname() {
 
   saving.value = true
   try {
-      await fetchMePatch(undefined, newDisplayname.value).then(async () => {
-        message.value = 'Neuer Anzeigename gespeichert.'
-        messageType.value = 'success'
-        await userStore.reloadUsers()
-        cancelEdit()
-      })
+    await fetchMePatch(undefined, newDisplayname.value).then(async () => {
+      message.value = 'Neuer Anzeigename gespeichert.'
+      messageType.value = 'success'
+      await userStore.reloadUsers()
+      cancelEdit()
+    })
   } catch (error) {
     message.value = 'Ein Fehler ist aufgetreten' + error
     messageType.value = 'error'
