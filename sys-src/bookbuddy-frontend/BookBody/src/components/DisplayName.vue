@@ -28,7 +28,7 @@ function cancelEdit() {
 }
 
 // Save new displayname
-async function saveDisplayname() {
+async function saveCurrentUserDisplayname() {
   message.value = ''
 
   if (!newDisplayname.value.trim()) {
@@ -44,16 +44,12 @@ async function saveDisplayname() {
 
   saving.value = true
   try {
-    if (props.user.id == userStore.currentUser?.id) {
       await fetchMePatch(undefined, newDisplayname.value).then(async () => {
         message.value = 'Neuer Anzeigename gespeichert.'
         messageType.value = 'success'
         await userStore.reloadUsers()
         cancelEdit()
       })
-    } else {
-      //TODO: FREUNDE ANZEIGENAME ÄNDERN
-    }
   } catch (error) {
     message.value = 'Ein Fehler ist aufgetreten' + error
     messageType.value = 'error'
@@ -71,7 +67,7 @@ async function saveDisplayname() {
         <strong class="title">{{ user.displayName }}</strong>
         <div class="owner">@{{ user.username }}</div>
       </div>
-      <div class="layout-row">
+      <div v-if="props.user.id == userStore.currentUser?.id" class="layout-row">
         <button @click="startEdit" class="action-btn" title="Bearbeiten">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +91,7 @@ async function saveDisplayname() {
       <input type="text" v-model="newDisplayname" placeholder="Neuer Anzeigename" />
       <div class="layout-row">
         <button
-          @click="saveDisplayname"
+          @click="saveCurrentUserDisplayname()"
           :disabled="saving"
           class="action-btn secondary"
           title="Speichern"
