@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { fetchBookIdDelete, fetchBookIdPatch, fetchBookPost } from '@/services/api.ts'
 import { useBookStore } from '@/stores/books.ts'
 import type { Book } from '@/types'
-import type { CreateBookRequest } from '@/generated-api'
+import type { CreateBookRequest, UpdateBookRequest } from '@/generated-api'
 
 const props = defineProps<{
   book: Book | null
@@ -35,7 +35,7 @@ async function handleSubmit() {
   loading.value = true
   try {
     if (props.book == null) {
-      const book: CreateBookRequest = {
+      const newBook: CreateBookRequest = {
         title: newTitle.value ?? '',
         author: newAuthor.value ?? '',
         isbn: newIsbn.value ?? null,
@@ -45,14 +45,14 @@ async function handleSubmit() {
           : '',
         isMarked: false,
       }
-      book.genreId = newGenreId.value == -1 ? undefined : newGenreId.value
-      if (book.title == null) {
-        book.title = newAuthor.value ?? ''
+      newBook.genreId = newGenreId.value == -1 ? undefined : newGenreId.value
+      if (newBook.title == null) {
+        newBook.title = newAuthor.value ?? ''
       }
-      if (book.author == null) {
-        book.author = newAuthor.value ?? ''
+      if (newBook.author == null) {
+        newBook.author = newAuthor.value ?? ''
       }
-      await fetchBookPost(book).then(() => {
+      await fetchBookPost(newBook).then(() => {
         message.value = 'Buch wurde erstellt'
         messageType.value = 'success'
         newTitle.value = props.book?.title
@@ -60,10 +60,19 @@ async function handleSubmit() {
         bookStore.reloadBooks()
       })
     } else {
-      await fetchBookIdPatch(props.book.id, {
-        title: newTitle.value ?? props.book.title,
-        isbn: newIsbn.value ?? props.book.isbn,
-      }).then(() => {
+      const changedBook: UpdateBookRequest = {}
+      if (newTitle.value != props.book?.title) changedBook.title = newTitle.value
+      if (newAuthor.value != props.book?.author) changedBook.author = newAuthor.value
+      if (newDescription.value != props.book?.description) changedBook.description = newDescription.value
+        changedBook.description = newDescription.value
+      if (newIsbn.value != props.book?.isbn) {
+        changedBook.isbn = newIsbn.value
+        changedBook.cover = 'https://covers.openlibrary.org/b/isbn/' + newIsbn.value + '-L.jpg'
+      }
+      if (newGenreId.value != props.book?.genreId) {
+        changedBook.genreId = newGenreId.value == -1 ? undefined : newGenreId.value
+      }
+      await fetchBookIdPatch(props.book.id, changedBook).then(() => {
         message.value = 'Buch wurde gespeichert'
         messageType.value = 'success'
         newTitle.value = props.book?.title

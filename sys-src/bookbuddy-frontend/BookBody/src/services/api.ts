@@ -68,3 +68,12 @@ export const fetchBookLoanPost = (id:number, userId:number) : Promise<void> =>
 
 export const fetchBookLoanDelete = (id: number): Promise<void> =>
   bookApi.apiBooksIdLoanDelete({id})
+
+export const fetchBookDetails = async (isbn: string) => {
+  const response = await fetch(`https://openlibrary.org/api/volumes/brief/isbn/${isbn}.json`)
+  if (!response.ok) {
+    throw new Error('Netzwerkantwort war nicht ok')
+  }
+  const data = await response.json()
+  return data.records[data.items[0]?.fromRecord]
+}

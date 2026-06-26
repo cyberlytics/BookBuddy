@@ -21,7 +21,7 @@ const loading = ref(false)
 
 async function loanBook(userId?: number) {
   loading.value = true
-  if (!userId || userId<0) {
+  if (!userId || userId < 0) {
     addMessage.value = 'Nutzer ungültig'
     addMessageType.value = 'error'
     loading.value = false
@@ -45,7 +45,9 @@ async function markFavourite() {
 }
 async function returnBook() {
   try {
-    await fetchBookLoanDelete(props.book.id!).then(() => bookStore.reloadBooks())
+    await fetchBookLoanDelete(props.book.id!).then(() => {
+      bookStore.reloadBooks()
+    })
   } catch (error) {
     console.error('Error removing book:', error)
   }
@@ -57,17 +59,24 @@ async function returnBook() {
     <div v-if="book.owner?.username == currentUser.username">
       <div v-if="book.loanTo" class="layout-row">
         <div>verliehen an: {{ book.loanTo?.username }}</div>
-        <button @click="returnBook()" class="standard-btn secondary">zurück bekommen</button>
+        <button @click="returnBook()" class="standard-btn secondary" title="Zurückbekommen">
+          zurück bekommen
+        </button>
       </div>
       <div v-else class="layout-column">
         <form @submit.prevent="loanBook(friendId)" class="layout-row">
-          <select id="genre" v-model="friendId">
+          <select id="friend" v-model="friendId">
             <option disabled value="-1">Wähle einen Freund aus</option>
             <option v-for="friend in userStore.friends" :key="friend.id" :value="friend.id">
               {{ friend.displayName }}
             </option>
           </select>
-          <button class="standard-btn secondary" type="submit" :disabled="loading">
+          <button
+            class="standard-btn secondary"
+            type="submit"
+            :disabled="loading"
+            title="Verleihen"
+          >
             {{ loading ? 'Sende...' : 'verleihen' }}
           </button>
         </form>
@@ -78,7 +87,9 @@ async function returnBook() {
     </div>
     <div v-else-if="book.loanTo?.username == currentUser.username" class="layout-row">
       <div>geliehen von: {{ book.owner?.username }}</div>
-      <button @click="returnBook()" class="standard-btn secondary">zurückgeben</button>
+      <button @click="returnBook()" class="standard-btn secondary" title="Zurückgeben">
+        zurückgeben
+      </button>
     </div>
     <div v-else class="layout-row">
       <div>gehört: {{ book.owner?.displayName }}</div>
@@ -86,12 +97,13 @@ async function returnBook() {
         @click="loanBook(currentUser.id)"
         class="standard-btn secondary"
         :disabled="book.loanTo != undefined"
+        title="Ausleihen"
       >
         {{ book.loanTo ? 'nicht ausleihbar' : 'ausleihen' }}
       </button>
     </div>
 
-    <button @click="markFavourite()" class="action-btn secondary">
+    <button @click="markFavourite()" class="action-btn secondary" title="Merken">
       {{ book.isMarked ? 'nicht mehr merken' : 'merken' }}
     </button>
   </div>

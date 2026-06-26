@@ -2,7 +2,7 @@
 import BookActions from '@/components/BookActions.vue'
 import BookDetails from '@/components/BookDetails.vue'
 import type { Book, User } from '@/types'
-import BookHeader from '@/components/bookHeader.vue'
+import BookHeader from '@/components/BookHeader.vue'
 import { ref } from 'vue'
 
 defineProps<{

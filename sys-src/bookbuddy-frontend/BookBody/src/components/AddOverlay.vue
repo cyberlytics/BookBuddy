@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppOverlay from './AppOverlay.vue'
-import BookHeader from '@/components/bookHeader.vue'
+import BookHeader from '@/components/BookHeader.vue'
 </script>
 
 <template>

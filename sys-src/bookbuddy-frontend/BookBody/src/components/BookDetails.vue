@@ -1,23 +1,17 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { fetchBookDetails } from '@/services/api.ts'
 
-const props = defineProps<{ isbn: string; bookDescription?: string }>()
+const props = defineProps<{ isbn: string; bookDescription?: string| null }>()
 const bookDetails = ref()
 const loadingBookDetails = ref(true)
 
 // Load book detail
 async function loadBookDetails() {
   loadingBookDetails.value = true
-  await fetch(`https://openlibrary.org/api/volumes/brief/isbn/${props.isbn}.json`)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error('Netzwerkantwort war nicht ok')
-      }
-      return response.json()
-    })
+  await fetchBookDetails(props.isbn)
     .then((data) => {
-      bookDetails.value = data.records[data.items[0]?.fromRecord]
-      console.log(bookDetails.value)
+      bookDetails.value = data
     })
     .catch((error) => {
       console.error('Fehler beim Abrufen der Daten:', error)
