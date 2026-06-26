@@ -15,18 +15,12 @@ import { storeToRefs } from 'pinia'
 const route = useRoute()
 const router = useRouter()
 
-//TODO: überlegen ob Refs an Unter-Views und Filter weitergegeben werden können
 const userStore = useUserStore()
 const bookStore = useBookStore()
 const { users } = storeToRefs(userStore)
 const { navGenres } = storeToRefs(bookStore)
 
-//const { users, currentUser } = storeToRefs(userStore)
-//const { navGenres, genresWithBooks } = storeToRefs(bookStore)
-
-//TODO: schauen dass reactiv auf Änderungne von users und navGenres reagiert
 const { toFilterQuery, showOwnerFilters } = useUrlSync(users)
-//TODO: schauen dass reactiv auf Änderungne von users und navGenres reagiert
 const {
   activeCategory,
   bookListOpen,
