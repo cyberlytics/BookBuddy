@@ -13,12 +13,13 @@ const props = defineProps<{
 const bookStore = useBookStore()
 const userStore = useUserStore()
 
-// Add friend state
+// Form state
 const friendId = ref<number>(-1)
 const addMessage = ref('')
 const addMessageType = ref<'success' | 'error'>('success')
 const loading = ref(false)
 
+// loan Book
 async function loanBook(userId?: number) {
   loading.value = true
   if (!userId || userId < 0) {
@@ -34,6 +35,8 @@ async function loanBook(userId?: number) {
   })
   loading.value = false
 }
+
+// mark Book
 async function markFavourite() {
   try {
     await fetchBookIdPatch(props.book.id!, { isMarked: !props.book.isMarked }).then(() =>
@@ -43,6 +46,8 @@ async function markFavourite() {
     console.error('Error removing book:', error)
   }
 }
+
+// return Book
 async function returnBook() {
   try {
     await fetchBookLoanDelete(props.book.id!).then(() => {

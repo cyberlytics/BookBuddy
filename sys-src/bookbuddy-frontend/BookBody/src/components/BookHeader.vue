@@ -87,6 +87,7 @@ async function handleSubmit() {
     loading.value = false
   }
 }
+//delete Book
 async function deleteBook() {
   if (!confirm('Möchten Sie das Buch wirklich entfernen?')) {
     return
@@ -102,7 +103,6 @@ async function deleteBook() {
 }
 </script>
 
-const newGenreId = ref(props.book?.genreId)
 <template>
   <div class="book-header-wrapper">
     <form @submit.prevent="handleSubmit" class="layout-column">
