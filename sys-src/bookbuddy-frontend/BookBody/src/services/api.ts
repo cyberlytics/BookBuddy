@@ -7,6 +7,7 @@ import {
   MeApi,
   type Book as ApiBook,
   type UserResponse,
+  AuthApi,
   type UpdateBookRequest,
   type CreateBookRequest,
 } from '@/generated-api'
@@ -20,6 +21,7 @@ const meApi = new MeApi(configuration)
 const friendsApi = new FriendsApi(configuration)
 const genreApi = new GenreApi(configuration)
 const bookApi = new BookApi(configuration)
+const authApi = new AuthApi(configuration)
 
 const toUser = (u: UserResponse): User => ({
   id: u.userId,
@@ -37,7 +39,7 @@ const toBook = (b: ApiBook): Book => ({
   genreId: b.genreId ?? null,
   cover: b.cover ?? '',
   loanTo: b.loanTo ? toUser(b.loanTo) : null,
-  isMarked: b.isMarked
+  isMarked: b.isMarked,
 })
 
 export const fetchMe = (): Promise<User> => meApi.apiMeGet().then(toUser)
@@ -50,6 +52,20 @@ export const fetchGenres = (): Promise<Genre[]> =>
 
 export const fetchBooks = (): Promise<Book[]> =>
   bookApi.apiBooksGet().then((books) => books.map(toBook))
+
+export const fetchMeDelete = (): Promise<void> => meApi.apiMeDelete()
+
+export const fetchAuthLogout = (): Promise<void> => authApi.apiAuthLogoutPost()
+
+export const fetchMePatch = (password?: string | null, displayName?: string | null): Promise<void> =>
+  meApi.apiMePatch({
+    updateMeRequest: { password, displayName },
+  })
+
+export const fetchFriendsAdd = (username: string): Promise<void> => friendsApi.apiFriendsPost({addFriendRequest: {username}})
+
+export const fetchFriendsIdDelete = (id: number): Promise<void> =>
+  friendsApi.apiFriendsIdDelete({id})
 
 export const fetchBookIdGet = (id:number): Promise<Book> =>
   bookApi.apiBooksIdGet({id}).then((book) => toBook(book));

@@ -53,13 +53,12 @@ button svg {
   height: 16px;
 }
 
-
-.standard-btn:hover:not(:disabled), .active-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
+.secondary-btn  button:hover:not(:disabled), .standard-btn:hover:not(:disabled), .active-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
   background: var(--color);
   color: var(--bg);
 }
 
-.standard-btn:disabled, .active-btn:disabled, .action-btn:disabled {
+.secondary-btn button:disabled, .standard-btn:disabled, .active-btn:disabled, .action-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -96,9 +95,6 @@ input[type='password'], input[type='text'], textarea, select {
   outline: none;
 }
 
-
-
 input[type='password']:focus, input[type='text']:focus {
   border-color: var(--accent);
 }
-
