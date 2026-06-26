@@ -75,34 +75,68 @@ public class UsersControllerTests
     // --- Update ---
 
     [Fact]
-    public async Task Update_EmptyPassword_ReturnsOkWithoutCalling()
+    public async Task Update_EmptyFields_ReturnsOkWithoutCalling()
     {
         _userContext.UserId.Returns(1);
 
-        var result = await Controller().Update(new UpdateUserRequest(""));
+        var result = await Controller().Update(new UpdateUserRequest("", ""));
 
         Assert.IsType<OkResult>(result);
+        await _users.DidNotReceive().UpdateUsernameAsync(Arg.Any<int>(), Arg.Any<string>());
         await _users.DidNotReceive().UpdatePasswordAsync(Arg.Any<int>(), Arg.Any<byte[]>());
     }
 
     [Fact]
-    public async Task Update_Valid_ReturnsOk()
+    public async Task Update_ValidPassword_ReturnsOk()
     {
         _userContext.UserId.Returns(1);
         _users.UpdatePasswordAsync(1, Arg.Any<byte[]>()).Returns(true);
 
-        var result = await Controller().Update(new UpdateUserRequest("newpass"));
+        var result = await Controller().Update(new UpdateUserRequest(null, "newpass"));
 
         Assert.IsType<OkResult>(result);
     }
 
     [Fact]
-    public async Task Update_UserNotFound_Returns404()
+    public async Task Update_PasswordUserNotFound_Returns404()
     {
         _userContext.UserId.Returns(99);
         _users.UpdatePasswordAsync(99, Arg.Any<byte[]>()).Returns(false);
 
-        var result = await Controller().Update(new UpdateUserRequest("newpass"));
+        var result = await Controller().Update(new UpdateUserRequest(null, "newpass"));
+
+        Assert.IsType<NotFoundResult>(result);
+    }
+
+    [Fact]
+    public async Task Update_ValidUsername_ReturnsOk()
+    {
+        _userContext.UserId.Returns(1);
+        _users.UpdateUsernameAsync(1, "newname").Returns(true);
+
+        var result = await Controller().Update(new UpdateUserRequest("newname", null));
+
+        Assert.IsType<OkResult>(result);
+    }
+
+    [Fact]
+    public async Task Update_UsernameTaken_ReturnsConflict()
+    {
+        _userContext.UserId.Returns(1);
+        _users.UpdateUsernameAsync(1, "taken").Returns((bool?)null);
+
+        var result = await Controller().Update(new UpdateUserRequest("taken", null));
+
+        Assert.IsType<ConflictResult>(result);
+    }
+
+    [Fact]
+    public async Task Update_UsernameUserNotFound_Returns404()
+    {
+        _userContext.UserId.Returns(99);
+        _users.UpdateUsernameAsync(99, "newname").Returns(false);
+
+        var result = await Controller().Update(new UpdateUserRequest("newname", null));
 
         Assert.IsType<NotFoundResult>(result);
     }

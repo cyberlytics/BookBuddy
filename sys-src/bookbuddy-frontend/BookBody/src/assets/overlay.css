@@ -53,12 +53,12 @@ button svg {
   height: 16px;
 }
 
-.secondary-btn  button:hover:not(:disabled) {
+.secondary-btn  button:hover:not(:disabled), .standard-btn:hover:not(:disabled), .active-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
   background: var(--color);
   color: var(--bg);
 }
 
-.secondary-btn  button:disabled {
+.secondary-btn button:disabled, .standard-btn:disabled, .active-btn:disabled, .action-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -69,11 +69,13 @@ button svg {
   flex-direction: row;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
 }
 .layout-column{
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .list-group {
@@ -83,7 +85,7 @@ button svg {
 }
 /* ─── Input ────────────────────────────────────────────────────────── */
 
-input[type='password'], input[type='text'] {
+input[type='password'], input[type='text'], textarea, select {
   padding: 10px 14px;
   border: 1.3px solid var(--color);
   border-radius: 999px;

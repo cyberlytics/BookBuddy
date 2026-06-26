@@ -8,6 +8,8 @@ import {
   type Book as ApiBook,
   type UserResponse,
   AuthApi,
+  type UpdateBookRequest,
+  type CreateBookRequest,
 } from '@/generated-api'
 
 const configuration = new Configuration({
@@ -64,3 +66,30 @@ export const fetchFriendsAdd = (username: string): Promise<void> => friendsApi.a
 
 export const fetchFriendsIdDelete = (id: number): Promise<void> =>
   friendsApi.apiFriendsIdDelete({id})
+
+export const fetchBookIdGet = (id:number): Promise<Book> =>
+  bookApi.apiBooksIdGet({id}).then((book) => toBook(book));
+
+export const fetchBookIdDelete = (id: number) : Promise<void> =>
+  bookApi.apiBooksIdDelete({id})
+
+export const fetchBookIdPatch = (id: number, book: UpdateBookRequest): Promise<void> =>
+  bookApi.apiBooksIdPatch({ id: id, updateBookRequest: book })
+
+export const fetchBookPost = (book: CreateBookRequest): Promise<{ bookId: number }> =>
+  bookApi.apiBooksPost({ createBookRequest: book })
+
+export const fetchBookLoanPost = (id:number, userId:number) : Promise<void> =>
+  bookApi.apiBooksIdLoanPost({id:id, loanRequest:{userId: userId}})
+
+export const fetchBookLoanDelete = (id: number): Promise<void> =>
+  bookApi.apiBooksIdLoanDelete({id})
+
+export const fetchBookDetails = async (isbn: string) => {
+  const response = await fetch(`https://openlibrary.org/api/volumes/brief/isbn/${isbn}.json`)
+  if (!response.ok) {
+    throw new Error('Netzwerkantwort war nicht ok')
+  }
+  const data = await response.json()
+  return data.records[data.items[0]?.fromRecord]
+}

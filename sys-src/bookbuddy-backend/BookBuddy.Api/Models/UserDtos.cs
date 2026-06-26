@@ -6,4 +6,4 @@ public record CreateUserResponse(int UserId);
 
 public record UserResponse(int UserId, string Username);
 
-public record UpdateUserRequest(string? Password);
+public record UpdateUserRequest(string? Username, string? Password);

@@ -29,5 +29,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   overflow: auto;
   width: 100%;
   height: 100%;
+  justify-content: center;
+  display: grid;
 }
 </style>

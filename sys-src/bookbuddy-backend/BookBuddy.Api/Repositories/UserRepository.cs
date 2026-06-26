@@ -67,6 +67,27 @@ public class UserRepository : IUserRepository
         return await cmd.ExecuteNonQueryAsync() > 0;
     }
 
+    public async Task<bool?> UpdateUsernameAsync(int userId, string username)
+    {
+        using var conn = new SqlConnection(_connectionString);
+        await conn.OpenAsync();
+
+        using var cmd = new SqlCommand(
+            "UPDATE Users SET Username = @username WHERE UserID = @id AND DeletedAt IS NULL",
+            conn);
+        cmd.Parameters.AddWithValue("@username", username);
+        cmd.Parameters.AddWithValue("@id", userId);
+
+        try
+        {
+            return await cmd.ExecuteNonQueryAsync() > 0;
+        }
+        catch (SqlException ex) when (ex.Number is SqlUniqueViolation or SqlUniqueIndexViolation)
+        {
+            return null; // username already taken (active)
+        }
+    }
+
     public async Task<(int UserId, byte[] PasswordHash)?> GetForLoginAsync(string username)
     {
         using var conn = new SqlConnection(_connectionString);
