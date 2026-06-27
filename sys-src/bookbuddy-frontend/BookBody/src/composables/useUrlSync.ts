@@ -1,13 +1,15 @@
-import { computed, watch } from 'vue'
+import { computed, type Ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { activeOverlay, type OverlayName } from './useOverlay'
 import { useBookFilters, type BookFilterQuery } from './useBookFilters'
+import type { User } from '@/types'
+
 
 type UrlQuery = BookFilterQuery & {
   overlay?: OverlayName
 }
 
-const VALID_OVERLAYS = ['search', 'add', 'profil'] as const
+const VALID_OVERLAYS = ['search', 'add', 'profil', 'book'] as const
 
 export const ownerFiltersAllowed = (path: string) => path === '/' || path === '/borrowed'
 
@@ -22,11 +24,11 @@ const queriesEqual = (current: Record<string, unknown>, next: UrlQuery) => {
 }
 
 // Main URL sync composable
-export function useUrlSync() {
+export function useUrlSync(users: Ref<User[]>) {
   const route = useRoute()
   const router = useRouter()
 
-  const { selectedOwnerIds, bookmarkedOnly, toFilterQuery, readFilterQuery } = useBookFilters()
+  const { selectedOwnerIds, bookmarkedOnly, toFilterQuery, readFilterQuery } = useBookFilters(users)
 
   const showOwnerFilters = computed(() => ownerFiltersAllowed(route.path))
 

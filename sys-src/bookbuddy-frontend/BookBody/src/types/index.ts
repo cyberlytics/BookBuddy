@@ -11,15 +11,15 @@ export interface Genre {
 
 export interface Book {
   id: number
-  title: string
-  cover: string
-  genreId: number | null
   owner: User
-  loanedTo: User | null
-  isBookmarked: boolean
-  author?: string
-  isbn?: number
-  description?: string
+  title: string
+  author: string
+  isbn: string | null
+  description: string | null
+  genreId: number | null
+  cover: string
+  loanTo: User | null
+  isMarked: boolean
 }
 
 export interface GroupedBooks extends Genre {

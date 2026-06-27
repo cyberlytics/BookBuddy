@@ -300,6 +300,7 @@ main {
 /* ─── Content sections ───────────────────────────────────────────────────── */
 
 .section {
+  margin: 0;
   border-top: 1.2px solid var(--color);
   padding: 38px 0 42px;
   scroll-margin-top: var(--stick);
@@ -387,6 +388,7 @@ main {
 /* ─── Overlay ────────────────────────────────────────────────────────────── */
 
 .app-overlay {
+
   position: fixed;
   inset: 0;
   z-index: 1000;

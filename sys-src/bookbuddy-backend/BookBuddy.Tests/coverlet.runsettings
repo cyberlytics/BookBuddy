@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <!-- Exclude app entry point and compiler/tooling generated classes -->
+          <Exclude>[BookBuddy.Api]Program,[BookBuddy.Api]Microsoft.AspNetCore.OpenApi.*,[BookBuddy.Api]System.Runtime.CompilerServices.*</Exclude>
+          <!-- Exclude files generated into obj/ (source generators etc.) -->
+          <ExcludeByFile>**/obj/**/*.cs</ExcludeByFile>
+          <!-- Exclude classes tagged with [ExcludeFromCodeCoverage] -->
+          <ExcludeByAttribute>ExcludeFromCodeCoverage</ExcludeByAttribute>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

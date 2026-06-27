@@ -1,22 +1,27 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import FilterBar from '@/components/FilterBar.vue'
 import SearchOverlay from '@/components/SearchOverlay.vue'
 import AddOverlay from '@/components/AddOverlay.vue'
 import ProfilOverlay from '@/components/ProfilOverlay.vue'
-import { activeOverlay, openOverlay } from '@/composables/useOverlay'
+import { activeOverlay, openOverlay, overlayBook } from '@/composables/useOverlay'
 import { useUrlSync } from '@/composables/useUrlSync'
 import { useLayoutOrchestrator } from '@/composables/useLayoutOrchestrator'
-import { currentUser } from '@/composables/useCurrentUser'
-import { useBooks } from '@/composables/useBooks'
+import { useUserStore } from '@/stores/user.ts'
+import { useBookStore } from '@/stores/books.ts'
+import { storeToRefs } from 'pinia'
+import BookOverlay from '@/components/BookOverlay.vue'
 
 const route = useRoute()
 const router = useRouter()
 
-const { navGenres } = useBooks()
-const { toFilterQuery, showOwnerFilters } = useUrlSync()
+const userStore = useUserStore()
+const bookStore = useBookStore()
+const { users } = storeToRefs(userStore)
+const { navGenres } = storeToRefs(bookStore)
 
+const { toFilterQuery, showOwnerFilters } = useUrlSync(users)
 const {
   activeCategory,
   bookListOpen,
@@ -25,7 +30,7 @@ const {
   ready,
   closeBookList,
   onCategoryClick,
-} = useLayoutOrchestrator()
+} = useLayoutOrchestrator(navGenres, users)
 
 // Navigation
 const goTo = (path: string) => {
@@ -36,26 +41,24 @@ const goTo = (path: string) => {
 }
 
 // User
-const avatarInitial = computed(() =>
-  (currentUser.value.displayName || currentUser.value.username).charAt(0).toUpperCase(),
-)
+const avatarInitial = computed(() => {
+  const displayName = userStore.currentUser?.displayName || userStore.currentUser?.username
+  return displayName ? displayName.charAt(0).toUpperCase() : ''
+})
+
+onMounted(() => {
+  bookStore.loadBooks()
+  userStore.loadUsers()
+})
 </script>
 
 <template>
   <main :class="{ 'book-open': isMobile && bookListOpen }">
     <nav class="tabs">
-      <button
-        type="button"
-        :class="{ active: route.path === '/' }"
-        @click="goTo('/')"
-      >
+      <button type="button" :class="{ active: route.path === '/' }" @click="goTo('/')">
         Alle Bücher
       </button>
-      <button
-        type="button"
-        :class="{ active: route.path === '/mine' }"
-        @click="goTo('/mine')"
-      >
+      <button type="button" :class="{ active: route.path === '/mine' }" @click="goTo('/mine')">
         Meine Bücher
       </button>
       <button
@@ -90,7 +93,7 @@ const avatarInitial = computed(() =>
       <aside class="side">
         <nav>
           <a
-            v-for="genre in navGenres"
+            v-for="genre in bookStore.navGenres"
             :key="genre.id"
             :href="'#' + genre.id"
             :class="{ active: activeCategory === genre.id }"
@@ -159,4 +162,9 @@ const avatarInitial = computed(() =>
   <SearchOverlay v-if="activeOverlay === 'search'" />
   <AddOverlay v-if="activeOverlay === 'add'" />
   <ProfilOverlay v-if="activeOverlay === 'profil'" />
+  <BookOverlay
+    v-if="activeOverlay === 'book'"
+    :currentUser="userStore.currentUser"
+    :book="overlayBook"
+  />
 </template>
