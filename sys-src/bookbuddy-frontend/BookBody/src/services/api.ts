@@ -42,36 +42,39 @@ const toBook = (b: ApiBook): Book => ({
   isMarked: b.isMarked,
 })
 
+//meApi
 export const fetchMe = (): Promise<User> => meApi.apiMeGet().then(toUser)
-
-export const fetchFriends = (): Promise<User[]> =>
-  friendsApi.apiFriendsGet().then((friends) => friends.map(toUser))
-
-export const fetchGenres = (): Promise<Genre[]> =>
-  genreApi.apiGenresGet().then((genres) => genres.map((g) => ({ id: g.genreId, name: g.name })))
-
-export const fetchBooks = (): Promise<Book[]> =>
-  bookApi.apiBooksGet().then((books) => books.map(toBook))
-
 export const fetchMeDelete = (): Promise<void> => meApi.apiMeDelete()
-
-export const fetchAuthLogout = (): Promise<void> => authApi.apiAuthLogoutPost()
-
-export const fetchMePatch = (password?: string | null, displayName?: string | null): Promise<void> =>
+export const fetchMePatch = (
+  password?: string | null,
+  displayName?: string | null,
+): Promise<void> =>
   meApi.apiMePatch({
     updateMeRequest: { password, displayName },
   })
 
-export const fetchFriendsAdd = (username: string): Promise<void> => friendsApi.apiFriendsPost({addFriendRequest: {username}})
+//friends Api
+export const fetchFriends = (): Promise<User[]> =>
+  friendsApi.apiFriendsGet().then((friends) => friends.map(toUser))
+
+export const fetchFriendsAdd = (username: string): Promise<void> =>
+  friendsApi.apiFriendsPost({ addFriendRequest: { username } })
 
 export const fetchFriendsIdDelete = (id: number): Promise<void> =>
-  friendsApi.apiFriendsIdDelete({id})
+  friendsApi.apiFriendsIdDelete({ id })
 
-export const fetchBookIdGet = (id:number): Promise<Book> =>
-  bookApi.apiBooksIdGet({id}).then((book) => toBook(book));
+//GenreApi
+export const fetchGenres = (): Promise<Genre[]> =>
+  genreApi.apiGenresGet().then((genres) => genres.map((g) => ({ id: g.genreId, name: g.name })))
 
-export const fetchBookIdDelete = (id: number) : Promise<void> =>
-  bookApi.apiBooksIdDelete({id})
+//bookApi
+export const fetchBooks = (): Promise<Book[]> =>
+  bookApi.apiBooksGet().then((books) => books.map(toBook))
+
+export const fetchBookIdGet = (id: number): Promise<Book> =>
+  bookApi.apiBooksIdGet({ id }).then((book) => toBook(book))
+
+export const fetchBookIdDelete = (id: number): Promise<void> => bookApi.apiBooksIdDelete({ id })
 
 export const fetchBookIdPatch = (id: number, book: UpdateBookRequest): Promise<void> =>
   bookApi.apiBooksIdPatch({ id: id, updateBookRequest: book })
@@ -79,12 +82,33 @@ export const fetchBookIdPatch = (id: number, book: UpdateBookRequest): Promise<v
 export const fetchBookPost = (book: CreateBookRequest): Promise<{ bookId: number }> =>
   bookApi.apiBooksPost({ createBookRequest: book })
 
-export const fetchBookLoanPost = (id:number, userId:number) : Promise<void> =>
-  bookApi.apiBooksIdLoanPost({id:id, loanRequest:{userId: userId}})
+export const fetchBookLoanPost = (id: number, userId: number): Promise<void> =>
+  bookApi.apiBooksIdLoanPost({ id: id, loanRequest: { userId: userId } })
 
 export const fetchBookLoanDelete = (id: number): Promise<void> =>
-  bookApi.apiBooksIdLoanDelete({id})
+  bookApi.apiBooksIdLoanDelete({ id })
 
+//authApi
+export const fetchAuthLogout = (): Promise<void> =>
+  authApi
+    .apiAuthLogoutPost()
+    .then((response) => localStorage.removeItem('token'))
+
+export const fetchAuthLogin = (username: string, password: string): Promise<void> =>
+  authApi
+    .apiAuthLoginPost({ loginRequest: { username: username, password: password } })
+    .then((response) => localStorage.setItem('token', response.token))
+
+export const fetchAuthRegister = (
+  username: string, displayname: string, password: string,
+): Promise<void> =>
+  authApi
+    .apiAuthRegisterPost({
+      registerRequest: { username: username, displayName: displayname, password: password },
+    })
+    .then((response) => localStorage.setItem('token', response.token))
+
+//other Api
 export const fetchBookDetails = async (isbn: string) => {
   const response = await fetch(`https://openlibrary.org/api/volumes/brief/isbn/${isbn}.json`)
   if (!response.ok) {

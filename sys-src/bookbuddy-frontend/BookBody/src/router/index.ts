@@ -15,6 +15,7 @@ const router = createRouter({
     {
       path: '/',
       component: MainLayoutView,
+      meta: { requiresAuth: true },
       children: [
         {
           path: '',
@@ -39,6 +40,7 @@ const router = createRouter({
     {
       path: '/',
       component: AuthLayoutView,
+      meta: { requiresAuth: false },
       children: [
         {
           path: 'login',
@@ -56,6 +58,17 @@ const router = createRouter({
     },
   ],
 })
+router.beforeEach((to, from) => {
+  const token = localStorage.getItem('token');
+
+  if (to.meta.requiresAuth && !token) {
+    return '/login'
+  } else if ((to.path === '/login' || to.path ==='/register') && token) {
+    return '/'
+  } else {
+    return
+  }
+});
 
 router.afterEach((to) => {
   document.title = to.meta.title ? `${to.meta.title} | BookBuddy` : 'BookBuddy'
