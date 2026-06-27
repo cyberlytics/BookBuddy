@@ -18,15 +18,15 @@ public class FriendRepository : IFriendRepository
     }
 
     // Uses the ActiveUserFriendRelations view (symmetric, both directions).
-    public async Task<IEnumerable<FriendResponse>> GetFriendsAsync(int userId)
+    public async Task<IEnumerable<UserResponse>> GetFriendsAsync(int userId)
     {
-        var friends = new List<FriendResponse>();
+        var friends = new List<UserResponse>();
 
         using var conn = new SqlConnection(_connectionString);
         await conn.OpenAsync();
 
         using var cmd = new SqlCommand("""
-            SELECT u.UserID, u.Username
+            SELECT u.UserID, u.Username, u.DisplayName
             FROM ActiveUserFriendRelations f
             JOIN Users u ON u.UserID = f.FriendID
             WHERE f.UserID = @id AND u.DeletedAt IS NULL
@@ -35,7 +35,10 @@ public class FriendRepository : IFriendRepository
 
         using var reader = await cmd.ExecuteReaderAsync();
         while (await reader.ReadAsync())
-            friends.Add(new FriendResponse(reader.GetInt32(0), reader.GetString(1)));
+            friends.Add(new UserResponse(
+                reader.GetInt32(0),
+                reader.GetString(1),
+                reader.IsDBNull(2) ? null : reader.GetString(2)));
 
         return friends;
     }

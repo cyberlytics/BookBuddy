@@ -13,15 +13,17 @@ public class BookControllerTests
     private readonly IUserContext _userContext = Substitute.For<IUserContext>();
     private BookController Controller() => new(_repo, _userContext);
 
+    private static UserResponse Alice => new(1, "alice", null);
+
     // --- GetAll / Library ---
 
     [Fact]
     public async Task GetLibrary_ReturnsBooks()
     {
         _userContext.UserId.Returns(1);
-        var books = new List<LibraryBookDto>
+        var books = new List<BookDto>
         {
-            new(1, "Dune", "Herbert", null, null, 0, 1, "alice", null, null, null)
+            new(1, Alice, "Dune", "Herbert", null, null, null, null, null, false)
         };
         _repo.GetLibraryAsync(1).Returns(books);
 
@@ -34,7 +36,7 @@ public class BookControllerTests
     public async Task GetLibrary_EmptyLibrary_ReturnsEmptyList()
     {
         _userContext.UserId.Returns(1);
-        _repo.GetLibraryAsync(1).Returns(new List<LibraryBookDto>());
+        _repo.GetLibraryAsync(1).Returns(new List<BookDto>());
 
         var result = await Controller().GetAll();
 
@@ -46,7 +48,7 @@ public class BookControllerTests
     [Fact]
     public async Task GetById_Found_ReturnsBook()
     {
-        var book = new Book { BookID = 1, OwnerID = 1, Title = "T" };
+        var book = new BookDto(1, Alice, "T", "Author", null, null, null, null, null, false);
         _repo.GetByIdAsync(1).Returns(book);
 
         var result = await Controller().GetById(1);
@@ -57,7 +59,7 @@ public class BookControllerTests
     [Fact]
     public async Task GetById_NotFound_Returns404()
     {
-        _repo.GetByIdAsync(99).Returns((Book?)null);
+        _repo.GetByIdAsync(99).Returns((BookDto?)null);
 
         var result = await Controller().GetById(99);
 
@@ -67,7 +69,7 @@ public class BookControllerTests
     // --- Create ---
 
     [Fact]
-    public async Task Create_EmptyTitle_ReturnsBadRequest()
+    public async Task Create_EmptyTitleAndIsbn_ReturnsBadRequest()
     {
         _userContext.UserId.Returns(1);
         var result = await Controller().Create(new CreateBookRequest("", null, null, null));
@@ -75,11 +77,22 @@ public class BookControllerTests
     }
 
     [Fact]
-    public async Task Create_WhitespaceTitle_ReturnsBadRequest()
+    public async Task Create_WhitespaceTitleAndIsbn_ReturnsBadRequest()
     {
         _userContext.UserId.Returns(1);
         var result = await Controller().Create(new CreateBookRequest("   ", null, null, null));
         Assert.IsType<BadRequestResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task Create_EmptyTitleWithIsbn_ReturnsCreated()
+    {
+        _userContext.UserId.Returns(1);
+        _repo.CreateAsync(Arg.Any<CreateBookRequest>(), 1).Returns(42);
+
+        var result = await Controller().Create(new CreateBookRequest("", null, "978-3-608-93271-8", null));
+
+        Assert.IsType<CreatedResult>(result.Result);
     }
 
     [Fact]
@@ -113,6 +126,30 @@ public class BookControllerTests
         _repo.UpdateAsync(99, Arg.Any<UpdateBookRequest>()).Returns(false);
 
         var result = await Controller().Update(99, new UpdateBookRequest("New", null, null, null));
+
+        Assert.IsType<NotFoundResult>(result);
+    }
+
+    // --- Delete ---
+
+    [Fact]
+    public async Task Delete_Found_ReturnsNoContent()
+    {
+        _userContext.UserId.Returns(1);
+        _repo.DeleteAsync(1, 1).Returns(true);
+
+        var result = await Controller().Delete(1);
+
+        Assert.IsType<NoContentResult>(result);
+    }
+
+    [Fact]
+    public async Task Delete_NotFound_Returns404()
+    {
+        _userContext.UserId.Returns(1);
+        _repo.DeleteAsync(99, 1).Returns(false);
+
+        var result = await Controller().Delete(99);
 
         Assert.IsType<NotFoundResult>(result);
     }

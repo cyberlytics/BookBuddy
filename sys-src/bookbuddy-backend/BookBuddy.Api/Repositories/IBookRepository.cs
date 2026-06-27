@@ -11,14 +11,17 @@ public enum LoanResult
 
 public interface IBookRepository
 {
-    Task<Book?> GetByIdAsync(int id);
+    Task<BookDto?> GetByIdAsync(int id);
 
-    Task<int> CreateAsync(CreateBookRequest request, int OwnerId);
+    Task<int> CreateAsync(CreateBookRequest request, int ownerId);
 
     /// <summary>Returns false if no active book with that id exists.</summary>
     Task<bool> UpdateAsync(int bookId, UpdateBookRequest request);
 
-    Task<IEnumerable<LibraryBookDto>> GetLibraryAsync(int userId);
+    /// <summary>Returns false if no active book owned by ownerId exists.</summary>
+    Task<bool> DeleteAsync(int bookId, int ownerId);
+
+    Task<IEnumerable<BookDto>> GetLibraryAsync(int userId);
 
     Task<LoanResult> LoanAsync(int bookId, int? borrowerId);
 

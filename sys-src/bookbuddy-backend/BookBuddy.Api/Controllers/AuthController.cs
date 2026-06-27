@@ -64,7 +64,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Register(RegisterRequest request)
     {
         var hash = PasswordHasher.Hash(request.Password);
-        var userId = await _users.CreateAsync(request.Username, hash);
+        var userId = await _users.CreateAsync(request.Username, hash, request.DisplayName);
 
         if (userId is null)
             return Conflict(new { message = "Username already taken" });
