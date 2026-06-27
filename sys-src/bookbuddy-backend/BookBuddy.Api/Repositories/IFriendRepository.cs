@@ -11,7 +11,7 @@ public enum AddFriendResult
 
 public interface IFriendRepository
 {
-    Task<IEnumerable<FriendResponse>> GetFriendsAsync(int userId);
+    Task<IEnumerable<UserResponse>> GetFriendsAsync(int userId);
 
     Task<AddFriendResult> AddFriendAsync(int userId, int friendId);
 

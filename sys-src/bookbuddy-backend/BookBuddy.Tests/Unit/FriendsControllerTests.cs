@@ -11,7 +11,8 @@ public class FriendsControllerTests
 {
     private readonly IFriendRepository _friends = Substitute.For<IFriendRepository>();
     private readonly IUserContext _userContext = Substitute.For<IUserContext>();
-    private FriendsController Controller() => new(_friends, _userContext);
+    private readonly IUserRepository _users = Substitute.For<IUserRepository>();
+    private FriendsController Controller() => new(_friends, _userContext, _users);
 
     // --- GetFriends ---
 
@@ -20,7 +21,7 @@ public class FriendsControllerTests
     {
         _userContext.UserId.Returns(1);
 
-        var list = new List<FriendResponse> { new(2, "bob") };
+        var list = new List<UserResponse> { new(2, "bob", null) };
         _friends.GetFriendsAsync(1).Returns(list);
 
         var result = await Controller().GetFriends();
@@ -34,12 +35,12 @@ public class FriendsControllerTests
     {
         _userContext.UserId.Returns(1);
 
-        _friends.GetFriendsAsync(1).Returns(new List<FriendResponse>());
+        _friends.GetFriendsAsync(1).Returns(new List<UserResponse>());
 
         var result = await Controller().GetFriends();
 
         var ok = Assert.IsType<OkObjectResult>(result.Result);
-        Assert.Empty((IEnumerable<FriendResponse>)ok.Value!);
+        Assert.Empty((IEnumerable<UserResponse>)ok.Value!);
     }
 
     // --- AddFriend ---
@@ -48,20 +49,33 @@ public class FriendsControllerTests
     public async Task AddFriend_Success_ReturnsCreated()
     {
         _userContext.UserId.Returns(1);
+        _users.GetByUsernameAsync("bob").Returns(2);
         _friends.AddFriendAsync(1, 2).Returns(AddFriendResult.Success);
 
-        var result = await Controller().AddFriend(new AddFriendRequest(2));
+        var result = await Controller().AddFriend(new AddFriendRequest("bob"));
 
         Assert.IsType<CreatedResult>(result);
+    }
+
+    [Fact]
+    public async Task AddFriend_UserNotFound_ReturnsNotFound()
+    {
+        _userContext.UserId.Returns(1);
+        _users.GetByUsernameAsync("nobody").Returns((int?)null);
+
+        var result = await Controller().AddFriend(new AddFriendRequest("nobody"));
+
+        Assert.IsType<NotFoundResult>(result);
     }
 
     [Fact]
     public async Task AddFriend_Conflict_ReturnsConflict()
     {
         _userContext.UserId.Returns(1);
+        _users.GetByUsernameAsync("bob").Returns(2);
         _friends.AddFriendAsync(1, 2).Returns(AddFriendResult.Conflict);
 
-        var result = await Controller().AddFriend(new AddFriendRequest(2));
+        var result = await Controller().AddFriend(new AddFriendRequest("bob"));
 
         Assert.IsType<ConflictResult>(result);
     }
@@ -70,9 +84,10 @@ public class FriendsControllerTests
     public async Task AddFriend_InvalidTarget_ReturnsBadRequest()
     {
         _userContext.UserId.Returns(1);
+        _users.GetByUsernameAsync("alice").Returns(1); // same as caller
         _friends.AddFriendAsync(1, 1).Returns(AddFriendResult.InvalidTarget);
 
-        var result = await Controller().AddFriend(new AddFriendRequest(1));
+        var result = await Controller().AddFriend(new AddFriendRequest("alice"));
 
         Assert.IsType<BadRequestResult>(result);
     }
@@ -81,9 +96,10 @@ public class FriendsControllerTests
     public async Task AddFriend_UnknownResult_Returns500()
     {
         _userContext.UserId.Returns(1);
+        _users.GetByUsernameAsync("bob").Returns(2);
         _friends.AddFriendAsync(1, 2).Returns((AddFriendResult)99);
 
-        var result = await Controller().AddFriend(new AddFriendRequest(2));
+        var result = await Controller().AddFriend(new AddFriendRequest("bob"));
 
         Assert.IsType<StatusCodeResult>(result);
         Assert.Equal(500, ((StatusCodeResult)result).StatusCode);
