@@ -20,7 +20,7 @@ async function handleSubmit() {
 
   loading.value = true
   try {
-    await fetchAuthLogin(loginUsername.value, loginUsername.value).then(() => {
+    await fetchAuthLogin(loginUsername.value, loginPassword.value).then(() => {
       message.value = 'Erfolgreich angemeldet'
       messageType.value = 'success'
       router.push('/')
