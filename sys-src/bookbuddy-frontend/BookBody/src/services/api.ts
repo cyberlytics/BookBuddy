@@ -108,6 +108,21 @@ export const fetchAuthRegister = (
     })
     .then((response) => localStorage.setItem('token', response.token))
 
+export const fetchIsbnLookup = async (isbn: string): Promise<{ title?: string; author?: string; cover?: string }> => {
+  const response = await fetch(
+    `https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`,
+  )
+  if (!response.ok) throw new Error('Fehler beim ISBN-Lookup')
+  const data = await response.json()
+  const book = data[`ISBN:${isbn}`]
+  if (!book) throw new Error('ISBN nicht gefunden')
+  return {
+    title: book.title,
+    author: book.authors?.[0]?.name,
+    cover: book.cover?.large ?? book.cover?.medium ?? undefined,
+  }
+}
+
 //other Api
 export const fetchBookDetails = async (isbn: string) => {
   const response = await fetch(`https://openlibrary.org/api/volumes/brief/isbn/${isbn}.json`)

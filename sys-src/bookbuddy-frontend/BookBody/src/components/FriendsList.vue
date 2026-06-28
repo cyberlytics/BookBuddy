@@ -2,11 +2,13 @@
 import { ref } from 'vue'
 import DisplayName from '@/components/DisplayName.vue'
 import { useUserStore } from '@/stores/user.ts'
+import { useBookStore } from '@/stores/books.ts'
 import { storeToRefs } from 'pinia'
 import { fetchFriendsAdd, fetchFriendsIdDelete } from '@/services/api.ts'
 
 // Friends state
 const userStore = useUserStore()
+const bookStore = useBookStore()
 const { friends } = storeToRefs(userStore)
 
 // Add friend state
@@ -34,6 +36,7 @@ async function handleAddFriend() {
     })
     .then(() => {
       userStore.reloadUsers()
+      bookStore.reloadBooks()
     })
   adding.value = false
 }
@@ -46,6 +49,7 @@ async function handleRemoveFriend(friendId: number) {
   try {
     await fetchFriendsIdDelete(friendId).then(() => {
       userStore.reloadUsers()
+      bookStore.reloadBooks()
     })
   } catch (error) {
     console.error('Error removing book:', error)

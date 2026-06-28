@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { fetchBookIdDelete, fetchBookIdPatch, fetchBookPost } from '@/services/api.ts'
+import { fetchBookIdDelete, fetchBookIdPatch, fetchBookPost, fetchIsbnLookup } from '@/services/api.ts'
 import { useBookStore } from '@/stores/books.ts'
 import type { Book } from '@/types'
 import type { CreateBookRequest, UpdateBookRequest } from '@/generated-api'
@@ -20,6 +20,22 @@ const newDescription = ref(props.book?.description)
 const message = ref('')
 const messageType = ref<'success' | 'error'>('success')
 const loading = ref(false)
+const isbnLoading = ref(false)
+
+async function lookupIsbn() {
+  if (!newIsbn.value) return
+  isbnLoading.value = true
+  try {
+    const result = await fetchIsbnLookup(newIsbn.value)
+    if (result.title) newTitle.value = result.title
+    if (result.author) newAuthor.value = result.author
+  } catch {
+    message.value = 'ISBN nicht gefunden'
+    messageType.value = 'error'
+  } finally {
+    isbnLoading.value = false
+  }
+}
 
 // Handle password change
 async function handleSubmit() {
@@ -35,6 +51,15 @@ async function handleSubmit() {
   loading.value = true
   try {
     if (props.book == null) {
+      // auto-lookup title/author/cover from Open Library if ISBN given but no title
+      if (newIsbn.value && !newTitle.value) {
+        try {
+          const lookup = await fetchIsbnLookup(newIsbn.value)
+          if (lookup.title) newTitle.value = lookup.title
+          if (lookup.author && !newAuthor.value) newAuthor.value = lookup.author
+        } catch { /* lookup failed, proceed without */ }
+      }
+
       const newBook: CreateBookRequest = {
         title: newTitle.value ?? '',
         author: newAuthor.value ?? '',
@@ -115,6 +140,9 @@ async function deleteBook() {
         <div>oder</div>
         <label for="isbn">Isbn</label>
         <input id="isbn" type="text" v-model="newIsbn" placeholder="Isbn eingeben" />
+        <button type="button" class="standard-btn secondary" :disabled="isbnLoading || !newIsbn" @click="lookupIsbn">
+          {{ isbnLoading ? '...' : 'Suchen' }}
+        </button>
       </div>
       <h3>Optional:</h3>
       <div class="layout-row">
