@@ -26,14 +26,15 @@ export function useScrollTracker(
     if (isMobile.value && !bookListOpen.value) return
 
     const sections = getSections()
+    const firstSection = sections[0]
 
-    if (!sections.length) {
+    if (!firstSection) {
       activeCategory.value = null
       return
     }
 
     const probeY = getProbeY()
-    let current = Number(sections[0]?.id ?? 1)
+    let current = Number(firstSection.id)
 
     for (const section of sections) {
       if (getSectionTop(section) <= probeY) {

@@ -5,28 +5,23 @@ import FilterBar from '@/components/FilterBar.vue'
 import SearchOverlay from '@/components/SearchOverlay.vue'
 import AddOverlay from '@/components/AddOverlay.vue'
 import ProfilOverlay from '@/components/ProfilOverlay.vue'
-import { activeOverlay, openOverlay } from '@/composables/useOverlay'
+import { activeOverlay, openOverlay, overlayBook } from '@/composables/useOverlay'
 import { useUrlSync } from '@/composables/useUrlSync'
 import { useLayoutOrchestrator } from '@/composables/useLayoutOrchestrator'
 import { useUserStore } from '@/stores/user.ts'
 import { useBookStore } from '@/stores/books.ts'
 import { storeToRefs } from 'pinia'
+import BookOverlay from '@/components/BookOverlay.vue'
 
 const route = useRoute()
 const router = useRouter()
 
-//TODO: überlegen ob Refs an Unter-Views und Filter weitergegeben werden können
 const userStore = useUserStore()
 const bookStore = useBookStore()
 const { users } = storeToRefs(userStore)
 const { navGenres } = storeToRefs(bookStore)
 
-//const { users, currentUser } = storeToRefs(userStore)
-//const { navGenres, genresWithBooks } = storeToRefs(bookStore)
-
-//TODO: schauen dass reactiv auf Änderungne von users und navGenres reagiert
 const { toFilterQuery, showOwnerFilters } = useUrlSync(users)
-//TODO: schauen dass reactiv auf Änderungne von users und navGenres reagiert
 const {
   activeCategory,
   bookListOpen,
@@ -144,8 +139,7 @@ onMounted(() => {
       </aside>
 
       <div class="content">
-        <RouterView
-        />
+        <RouterView />
       </div>
     </div>
 
@@ -168,4 +162,9 @@ onMounted(() => {
   <SearchOverlay v-if="activeOverlay === 'search'" />
   <AddOverlay v-if="activeOverlay === 'add'" />
   <ProfilOverlay v-if="activeOverlay === 'profil'" />
+  <BookOverlay
+    v-if="activeOverlay === 'book'"
+    :currentUser="userStore.currentUser"
+    :book="overlayBook"
+  />
 </template>

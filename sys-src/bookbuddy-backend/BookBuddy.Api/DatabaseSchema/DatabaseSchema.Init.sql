@@ -7,9 +7,19 @@ BEGIN
         UserID       INT IDENTITY PRIMARY KEY,
         Username     NVARCHAR(50)   NOT NULL,
         PasswordHash VARBINARY(256) NOT NULL,
+        DisplayName  NVARCHAR(100)  NULL,
         CreatedAt    DATETIME2      NOT NULL DEFAULT SYSUTCDATETIME(),
         DeletedAt    DATETIME2      NULL
     )
+END
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM sys.columns
+    WHERE Name = N'DisplayName' AND Object_ID = Object_ID(N'dbo.Users')
+)
+BEGIN
+    ALTER TABLE Users ADD DisplayName NVARCHAR(100) NULL
 END
 GO
 
@@ -86,12 +96,32 @@ BEGIN
         ISBN        NVARCHAR(20)  NULL,
         Description NVARCHAR(MAX) NULL,
         GenreID     INT           NULL,
+        Cover       NVARCHAR(500) NULL,
+        IsMarked    BIT           NOT NULL DEFAULT 0,
         CreatedAt   DATETIME2     NOT NULL DEFAULT SYSUTCDATETIME(),
         DeletedAt   DATETIME2     NULL,
 
         FOREIGN KEY (OwnerID) REFERENCES Users(UserID),
         FOREIGN KEY (GenreID) REFERENCES Genres(GenreID)
     )
+END
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM sys.columns
+    WHERE Name = N'Cover' AND Object_ID = Object_ID(N'dbo.Books')
+)
+BEGIN
+    ALTER TABLE Books ADD Cover NVARCHAR(500) NULL
+END
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM sys.columns
+    WHERE Name = N'IsMarked' AND Object_ID = Object_ID(N'dbo.Books')
+)
+BEGIN
+    ALTER TABLE Books ADD IsMarked BIT NOT NULL DEFAULT 0
 END
 GO
 

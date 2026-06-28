@@ -1,0 +1,77 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { fetchMePatch } from '@/services/api.ts'
+
+// Form state
+const oldPassword = ref('')
+const newPassword = ref('')
+const confirmPassword = ref('')
+const message = ref('')
+const messageType = ref<'success' | 'error'>('success')
+const loading = ref(false)
+
+// Handle password change
+async function handleSubmit() {
+  message.value = ''
+
+  // Validation
+  if (!oldPassword.value || !newPassword.value || !confirmPassword.value) {
+    message.value = 'Bitte alle Felder ausfüllen'
+    messageType.value = 'error'
+    return
+  }
+
+  if (newPassword.value !== confirmPassword.value) {
+    message.value = 'Neue Passwörter stimmen nicht überein'
+    messageType.value = 'error'
+    return
+  }
+
+  loading.value = true
+  try {
+    await fetchMePatch(newPassword.value).then(() => {
+      message.value = 'Passwort erfolgreich geändert'
+      messageType.value = 'success'
+      oldPassword.value = ''
+      newPassword.value = ''
+      confirmPassword.value = ''
+    })
+  } catch (error) {
+    message.value = 'Ein Fehler ist aufgetreten' + error
+    messageType.value = 'error'
+  } finally {
+    loading.value = false
+  }
+}
+</script>
+
+<template>
+  <form @submit.prevent="handleSubmit" class="list-group layout-column">
+    <input
+      id="old-password"
+      type="password"
+      v-model="oldPassword"
+      placeholder="Aktuelles Passwort eingeben"
+    />
+    <input
+      id="new-password"
+      type="password"
+      v-model="newPassword"
+      placeholder="Neues Passwort eingeben"
+    />
+    <input
+      id="confirm-password"
+      type="password"
+      v-model="confirmPassword"
+      placeholder="Neues Passwort wiederholen"
+    />
+    <button class="standard-btn secondary" type="submit" :disabled="loading">
+      {{ loading ? 'Ändere...' : 'Speichern' }}
+    </button>
+    <p v-if="message" :class="messageType">
+      {{ message }}
+    </p>
+  </form>
+</template>
+
+<style scoped></style>

@@ -1,0 +1,100 @@
+/* ─── Form messages ────────────────────────────────────────────────────────── */
+
+.success {
+  color: #15803d;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ─── Standard Button ────────────────────────────────────────────────────────── */
+
+.standard-btn, .active-btn, .action-btn {
+  border: 1.3px solid var(--color);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 14px;
+  font-variation-settings: 'wght' 520;
+  width: fit-content;
+}
+
+.active-btn {
+  background: var(--color);
+  color: var(--bg);
+  opacity: 1;
+}
+
+.danger {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+.secondary {
+  background: gray;
+  color: white;
+  border: 0;
+}
+
+.action-btn {
+  border-radius: 100px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.secondary-btn  button:hover:not(:disabled), .standard-btn:hover:not(:disabled), .active-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
+  background: var(--color);
+  color: var(--bg);
+}
+
+.secondary-btn button:disabled, .standard-btn:disabled, .active-btn:disabled, .action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Layout ────────────────────────────────────────────────────────── */
+.layout-row{
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.layout-column{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.list-group {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  max-width: 400px;
+}
+/* ─── Input ────────────────────────────────────────────────────────── */
+
+input[type='password'], input[type='text'], textarea, select {
+  padding: 10px 14px;
+  border: 1.3px solid var(--color);
+  border-radius: 999px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--color);
+  outline: none;
+}
+
+input[type='password']:focus, input[type='text']:focus {
+  border-color: var(--accent);
+}

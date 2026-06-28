@@ -202,6 +202,6 @@ public class FriendRepositoryTests
 
         var library = await BookRepo().GetLibraryAsync(alice);
 
-        Assert.DoesNotContain(library, b => b.OwnerUsername == stranger.ToString());
+        Assert.DoesNotContain(library, b => b.Owner.UserId == stranger);
     }
 }

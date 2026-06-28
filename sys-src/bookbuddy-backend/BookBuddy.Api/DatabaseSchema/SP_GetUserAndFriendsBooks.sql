@@ -16,11 +16,15 @@ BEGIN
 	  b.ISBN AS [BookISBN],
 	  b.Description AS [BookDescription],
 	  b.GenreID AS [BookGenreID],
+	  b.Cover AS [BookCover],
+	  b.IsMarked AS [BookIsMarked],
 	  b.OwnerID AS [BookOwnerID],
 	  ou.Username AS [BookOwnerUsername],
+	  ou.DisplayName AS [BookOwnerDisplayName],
 	  l.LoanStart,
 	  l.BorrowerID AS [LoanBorrowerID],
-	  bu.Username AS [LoanBorrowerUsername]
+	  bu.Username AS [LoanBorrowerUsername],
+	  bu.DisplayName AS [LoanBorrowerDisplayName]
 
 	FROM Books b
 	INNER JOIN Users ou ON ou.UserID = b.OwnerID AND ou.DeletedAt IS NULL

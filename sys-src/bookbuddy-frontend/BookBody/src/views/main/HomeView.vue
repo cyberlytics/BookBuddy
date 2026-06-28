@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue'
+import { computed } from 'vue'
 import BookSection from '@/components/BookSection.vue'
 import { useFilteredGenres } from '@/composables/useBookFilters'
 import { useUserStore } from '@/stores/user.ts'

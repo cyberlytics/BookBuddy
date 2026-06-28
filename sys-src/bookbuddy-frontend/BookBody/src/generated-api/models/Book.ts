@@ -34,11 +34,11 @@ export interface Book {
      */
     bookId: number;
     /**
-     * ID of the user who owns the book.
-     * @type {number}
+     * The user who owns the book.
+     * @type {UserResponse}
      * @memberof Book
      */
-    ownerId: number;
+    owner: UserResponse;
     /**
      * Title of the book.
      * @type {string}
@@ -94,7 +94,7 @@ export interface Book {
  */
 export function instanceOfBook(value: object): value is Book {
     if (!('bookId' in value) || value['bookId'] === undefined) return false;
-    if (!('ownerId' in value) || value['ownerId'] === undefined) return false;
+    if (!('owner' in value) || value['owner'] === undefined) return false;
     if (!('title' in value) || value['title'] === undefined) return false;
     if (!('author' in value) || value['author'] === undefined) return false;
     if (!('isMarked' in value) || value['isMarked'] === undefined) return false;
@@ -112,7 +112,7 @@ export function BookFromJSONTyped(json: any, ignoreDiscriminator: boolean): Book
     return {
         
         'bookId': json['bookId'],
-        'ownerId': json['ownerId'],
+        'owner': UserResponseFromJSON(json['owner']),
         'title': json['title'],
         'author': json['author'],
         'isbn': json['isbn'] == null ? undefined : json['isbn'],
@@ -136,7 +136,7 @@ export function BookToJSONTyped(value?: Book | null, ignoreDiscriminator: boolea
     return {
         
         'bookId': value['bookId'],
-        'ownerId': value['ownerId'],
+        'owner': UserResponseToJSON(value['owner']),
         'title': value['title'],
         'author': value['author'],
         'isbn': value['isbn'],
