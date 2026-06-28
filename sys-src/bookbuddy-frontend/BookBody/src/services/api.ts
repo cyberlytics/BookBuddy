@@ -92,7 +92,7 @@ export const fetchBookLoanDelete = (id: number): Promise<void> =>
 export const fetchAuthLogout = (): Promise<void> =>
   authApi
     .apiAuthLogoutPost()
-    .then((response) => localStorage.removeItem('token'))
+    .then(() => localStorage.removeItem('token'))
 
 export const fetchAuthLogin = (username: string, password: string): Promise<void> =>
   authApi
