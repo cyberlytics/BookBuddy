@@ -12,6 +12,6 @@ describe('App', () => {
       }
     })
     await router.isReady()
-    expect(wrapper.text()).toContain('Book Body')
+    expect(wrapper.text()).toContain('BookBuddy')
   })
 })
