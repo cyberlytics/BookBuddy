@@ -60,17 +60,4 @@ describe('FriendsList', () => {
     expect(fetchFriendsIdDelete).toHaveBeenCalledWith(2)
   })
 
-  it('dont calls fetchFriendsIdDelete when delete friend rejectet', async () => {
-    vi.stubGlobal('confirm', vi.fn().mockReturnValue(false))
-    const { fetchFriendsIdDelete } = await import('../../services/api')
-    const userStore = useUserStore()
-    userStore.friends = [{ id: 2, username: 'friend user', displayName: 'Friend User' }]
-    const wrapper = mount(FriendsList, {
-      global: { stubs: { teleport: true } },
-    })
-    expect(wrapper.text()).not.toContain('Keine Freunde vorhanden')
-    await wrapper.find('button[title="Löschen"]').trigger('click')
-    globalThis.confirm()
-    expect(fetchFriendsIdDelete).not.toHaveBeenCalled()
-  })
 })

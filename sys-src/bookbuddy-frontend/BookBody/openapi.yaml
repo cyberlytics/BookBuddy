@@ -160,30 +160,6 @@ paths:
                   $ref: '#/components/schemas/Book'
               example:
                 - {
-                    bookId: 1,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: "Harry Potter and the Philosopher's Stone",
-                    author: 'J.K. Rowling',
-                    isbn: '978-0-439-70818-0',
-                    description: null,
-                    genreId: 7,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780439708180-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 2,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'The Girl with the Dragon Tattoo',
-                    author: 'Stieg Larsson',
-                    isbn: '978-1-84724-545-8',
-                    description: null,
-                    genreId: 7,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9781847245458-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
                     bookId: 3,
                     owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: "The Hitchhiker's Guide to the Galaxy",
@@ -192,30 +168,6 @@ paths:
                     description: null,
                     genreId: 7,
                     cover: 'https://covers.openlibrary.org/b/isbn/9780345391803-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 4,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Gone Girl',
-                    author: 'Gillian Flynn',
-                    isbn: '978-0-307-58836-4',
-                    description: null,
-                    genreId: 7,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780307588364-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 5,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'The Name of the Wind',
-                    author: 'Patrick Rothfuss',
-                    isbn: '978-0-7564-0474-1',
-                    description: null,
-                    genreId: 7,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg',
                     loanTo: null,
                     isMarked: false,
                   }
@@ -230,18 +182,6 @@ paths:
                     cover: 'https://covers.openlibrary.org/b/isbn/9780439023481-L.jpg',
                     loanTo: null,
                     isMarked: false,
-                  }
-                - {
-                    bookId: 7,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Sapiens',
-                    author: 'Yuval Noah Harari',
-                    isbn: '978-0-06-231609-7',
-                    description: null,
-                    genreId: 6,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg',
-                    loanTo: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    isMarked: true,
                   }
                 - {
                     bookId: 8,
@@ -267,18 +207,7 @@ paths:
                     loanTo: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
                     isMarked: false,
                   }
-                - {
-                    bookId: 10,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'Becoming',
-                    author: 'Michelle Obama',
-                    isbn: '978-1-5247-6313-8',
-                    description: null,
-                    genreId: 6,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9781524763138-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
+
                 - {
                     bookId: 11,
                     owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
@@ -291,42 +220,7 @@ paths:
                     loanTo: null,
                     isMarked: false,
                   }
-                - {
-                    bookId: 12,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'The Body Keeps the Score',
-                    author: 'Bessel van der Kolk',
-                    isbn: '978-0-14-312774-1',
-                    description: null,
-                    genreId: 6,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780143127741-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 13,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Clean Code',
-                    author: 'Robert C. Martin',
-                    isbn: '978-0-13-235088-4',
-                    description: null,
-                    genreId: 5,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg',
-                    loanTo: null,
-                    isMarked: true,
-                  }
-                - {
-                    bookId: 14,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'The Pragmatic Programmer',
-                    author: 'Andrew Hunt',
-                    isbn: '978-0-13-595705-9',
-                    description: null,
-                    genreId: 5,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
+
                 - {
                     bookId: 15,
                     owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
@@ -336,42 +230,6 @@ paths:
                     description: null,
                     genreId: 5,
                     cover: 'https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 16,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Make It Stick',
-                    author: 'Peter C. Brown',
-                    isbn: '978-0-674-72901-8',
-                    description: null,
-                    genreId: 5,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780674729018-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 17,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'A Mind for Numbers',
-                    author: 'Barbara Oakley',
-                    isbn: '978-0-399-16524-5',
-                    description: null,
-                    genreId: 5,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780399165245-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 18,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'The Little Prince',
-                    author: 'Antoine de Saint-Exupéry',
-                    isbn: '978-0-15-601219-5',
-                    description: null,
-                    genreId: 4,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg',
                     loanTo: null,
                     isMarked: false,
                   }
@@ -387,30 +245,7 @@ paths:
                     loanTo: null,
                     isMarked: false,
                   }
-                - {
-                    bookId: 20,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Matilda',
-                    author: 'Roald Dahl',
-                    isbn: '978-0-14-241037-0',
-                    description: null,
-                    genreId: 4,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780142410370-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 21,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'Where the Wild Things Are',
-                    author: 'Maurice Sendak',
-                    isbn: '978-0-06-443178-1',
-                    description: null,
-                    genreId: 4,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780064431781-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
+
                 - {
                     bookId: 22,
                     owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
@@ -422,30 +257,6 @@ paths:
                     cover: 'https://covers.openlibrary.org/b/isbn/9780375422300-L.jpg',
                     loanTo: null,
                     isMarked: true,
-                  }
-                - {
-                    bookId: 23,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Maus',
-                    author: 'Art Spiegelman',
-                    isbn: '978-0-679-74840-3',
-                    description: null,
-                    genreId: 3,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780679748403-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 24,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'Watchmen',
-                    author: 'Alan Moore',
-                    isbn: '978-0-930289-23-2',
-                    description: null,
-                    genreId: 3,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780930289232-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
                   }
                 - {
                     bookId: 25,
@@ -472,54 +283,6 @@ paths:
                     isMarked: false,
                   }
                 - {
-                    bookId: 27,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'The Joy of Cooking',
-                    author: 'Irma S. Rombauer',
-                    isbn: '978-0-7432-4626-2',
-                    description: null,
-                    genreId: 2,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780743246262-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 28,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Ikigai',
-                    author: 'Héctor García',
-                    isbn: '978-0-14-313072-7',
-                    description: null,
-                    genreId: 2,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 29,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'The Life-Changing Magic of Tidying Up',
-                    author: 'Marie Kondo',
-                    isbn: '978-1-60774-730-7',
-                    description: null,
-                    genreId: 2,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9781607747307-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 30,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'Into the Wild',
-                    author: 'Jon Krakauer',
-                    isbn: '978-0-385-48680-4',
-                    description: null,
-                    genreId: 1,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780385486804-L.jpg',
-                    loanTo: null,
-                    isMarked: true,
-                  }
-                - {
                     bookId: 31,
                     owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'A Year in Provence',
@@ -532,30 +295,6 @@ paths:
                     isMarked: false,
                   }
                 - {
-                    bookId: 32,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: 'Eat Pray Love',
-                    author: 'Elizabeth Gilbert',
-                    isbn: '978-0-14-303841-2',
-                    description: null,
-                    genreId: 1,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780143038412-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 33,
-                    owner: { userId: 2, username: 'tim_fdsfsdf', displayName: 'Tim' },
-                    title: 'The Art of War',
-                    author: 'Sun Tzu',
-                    isbn: '978-1-59986-977-3',
-                    description: null,
-                    genreId: null,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9781599869773-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
                     bookId: 34,
                     owner: { userId: 3, username: 'karin_sdfsdf', displayName: 'Karin' },
                     title: 'Meditations',
@@ -564,18 +303,6 @@ paths:
                     description: null,
                     genreId: null,
                     cover: 'https://covers.openlibrary.org/b/isbn/9780140449334-L.jpg',
-                    loanTo: null,
-                    isMarked: false,
-                  }
-                - {
-                    bookId: 35,
-                    owner: { userId: 1, username: 'lea_sdfsdfsdf', displayName: 'Lea' },
-                    title: "Man's Search for Meaning",
-                    author: 'Viktor Frankl',
-                    isbn: '978-0-8070-1427-1',
-                    description: null,
-                    genreId: null,
-                    cover: 'https://covers.openlibrary.org/b/isbn/9780807014271-L.jpg',
                     loanTo: null,
                     isMarked: false,
                   }
@@ -764,15 +491,9 @@ paths:
                 items:
                   $ref: '#/components/schemas/UserResponse'
               example:
-                - userId: 2
-                  username: tim_fdsfsdf
-                  displayName: Tim
                 - userId: 3
                   username: karin_sdfsdf
                   displayName: Karin
-                - userId: 4
-                  username: tom_fsdf
-                  displayName: Tom
         '401':
           $ref: '#/components/responses/Unauthorized'
 
