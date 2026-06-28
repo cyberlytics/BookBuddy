@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { fetchBookIdDelete, fetchBookIdPatch, fetchBookPost, fetchIsbnLookup } from '@/services/api.ts'
 import { useBookStore } from '@/stores/books.ts'
+import { closeOverlay } from '@/composables/useOverlay'
 import type { Book } from '@/types'
 import type { CreateBookRequest, UpdateBookRequest } from '@/generated-api'
 
@@ -78,11 +79,8 @@ async function handleSubmit() {
         newBook.author = newAuthor.value ?? ''
       }
       await fetchBookPost(newBook).then(() => {
-        message.value = 'Buch wurde erstellt'
-        messageType.value = 'success'
-        newTitle.value = props.book?.title
-        newIsbn.value = props.book?.isbn
         bookStore.reloadBooks()
+        closeOverlay()
       })
     } else {
       const changedBook: UpdateBookRequest = {}
@@ -98,11 +96,8 @@ async function handleSubmit() {
         changedBook.genreId = newGenreId.value == -1 ? undefined : newGenreId.value
       }
       await fetchBookIdPatch(props.book.id, changedBook).then(() => {
-        message.value = 'Buch wurde gespeichert'
-        messageType.value = 'success'
-        newTitle.value = props.book?.title
-        newIsbn.value = props.book?.isbn
         bookStore.reloadBooks()
+        closeOverlay()
       })
     }
   } catch (error) {
@@ -120,7 +115,7 @@ async function deleteBook() {
   try {
     await fetchBookIdDelete(props.book!.id!).then(() => {
       bookStore.reloadBooks()
-      alert('Buch wurde gelöscht')
+      closeOverlay()
     })
   } catch (error) {
     alert('Fehler beim Löschen:' + error)
