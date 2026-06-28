@@ -307,8 +307,8 @@ main {
 }
 
 .section:last-of-type {
-  height: calc(100svh - var(--stick) - var(--footer));
-  padding-bottom: 0;
+  min-height: calc(100svh - var(--stick) - var(--footer));
+  padding-bottom: 64px;
 }
 
 /* ─── Book grid ──────────────────────────────────────────────────────────── */
