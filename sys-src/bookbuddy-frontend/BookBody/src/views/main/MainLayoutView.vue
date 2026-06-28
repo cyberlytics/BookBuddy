@@ -46,6 +46,12 @@ const avatarInitial = computed(() => {
   return displayName ? displayName.charAt(0).toUpperCase() : ''
 })
 
+const liveOverlayBook = computed(() =>
+  overlayBook.value
+    ? bookStore.books.find((b) => b.id === overlayBook.value!.id) ?? overlayBook.value
+    : undefined,
+)
+
 onMounted(() => {
   bookStore.loadBooks()
   userStore.loadUsers()
@@ -165,6 +171,6 @@ onMounted(() => {
   <BookOverlay
     v-if="activeOverlay === 'book'"
     :currentUser="userStore.currentUser"
-    :book="overlayBook"
+    :book="liveOverlayBook"
   />
 </template>
