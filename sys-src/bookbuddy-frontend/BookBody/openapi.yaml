@@ -39,7 +39,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthTokenResponse'
               example:
-                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                token: dfgdfg
         '400':
           $ref: '#/components/responses/BadRequest'
         '409':
@@ -70,7 +70,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthTokenResponse'
               example:
-                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                token: dfgdfg
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':

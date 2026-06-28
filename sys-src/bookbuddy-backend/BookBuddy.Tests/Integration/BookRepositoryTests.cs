@@ -45,7 +45,7 @@ public class BookRepositoryTests
         var books = await BookRepo().GetLibraryAsync(id);
 
         Assert.NotEmpty(books);
-        Assert.Contains(books, b => b.OwnerId == id);
+        Assert.Contains(books, b => b.Owner.UserId == id);
     }
 
     // --- GetById ---
@@ -60,7 +60,7 @@ public class BookRepositoryTests
 
         Assert.NotNull(book);
         Assert.Equal("Unique Title", book.Title);
-        Assert.Equal(ownerId, book.OwnerID);
+        Assert.Equal(ownerId, book.Owner.UserId);
     }
 
     [Fact]
@@ -205,7 +205,7 @@ public class BookRepositoryTests
 
         var library = await BookRepo().GetLibraryAsync(ownerId);
 
-        Assert.Contains(library, b => b.BookId == bookId && b.OwnerId == ownerId);
+        Assert.Contains(library, b => b.BookId == bookId && b.Owner.UserId == ownerId);
     }
 
     [Fact]
@@ -222,12 +222,14 @@ public class BookRepositoryTests
     public async Task GetLibraryAsync_LoanedBook_ContainsLoanInfo()
     {
         var ownerId = await CreateUserAsync();
+        var borrowerId = await CreateUserAsync();
         var bookId = await CreateBookAsync(ownerId);
-        await BookRepo().LoanAsync(bookId, null);
+        await BookRepo().LoanAsync(bookId, borrowerId);
 
         var library = await BookRepo().GetLibraryAsync(ownerId);
 
         var book = Assert.Single(library, b => b.BookId == bookId);
-        Assert.NotNull(book.LoanStart);
+        Assert.NotNull(book.LoanTo);
+        Assert.Equal(borrowerId, book.LoanTo!.UserId);
     }
 }

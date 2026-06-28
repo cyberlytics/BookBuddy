@@ -7,6 +7,7 @@ import DisplayName from '@/components/DisplayName.vue'
 import { useUserStore } from '@/stores/user.ts'
 import { storeToRefs } from 'pinia'
 import { fetchAuthLogout, fetchMeDelete } from '@/services/api.ts'
+import router from '@/router'
 
 // User state
 const userStore = useUserStore()
@@ -15,7 +16,8 @@ const showPasswordChange = ref(false)
 
 async function logout() {
   try {
-    await fetchAuthLogout()
+    await fetchAuthLogout().then(() =>
+      router.push('/'))
   } catch (error) {
     console.error(error)
   }

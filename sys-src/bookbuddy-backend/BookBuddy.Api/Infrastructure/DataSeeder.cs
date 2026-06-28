@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Data.SqlClient;
 
 namespace BookBuddy.Api.Infrastructure;
 
+[ExcludeFromCodeCoverage]
 public static class DataSeeder
 {
     public static async Task SeedAsync(string connectionString)

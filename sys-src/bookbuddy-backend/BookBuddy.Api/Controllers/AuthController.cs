@@ -56,4 +56,20 @@ public class AuthController : ControllerBase
 
         return NoContent();
     }
+
+    public record RegisterRequest(string Username, string Password, string? DisplayName = null);
+
+    [AllowAnonymous]
+    [HttpPost("register")]
+    public async Task<IActionResult> Register(RegisterRequest request)
+    {
+        var hash = PasswordHasher.Hash(request.Password);
+        var userId = await _users.CreateAsync(request.Username, hash, request.DisplayName);
+
+        if (userId is null)
+            return Conflict(new { message = "Username already taken" });
+
+        var sessionId = await _sessionService.CreateAsync(userId.Value);
+        return Ok(new { token = sessionId, userId = userId.Value });
+    }
 }
