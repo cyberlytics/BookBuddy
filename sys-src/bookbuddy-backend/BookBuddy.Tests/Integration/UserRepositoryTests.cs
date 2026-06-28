@@ -103,4 +103,113 @@ public class UserRepositoryTests
 
         Assert.Null(user);
     }
+
+    // --- GetByUsernameAsync ---
+
+    [Fact]
+    public async Task GetByUsernameAsync_Exists_ReturnsId()
+    {
+        var name = UniqueName();
+        var id = (await Repo().CreateAsync(name, PasswordHasher.Hash("pass")))!.Value;
+
+        var result = await Repo().GetByUsernameAsync(name);
+
+        Assert.Equal(id, result);
+    }
+
+    [Fact]
+    public async Task GetByUsernameAsync_NotExists_ReturnsNull()
+    {
+        var result = await Repo().GetByUsernameAsync("definitely_not_there_xyz");
+
+        Assert.Null(result);
+    }
+
+    // --- GetForLoginAsync ---
+
+    [Fact]
+    public async Task GetForLoginAsync_Exists_ReturnsUserIdAndHash()
+    {
+        var name = UniqueName();
+        var hash = PasswordHasher.Hash("mypassword");
+        var id = (await Repo().CreateAsync(name, hash))!.Value;
+
+        var result = await Repo().GetForLoginAsync(name);
+
+        Assert.NotNull(result);
+        Assert.Equal(id, result.Value.UserId);
+        Assert.Equal(hash, result.Value.PasswordHash);
+    }
+
+    [Fact]
+    public async Task GetForLoginAsync_NotExists_ReturnsNull()
+    {
+        var result = await Repo().GetForLoginAsync("ghost_user_xyz");
+
+        Assert.Null(result);
+    }
+
+    // --- UpdateDisplayNameAsync ---
+
+    [Fact]
+    public async Task UpdateDisplayNameAsync_Exists_ReturnsTrue()
+    {
+        var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
+
+        var updated = await Repo().UpdateDisplayNameAsync(id, "Max Mustermann");
+
+        Assert.True(updated);
+    }
+
+    [Fact]
+    public async Task UpdateDisplayNameAsync_Exists_DisplayNameReflectedInGetById()
+    {
+        var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
+        await Repo().UpdateDisplayNameAsync(id, "My Name");
+
+        var user = await Repo().GetByIdAsync(id);
+
+        Assert.Equal("My Name", user!.DisplayName);
+    }
+
+    [Fact]
+    public async Task UpdateDisplayNameAsync_NotExists_ReturnsFalse()
+    {
+        var updated = await Repo().UpdateDisplayNameAsync(999_999, "Name");
+
+        Assert.False(updated);
+    }
+
+    // --- UpdateUsernameAsync ---
+
+    [Fact]
+    public async Task UpdateUsernameAsync_Exists_ReturnsTrue()
+    {
+        var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
+        var newName = UniqueName("new");
+
+        var result = await Repo().UpdateUsernameAsync(id, newName);
+
+        Assert.True(result);
+    }
+
+    [Fact]
+    public async Task UpdateUsernameAsync_DuplicateUsername_ReturnsNull()
+    {
+        var taken = UniqueName("taken");
+        await Repo().CreateAsync(taken, PasswordHasher.Hash("pass"));
+        var id = (await Repo().CreateAsync(UniqueName(), PasswordHasher.Hash("pass")))!.Value;
+
+        var result = await Repo().UpdateUsernameAsync(id, taken);
+
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task UpdateUsernameAsync_NotExists_ReturnsFalse()
+    {
+        var result = await Repo().UpdateUsernameAsync(999_999, UniqueName());
+
+        Assert.False(result);
+    }
 }
